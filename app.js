@@ -18,7 +18,7 @@ function beep(notes, type='sine'){
   } catch {}
 }
 const sfx = { tap:()=>beep([520]), good:()=>beep([523,659,784]), bad:()=>beep([200,150],'square'), win:()=>beep([523,659,784,1047,784,1047]) };
-const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
+const buzz = ms => { if (save.quiet) return; try { navigator.vibrate?.(ms); } catch {} };
 function addScore(n){
   st.points = (st.points||0) + n;
   const f = document.createElement('div'); f.className='float'; f.textContent=(n>0?'+':'')+n; document.body.append(f); setTimeout(()=>f.remove(),900);
@@ -35,7 +35,7 @@ const stampCount = () => Object.keys(save.stamps).length;
 const starsOf = k => save.stamps[k] === true ? 1 : save.stamps[k] || 0;
 const unlocked = i => save.open || i===0 || playable(CONTENT[i-1]).some(t=>save.stamps[key(CONTENT[i-1],t)]);
 const total = () => Object.values(save.best).reduce((a,b)=>a+b,0) + (save.bonus||0);
-const rank = () => [['Yeni gezgin',0],['Kaşif',1],['Kültür dostu',3],['Kültür elçisi',5],['Kültür ustası',8]].filter(r=>stampCount()>=r[1]).pop()[0];
+const rank = () => [['Yeni gezgin',0],['Kaşif',1],['Kültür dostu',4],['Kültür elçisi',8],['Kültür ustası',14]].filter(r=>stampCount()>=r[1]).pop()[0];
 const starRow = n => `<span class="stars" aria-label="${n} yıldız">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}">★</span>`).join('')}</span>`;
 const country = () => CONTENT.find(c => c.id === st.c);
 const topic = () => country().topics.find(t => t.id === st.t);
@@ -43,7 +43,8 @@ const go = (screen, extra={}) => { st = {...st, screen, ...extra}; render(); win
 
 const art = (key, image) =>
   `<div class="art"><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[key]||''}</svg>` +
-  ((window.GORSELLER||[]).includes(image) ? `<img src="${image}" alt="" onerror="this.remove()">` : '') + `</div>`;
+  // hazır görsel varsa çizimin üstüne gelir; yolu verilmezse çizim adıyla aranır
+  [image || `gorseller/${key}.jpg`].filter(src=>(window.GORSELLER||[]).includes(src)).map(src=>`<img src="${src}" alt="" onerror="this.remove()">`).join('') + `</div>`;
 const back = (to, label) => `<button class="back" data-go="${to}">← ${label}</button>`;
 const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 function newWord(i){
@@ -79,18 +80,6 @@ const signature = t => seeded(JSON.stringify([t.cards,t.words,t.quiz,t.cross]))(
 const savedRun = (c,t) => { const r=save.run?.[c.id+t.id]; return r && r.v===signature(t) && (r.s.screen!=='cards'||r.s.i>0) ? r.s : null; };
 
 const screens = {
-  home(){
-    return `<header class="row between"><div><p>${rank()} · ${total()} puan</p><h1>Bugün nereyi keşfedelim?</h1></div>
-    <button class="icon" data-act="mute" aria-label="Ses ${save.mute?'kapalı':'açık'}">${save.mute?'🔇':'🔊'}</button></header>
-    ${dailyCard()}
-    ${save.wrong?.length?`<button class="passport review" data-act="review"><b>Yanlışlarını tekrar et</b><em>${save.wrong.length} soru →</em></button>`:''}
-    ${CONTENT.map((c,i)=>{ const open=unlocked(i), done=playable(c).filter(t=>save.stamps[key(c,t)]).length;
-      return open ? `<button class="country" data-country="${c.id}"><div class="thumb">${art(c.art,c.image)}</div><span><b>${c.name}</b><small>${done}/${playable(c).length} damga</small></span><i>${done?'Devam':'Başla'}</i></button>`
-      : `<div class="country locked"><div class="thumb">🔒</div><span><b>${c.name}</b><small>${CONTENT[i-1].name} damgası alınca açılır</small></span></div>`; }).join('')}
-    <button class="topic open" data-act="freeLink"><s class="mosaic"><i></i><i></i><i></i><i></i></s><span><b>Bağlantı</b><small>16 kelimeyi 4 ülkeye ayır</small></span></button>
-    <button class="passport" data-go="passport"><b>Kültür pasaportun</b><em>${stampCount()} damga →</em></button>
-    <label class="trial"><input type="checkbox" data-open ${save.open?'checked':''}> Deneme modu: tüm ülkeleri aç</label>`;
-  },
   passport(){
     const all = CONTENT.flatMap(c=>playable(c).map(t=>({c,t,k:key(c,t)})));
     return `${back('home','Atlas')}<h1>Pasaportun</h1><p>${rank()} · ${total()} puan</p><div class="pages">${all.map(({c,t,k})=>save.stamps[k]
@@ -100,7 +89,7 @@ const screens = {
   },
   topics(){
     const c = country();
-    return `${back('home','Atlas')}<h1>${c.name}</h1><p>Önce gör ve oku, sonra bulmacayla pekiştir.</p>` +
+    return `${back('home','Atlas')}<h1>${c.name}</h1>${mascot(c.id) || '<p>Önce gör ve oku, sonra bulmacayla pekiştir.</p>'}` +
     c.topics.map(t => t.cards
       ? (savedRun(c,t)?`<button class="restart" data-restart="${t.id}">${t.name}: baştan başla</button>`:'') + `<button class="topic open" data-topic="${t.id}"><s>${art(t.cards[0].art)}</s><span><b>${t.name}</b><small>${savedRun(c,t)?'Kaldığın yerden devam et':save.stamps[key(c,t)]?'En iyi: '+(save.best[key(c,t)]||0)+' puan':'Kartlar · kelimeler · sorular · kare bulmaca'}</small></span>${save.stamps[key(c,t)]?starRow(starsOf(key(c,t))):''}</button>`
       : `<div class="topic"><s style="background:${t.color}"></s><span><b>${t.name}</b><small>Yakında</small></span></div>`).join('');
@@ -125,7 +114,7 @@ const screens = {
     const list = topic().quiz, q = list[st.i], done = st.ans!=null;
     return `${back('topics','Bölümler')}<p>Bilgi sorusu · ${st.i+1} / ${list.length}</p><h1>${q.q}</h1>
     ${options(q,'data-answer')}
-    ${done?`<p role="status">${q.e}</p><button class="primary bottom" data-act="nextQ">${st.i<list.length-1?'Devam':'Büyük bulmacaya geç'}</button>`:''}`;
+    ${done?`${react(st.c, q.e, st.ans===q.r)}<button class="primary bottom" data-act="nextQ">${st.i<list.length-1?'Devam':'Büyük bulmacaya geç'}</button>`:''}`;
   },
   cross(){
     const {x,cells,sel} = st, w = x.words[sel], active = keysOf(w), cur = active[st.pos];
@@ -146,7 +135,8 @@ const screens = {
   },
   done(){
     return `<div class="center"><div class="stamp"><b>${country().name.toLocaleUpperCase('tr')}</b><span>${topic().name}</span></div>${starRow(st.stars)}<h1>${st.points} puan</h1>
-    <p>${topic().quiz.length} sorudan ${st.score} tanesini bildin, ${st.hints} ipucu kullandın.</p><p><b>Unvanın: ${rank()}</b></p></div>
+    <p>${topic().quiz.length} sorudan ${st.score} tanesini bildin, ${st.hints} ipucu kullandın.</p><p><b>Unvanın: ${rank()}</b></p>
+    ${say(st.opened?`Yeni durak açıldı: <b>${st.opened}</b>!`:st.stars===3?'Kusursuz! Üç yıldız senin.':'Güzel iş! İpucusuz ve hatasız bitirirsen 3 yıldız alırsın.')}</div>
     <button class="primary bottom" data-go="home">Atlasa dön</button>`;
   }
 };
@@ -209,10 +199,11 @@ const acts = {
   },
   mute(){ save.mute=!save.mute; persist(); sfx.tap(); render(); },
   stamp(){
+    const i = CONTENT.findIndex(c=>c.id===st.c), wasLocked = !!CONTENT[i+1] && !unlocked(i+1);
     const k = st.c+st.t, stars = st.hints<=1 && st.score===topic().quiz.length ? 3 : st.hints<=4 ? 2 : 1;
     save.stamps[k] = Math.max(starsOf(k), stars);
     save.best[k] = Math.max(save.best[k]||0, st.points); delete save.run?.[k]; persist();
-    go('done',{stars}); sfx.win(); buzz([40,60,80]); confetti();
+    go('done',{stars, opened: wasLocked && unlocked(i+1) ? CONTENT[i+1].name : ''}); sfx.win(); buzz([40,60,80]); confetti();
   }
 };
 $.addEventListener('click', e => {
@@ -265,7 +256,7 @@ screens.dq = () => {
   const q = st.qs[st.i], done = st.ans!=null;
   return `${back('home','Atlas')}<p>Günün görevi · soru ${st.i+1} / 3 · ${q.country}</p><h1>${q.q}</h1>
   ${options(q,'data-da')}
-  ${done?`<p role="status">${q.e}</p><button class="primary bottom" data-act="nextDq">${st.i<2?'Devam':'Bağlantıya geç'}</button>`:''}`;
+  ${done?`${say(q.e, st.ans===q.r?'':'sad')}<button class="primary bottom" data-act="nextDq">${st.i<2?'Devam':'Bağlantıya geç'}</button>`:''}`;
 };
 screens.link = () => {
   const L = st.link, lost = L.miss>=4, won = L.found.length===4, over = lost||won;
@@ -290,7 +281,7 @@ screens.rq = () => {
   const q = st.qs[st.i];
   if (!q) return `<div class="center"><h1>Tekrar bitti</h1><p>${st.qs.length} sorudan ${st.score} tanesini bu kez bildin.</p></div><button class="primary bottom" data-go="home">Atlasa dön</button>`;
   return `${back('home','Atlas')}<p>Tekrar · ${st.i+1} / ${st.qs.length} · ${q.country}</p><h1>${q.q}</h1>${options(q,'data-rq')}
-  ${st.ans!=null?`<p role="status">${q.e}</p><button class="primary bottom" data-act="nextRq">${st.i<st.qs.length-1?'Devam':'Bitir'}</button>`:''}`;
+  ${st.ans!=null?`${say(q.e, st.ans===q.r?'':'sad')}<button class="primary bottom" data-act="nextRq">${st.i<st.qs.length-1?'Devam':'Bitir'}</button>`:''}`;
 };
 const badges = () => {
   const stamps = Object.keys(save.stamps), best = save.streak?.best||0;
@@ -302,6 +293,8 @@ const badges = () => {
     ['Alışkanlık','3 günlük seri yap', best>=3],
     ['Sadık gezgin','7 günlük seri yap', best>=7],
     ['Dünya turu','Her ülkeden bir damga al', CONTENT.every(c=>playable(c).some(t=>save.stamps[key(c,t)]))],
+    ['Fil hafızası','Hafıza’yı 9 hamlede bitir', !!save.mem && save.mem<=9],
+    ['Hızlı gezgin','Hız turunda 10 doğru yap', (save.blitz||0)>=10],
     ['Tam pasaport','Bütün damgaları topla', all.every(k=>save.stamps[k])]
   ];
 };
@@ -377,5 +370,3 @@ document.addEventListener('keydown', e => {
   }
 });
 window.claude?.hot?.snapshot(()=>st);
-const start = old => { if (old && old.screen) st = old; render(); };
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);

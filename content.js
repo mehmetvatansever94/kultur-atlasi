@@ -1,7 +1,7 @@
 // Yeni ülke veya konu eklemek için yalnızca bu dosyayı düzenle.
 // Hazır fotoğraf/çizim eklemek için dosyayı gorseller/ içine koy ve yolunu
 // aşağıdaki GORSELLER listesine yaz. Listede yoksa art.js çizimi gösterilir.
-window.GORSELLER = [];
+window.GORSELLER = ['gorseller/cay.jpg','gorseller/baklava.jpg'];
 window.CONTENT = [
  { id:'tr', name:'Türkiye', art:'cini', image:'gorseller/turkiye.jpg', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
@@ -117,6 +117,42 @@ window.CONTENT = [
      { q:'Kimononun kuşağının adı nedir?', o:['Obi','Nori','Tatami'], r:0, e:'Obi geniş bir kuşaktır.' },
      { q:'Hanami’de ne izlenir?', o:['Kar','Kiraz çiçekleri','Fenerler'], r:1, e:'Hanami “çiçek seyri” demektir.' },
      { q:'Kongo Gumi ne iş yapar?', o:['Çay üretir','Tapınak yapar','Kimono diker'], r:1, e:'Tapınak yapım ve onarımında uzmanlaştı.' }
+    ] },
+  { id:'tarih', name:'Tarih ve doğa', color:'#1E3A8A',
+    cards:[
+     { title:'Fuji Dağı', sub:'Karlı zirve', art:'fuji', text:'Japonya’nın en yüksek dağı: 3776 metre. Uyuyan bir yanardağdır ve 2013’te UNESCO Dünya Mirası Listesi’ne girdi.' },
+     { title:'Himeji Kalesi', sub:'Beyaz Balıkçıl', art:'himeji', text:'Bembeyaz duvarları yüzünden “Beyaz Balıkçıl Kalesi” denir. 1993’te UNESCO listesine alındı.' },
+     { title:'Nara’nın Büyük Buda’sı', sub:'Tunçtan bir dev', art:'buda', text:'Todai-ji Tapınağı’ndaki dev tunç Buda heykelinin göz açma töreni 752 yılında yapıldı.' },
+     { title:'Hızlı trenin öncüsü', sub:'Bunu biliyor muydun?', art:'tren', surprise:true, text:'İlk Shinkansen hattı 1964’te, Tokyo Olimpiyatları’ndan kısa süre önce Tokyo ile Osaka arasında açıldı.' }
+    ],
+    words:[
+     { a:'FUJİ', clue:'Japonya’nın en yüksek dağı', art:'fuji' },
+     { a:'KALE', clue:'Himeji bunlardan biri', art:'himeji' },
+     { a:'NARA', clue:'Büyük Buda’nın şehri', art:'buda' }
+    ],
+    cross:[['YANARDAĞ','Fuji aslında nedir?'],['BALIKÇIL','Himeji’nin lakabındaki kuş'],['TAPINAK','Todai-ji nedir?'],['HİMEJİ','Beyaz kalesiyle ünlü şehir'],['TOKYO','Japonya’nın başkenti'],['OSAKA','İlk hızlı tren hattının diğer ucu'],['NARA','Eski başkent'],['FUJİ','Karlı zirve'],['TUNÇ','Büyük Buda’nın malzemesi']],
+    quiz:[
+     { q:'Fuji Dağı’nın yüksekliği yaklaşık ne kadar?', o:['1776 m','2776 m','3776 m'], r:2, e:'Zirve 3776 metrededir.' },
+     { q:'Himeji Kalesi hangi kuşla anılır?', o:['Balıkçıl','Turna','Kartal'], r:0, e:'Beyaz Balıkçıl Kalesi denir.' },
+     { q:'İlk Shinkansen hangi yıl açıldı?', o:['1945','1964','1998'], r:1, e:'1964 Tokyo Olimpiyatları’ndan hemen önce.' }
+    ] },
+  { id:'sanat', name:'Sanat', color:'#5E2A6E',
+    cards:[
+     { title:'Büyük Dalga', sub:'Hokusai’nin baskısı', art:'dalga', text:'Katsushika Hokusai’nin “Kanagawa’nın Büyük Dalgası” adlı ahşap baskısı 1831 dolaylarında yapıldı. Dalganın ardında küçük Fuji görünür.' },
+     { title:'Kabuki', sub:'Boyalı yüzler', art:'kabuki', text:'Müzik, dans ve gösterişli makyajla oynanan tiyatrodur. Bugün bütün rolleri erkekler oynar. UNESCO listesindedir.' },
+     { title:'Kintsugi', sub:'Altınla onarım', art:'kintsugi', text:'Kırılan seramik, altın tozlu vernikle yapıştırılır. Çatlak gizlenmez, parçanın hikâyesi olur.' },
+     { title:'Van Gogh’un hayranlığı', sub:'Bunu biliyor muydun?', art:'aycicegi', surprise:true, text:'Van Gogh Japon baskıları toplardı ve 1887’de Hiroshige’nin iki eserini yağlı boyayla kopyaladı.' }
+    ],
+    words:[
+     { a:'DALGA', clue:'Hokusai’nin ünlü baskısındaki', art:'dalga' },
+     { a:'KABUKİ', clue:'Boyalı yüzlü tiyatro', art:'kabuki' },
+     { a:'ALTIN', clue:'Kintsugi’nin parıltısı', art:'kintsugi' }
+    ],
+    cross:[['KİNTSUGİ','Altınla onarım sanatı'],['HOKUSAİ','Büyük Dalga’nın ustası'],['HİROSHİGE','Van Gogh’un kopyaladığı usta'],['MAKYAJ','Kabuki yüzündeki boya'],['KABUKİ','Japon tiyatrosu'],['SERAMİK','Kintsugi ile onarılır'],['BASKI','Ukiyo-e bir ahşap ... sanatıdır'],['DALGA','Denizde kabarır'],['ALTIN','Sarı değerli maden']],
+    quiz:[
+     { q:'Büyük Dalga’yı kim yaptı?', o:['Hiroshige','Hokusai','Van Gogh'], r:1, e:'Eser Hokusai’nindir.' },
+     { q:'Kintsugi’de çatlaklar ne yapılır?', o:['Boyanıp gizlenir','Altınla belli edilir','Zımparalanır'], r:1, e:'Onarım izi özellikle görünür bırakılır.' },
+     { q:'Kabuki’de bugün kadın rollerini kim oynar?', o:['Kuklalar','Kadın oyuncular','Erkek oyuncular'], r:2, e:'Kadın rollerini oynayan erkek oyunculara onnagata denir.' }
     ] }
  ]},
  { id:'it', name:'İtalya', art:'pizza', image:'gorseller/italya.jpg', topics:[
@@ -155,6 +191,42 @@ window.CONTENT = [
      { q:'Pisa Kulesi neden eğildi?', o:['Deprem yüzünden','Yumuşak zemin yüzünden','Bilerek eğik yapıldı'], r:1, e:'Zemin kulenin ağırlığını eşit taşıyamadı.' },
      { q:'Venedik yaklaşık kaç küçük adaya yayılır?', o:['12','118','1000'], r:1, e:'UNESCO 118 adadan söz eder.' },
      { q:'Kolezyum ne zaman açıldı?', o:['MS 80','1173','1088'], r:0, e:'İmparator Titus döneminde, MS 80’de açıldı.' }
+    ] },
+  { id:'sanat', name:'Sanat', color:'#14858A',
+    cards:[
+     { title:'Davut heykeli', sub:'Mermerden bir genç', art:'davut', text:'Michelangelo’nun 1501–1504 arasında yonttuğu heykel 5 metreyi aşar. Floransa’daki Accademia Galerisi’ndedir.' },
+     { title:'Mona Lisa', sub:'Gizemli gülümseme', art:'tablo', text:'Leonardo da Vinci’nin ünlü portresi 16. yüzyıl başında yapıldı. Bugün Paris’teki Louvre Müzesi’ndedir.' },
+     { title:'Opera', sub:'Sahnede şarkıyla hikâye', art:'opera', text:'Opera İtalya’da doğdu. İtalyan opera şarkıcılığı geleneği 2023’te UNESCO listesine girdi.' },
+     { title:'Yarım kalmış mermer', sub:'Bunu biliyor muydun?', art:'mermer', surprise:true, text:'Michelangelo Davut’u, başka heykeltıraşların başlayıp bıraktığı, yıllarca açıkta bekleyen bir mermer bloktan çıkardı.' }
+    ],
+    words:[
+     { a:'DAVUT', clue:'Michelangelo’nun mermer genci', art:'davut' },
+     { a:'OPERA', clue:'Şarkıyla oynanan sahne sanatı', art:'opera' },
+     { a:'TABLO', clue:'Mona Lisa bir ...', art:'tablo' }
+    ],
+    cross:[['LEONARDO','Mona Lisa’nın ressamı'],['FLORANSA','Davut’un şehri'],['GÜLÜMSEME','Mona Lisa’nın gizemi'],['MERMER','Davut’un malzemesi'],['HEYKEL','Davut bir ...'],['PORTRE','Kişi resmi'],['OPERA','İtalya’da doğan sahne sanatı'],['SAHNE','Operacının durduğu yer'],['LOUVRE','Mona Lisa’nın müzesi']],
+    quiz:[
+     { q:'Davut heykelini kim yaptı?', o:['Leonardo','Raffaello','Michelangelo'], r:2, e:'Heykel Michelangelo’nundur.' },
+     { q:'Mona Lisa hangi müzededir?', o:['Louvre','Uffizi','Accademia'], r:0, e:'Tablo Paris’teki Louvre’da sergilenir.' },
+     { q:'Davut heykeli hangi şehirdedir?', o:['Roma','Floransa','Napoli'], r:1, e:'Aslı Accademia Galerisi’ndedir.' }
+    ] },
+  { id:'gelenek', name:'Gelenekler', color:'#E5A43A',
+    cards:[
+     { title:'Venedik Karnavalı', sub:'Maskeler sokakta', art:'maske', text:'Şubat dolaylarında kutlanır; süslü kostümler ve maskelerle ünlüdür.' },
+     { title:'Siena Palio’su', sub:'Meydanda at yarışı', art:'palio', text:'Yılda iki kez, 2 Temmuz ve 16 Ağustos’ta yapılır. Mahalleler eyersiz atlarla şehir meydanında yarışır.' },
+     { title:'Cremona kemanları', sub:'Elde yapılan ses', art:'keman', text:'Stradivari’nin şehri Cremona’da kemanlar hâlâ elde yapılır. Bu ustalık 2012’de UNESCO listesine girdi.' },
+     { title:'Mantar avcıları', sub:'Bunu biliyor muydun?', art:'trufl', surprise:true, text:'İtalya’da eğitimli köpeklerle yer altındaki trüf mantarını arama geleneği 2021’de UNESCO listesine girdi.' }
+    ],
+    words:[
+     { a:'MASKE', clue:'Karnavalda yüze takılır', art:'maske' },
+     { a:'KEMAN', clue:'Cremona’nın ustalığı', art:'keman' },
+     { a:'SİENA', clue:'Palio’nun şehri', art:'palio' }
+    ],
+    cross:[['KARNAVAL','Maskeli kutlama'],['CREMONA','Keman ustalarının şehri'],['MEYDAN','Palio burada koşulur'],['MAHALLE','Palio’da yarışan taraf'],['KÖPEK','Trüf avcısının yardımcısı'],['KEMAN','Yaylı çalgı'],['MASKE','Yüzü gizler'],['SİENA','Toskana’da bir şehir'],['TRÜF','Yer altında yetişen mantar']],
+    quiz:[
+     { q:'Siena Palio’su ne yarışıdır?', o:['Kayık','At','Bisiklet'], r:1, e:'Mahalleler atlarla yarışır.' },
+     { q:'Cremona hangi ustalığıyla ünlüdür?', o:['Keman yapımı','Cam üfleme','Saat yapımı'], r:0, e:'Stradivari de Cremonalıydı.' },
+     { q:'Trüf aramada kim yardım eder?', o:['Şahin','Kedi','Köpek'], r:2, e:'Eğitimli köpekler kokuyu bulur.' }
     ] }
  ]},
  { id:'mx', name:'Meksika', art:'tako', image:'gorseller/meksika.jpg', topics:[
@@ -193,13 +265,49 @@ window.CONTENT = [
      { q:'Chichén Itzá hangi uygarlığın kentidir?', o:['Maya','İnka','Roma'], r:0, e:'Bir Maya kentidir.' },
      { q:'Mariachi nedir?', o:['Bir yemek','Müzik topluluğu','Bir dans kostümü'], r:1, e:'Şarkı söyleyip çalan topluluklardır.' },
      { q:'Guinness’e göre hacimce en büyük piramit nerede?', o:['Giza','Cholula','Chichén Itzá'], r:1, e:'Cholula Piramidi’nin hacmi Giza’dakini aşar.' }
+    ] },
+  { id:'sanat', name:'Sanat', color:'#14858A',
+    cards:[
+     { title:'Frida Kahlo', sub:'Renkli otoportreler', art:'frida', text:'Meksikalı ressam otoportreleriyle tanınır. Coyoacán’daki Mavi Ev bugün onun müzesidir.' },
+     { title:'Duvar resimleri', sub:'Sokakta tarih', art:'mural', text:'Diego Rivera ve çağdaşları, ülkenin tarihini herkes görsün diye dev duvarlara resmetti.' },
+     { title:'Talavera', sub:'Elde boyanan seramik', art:'talavera', text:'Puebla ve Tlaxcala’nın sırlı, mavi desenli seramiği. Yapım ustalığı 2019’da UNESCO listesine girdi.' },
+     { title:'Rüyadan çıkan hayvanlar', sub:'Bunu biliyor muydun?', art:'alebrije', surprise:true, text:'Rengârenk hayal yaratıkları alebrije’leri, sanatçı Pedro Linares’in bir ateşli hastalıkta gördüğü düşlerden yola çıkarak yaptığı anlatılır.' }
+    ],
+    words:[
+     { a:'FRİDA', clue:'Mavi Ev’in ressamı', art:'frida' },
+     { a:'DUVAR', clue:'Rivera’nın tuvali', art:'mural' },
+     { a:'MAVİ', clue:'Frida’nın evinin rengi', art:'frida' }
+    ],
+    cross:[['ALEBRİJE','Renkli hayal yaratığı'],['TALAVERA','Puebla’nın seramiği'],['SERAMİK','Fırınlanmış toprak işi'],['RİVERA','Ünlü duvar ressamı'],['PORTRE','Kişi resmi'],['PUEBLA','Talavera’nın şehri'],['DUVAR','Mural buraya yapılır'],['FRİDA','Kahlo’nun adı'],['RÜYA','Alebrije’nin doğduğu yer']],
+    quiz:[
+     { q:'Frida Kahlo en çok neyiyle tanınır?', o:['Otoportreleriyle','Heykelleriyle','Şarkılarıyla'], r:0, e:'Kendini defalarca resmetti.' },
+     { q:'Talavera nedir?', o:['Bir dans','Sırlı seramik','Bir çalgı'], r:1, e:'Elde biçimlenip boyanır.' },
+     { q:'Diego Rivera hangi eserleriyle ünlüdür?', o:['Cam süslemeler','Halılar','Duvar resimleri'], r:2, e:'Muralizmin öncülerindendir.' }
+    ] },
+  { id:'doga', name:'Doğa ve tarih', color:'#3F7A3A',
+    cards:[
+     { title:'Teotihuacan', sub:'Güneş Piramidi', art:'teo', text:'Aztekler’den yüzyıllar önce kurulan bu kentin Güneş Piramidi bugün hâlâ yükselir. Adı Aztekler verdi.' },
+     { title:'Gölün üstünde başkent', sub:'Tenochtitlan', art:'gol', text:'Aztek başkenti 1325’te bir gölün ortasındaki adada kuruldu. Bugünkü Mexico City onun üstünde durur.' },
+     { title:'Kral kelebekleri', sub:'Milyonlarca kanat', art:'kelebek', text:'Kral kelebekleri kışı Meksika’nın dağ ormanlarında geçirmek için binlerce kilometre uçar. Koruma alanı 2008’de UNESCO listesine girdi.' },
+     { title:'Gülümseyen aksolotl', sub:'Bunu biliyor muydun?', art:'aksolotl', surprise:true, text:'Xochimilco kanallarında yaşayan bu semender kopan bacağını yeniden çıkarabilir.' }
+    ],
+    words:[
+     { a:'AZTEK', clue:'Tenochtitlan’ı kuran halk', art:'gol' },
+     { a:'KELEBEK', clue:'Kışı Meksika’da geçirir', art:'kelebek' },
+     { a:'GÜNEŞ', clue:'Teotihuacan piramidinin adı', art:'teo' }
+    ],
+    cross:[['KELEBEK','Kanatlı göçmen'],['AKSOLOTL','Bacağını yenileyen semender'],['SEMENDER','Aksolotl nasıl bir hayvan?'],['PİRAMİT','Teotihuacan’da yükselen'],['AZTEK','Eski bir uygarlık'],['ORMAN','Kelebekler burada kışlar'],['GÜNEŞ','Büyük piramidin adı'],['ADA','Tenochtitlan bunun üstünde kuruldu'],['GÖÇ','Kelebeklerin uzun yolculuğu']],
+    quiz:[
+     { q:'Tenochtitlan’ın üstünde bugün hangi şehir var?', o:['Cancún','Mexico City','Puebla'], r:1, e:'Başkent eski Aztek kentinin üstündedir.' },
+     { q:'Aksolotl neyiyle ünlüdür?', o:['Kopan uzvunu yenilemesiyle','Uçmasıyla','Işık saçmasıyla'], r:0, e:'Bacaklarını yeniden çıkarabilir.' },
+     { q:'Kral kelebekleri Meksika’ya ne zaman gelir?', o:['Yazın yumurtlamaya','Baharda beslenmeye','Kışı geçirmeye'], r:2, e:'Dağ ormanlarında kışlarlar.' }
     ] }
  ]}
 ];
 // Bağlantı modu: her kelime yalnızca tek ülkeyle ilişkilendirilebilmeli.
 window.GRUPLAR = {
  tr:['BAKLAVA','KARAGÖZ','EBRU','KIRKPINAR','EFES','CEZVE','KİLİM','HACİVAT'],
- jp:['SUŞİ','RAMEN','HANAMİ','KİMONO','ORİGAMİ','MAÇA','VASABİ'],
- it:['PİZZA','ESPRESSO','KOLEZYUM','GONDOL','VENEDİK','BOLOGNA','MOZZARELLA'],
- mx:['TAKO','MARİACHİ','KUKULKAN','CHOLULA','AVOKADO','TORTİLLA','SALSA']
+ jp:['SUŞİ','RAMEN','HANAMİ','KİMONO','ORİGAMİ','MAÇA','VASABİ','FUJİ','KABUKİ','KİNTSUGİ','HİMEJİ'],
+ it:['PİZZA','ESPRESSO','KOLEZYUM','GONDOL','VENEDİK','BOLOGNA','MOZZARELLA','PALİO','CREMONA','FLORANSA','LEONARDO'],
+ mx:['TAKO','MARİACHİ','KUKULKAN','CHOLULA','AVOKADO','TORTİLLA','SALSA','FRİDA','ALEBRİJE','TALAVERA','AKSOLOTL']
 };

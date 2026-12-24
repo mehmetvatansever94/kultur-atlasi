@@ -1,6 +1,6 @@
 // Her yayında SURUM'u artır; eski önbellek silinir.
-const SURUM = 'atlas-v6';
-const DOSYALAR = ['./','index.html','style.css','art.js','content.js','crossword.js','app.js','kurulum.js',
+const SURUM = 'atlas-v9';
+const DOSYALAR = ['./','index.html','style.css','art.js','content.js','crossword.js','app.js','modlar.js','gorseller/demli.jpg','gorseller/cay.jpg','gorseller/baklava.jpg','kurulum.js',
   'manifest.webmanifest','ikon/apple-180.png','ikon/icon-192.png','ikon/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(SURUM).then(c => c.addAll(DOSYALAR.map(u => new Request(u, {cache:'reload'})))).then(() => self.skipWaiting())));

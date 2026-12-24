@@ -74,3 +74,90 @@ button.review{width:100%;align-items:center;margin-top:0;border-color:#1E3A8A}
 .restart{align-self:flex-end;background:none;color:#1E3A8A;min-height:32px;margin-bottom:-8px;font-size:14px}
 button.daily{width:100%}.marks{font-size:22px;line-height:1.8}
 .badge{padding:14px 8px}.badge b{display:block}
+.art svg g.sway,.art svg g.bob,.art svg g.pulse,.art svg g.flap{transform-box:fill-box;transform-origin:center}
+.art svg g.sway{animation:sway 4s ease-in-out infinite;transform-origin:50% 90%}
+.art svg g.bob{animation:bob 5s ease-in-out infinite}
+.art svg g.pulse{animation:pulse 3s ease-in-out infinite}
+.art svg g.flap{animation:flap 1.6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes pulse{50%{opacity:.55}}
+@keyframes flap{50%{transform:scaleX(.6)}}
+/* eski çizimlerdeki buharlar */
+.art svg path[stroke="#F6F1E7"][stroke-linecap="round"]:last-child{animation:bob 3s ease-in-out infinite}
+
+.top{display:flex;gap:10px;align-items:center}.lv{width:48px;height:48px;border-radius:50%;background:#E5A43A;display:grid;place-items:center;font-size:21px;color:#1C1A17;border:3px solid #fff;flex:none}
+.xp{flex:1;min-width:0}.xp p{font-size:14px}.xp span,.timer{display:block;height:8px;border-radius:4px;background:#D8CFBC;overflow:hidden;margin-top:4px}.xp i,.timer i{display:block;height:100%;background:#14858A;transition:width .3s}
+.chip{font-weight:800;white-space:nowrap}
+.guide{display:flex;gap:10px;align-items:center;text-align:left;width:100%}.guide p{flex:1;background:#fff;border-radius:18px;padding:12px 16px;color:#1C1A17;position:relative}
+.guide p::before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#fff}
+.bird{width:68px;height:62px;flex:none;animation:bob 3s ease-in-out infinite}.bird .wing{transform-origin:34px 40px;animation:wing 1.2s ease-in-out infinite}@keyframes wing{50%{transform:rotate(-18deg)}}
+.center>.bird{width:120px;height:108px}
+.map{display:flex;flex-direction:column;gap:6px;position:relative;padding:4px 0}
+.map::before{content:'';position:absolute;top:50px;bottom:50px;left:50%;border-left:5px dashed #D8CFBC}
+.stop{position:relative;display:flex;gap:12px;align-items:center;background:none;padding:4px 0;text-align:left;width:72%;align-self:flex-start}
+.stop:nth-child(even){align-self:flex-end;flex-direction:row-reverse;text-align:right}
+.ring{width:96px;height:96px;border-radius:50%;padding:6px;flex:none;background:conic-gradient(#E5A43A calc(var(--p)*1%),#D8CFBC 0)}
+.ring>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;background:#E9E2D3;border:3px solid #F6F1E7;font-size:28px}
+.label{background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 6px 18px #1e1e3c1a}.label b{font-size:18px}
+.stop.locked .label{background:#E9E2D3;box-shadow:none}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.modes button{background:#fff;padding:12px 4px;border:2px solid #1E3A8A}.modes s{display:block;text-decoration:none;font-size:30px}
+.pic.big{height:min(340px,42dvh)}
+.memory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.memory button{aspect-ratio:1;background:#1E3A8A;color:#fff;padding:0;overflow:hidden;position:relative}
+.memory button em{font-style:normal;font-size:34px}.memory button.up{background:#fff;color:#1C1A17;animation:flip .25s ease-out}.memory button.up b{display:block;padding:6px;font-size:15px}.memory button.got{outline:4px solid #2F6B2F;outline-offset:-4px}
+@keyframes flip{from{transform:scaleX(.1)}}
+.time{font-size:20px}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:0 20px;background:#fff;min-height:58px}.setting em{font-style:normal;color:#1E3A8A}.setting.danger{color:#A8321C;justify-content:center;margin-top:auto}
+:root[data-mode=dark] body{background:#17161C;color:#F1ECE2}
+:root[data-mode=dark] p,:root[data-mode=dark] small,:root[data-mode=dark] .trial{color:#B9B2A6}
+:root[data-mode=dark] button{background:#302E38;color:#F1ECE2}
+:root[data-mode=dark] .primary,:root[data-mode=dark] .letters button,:root[data-mode=dark] .daily,:root[data-mode=dark] .memory button,:root[data-mode=dark] .tiles button.sel{background:#3553B8;color:#fff}
+:root[data-mode=dark] .daily.done{background:#2F6B2F}
+:root[data-mode=dark] .daily small{color:#DCE4FA}
+:root[data-mode=dark] .back,:root[data-mode=dark] .restart{background:none;color:#9DB2FF}
+:root[data-mode=dark] .hero,:root[data-mode=dark] .country,:root[data-mode=dark] .passport,:root[data-mode=dark] .topic.open,:root[data-mode=dark] article,:root[data-mode=dark] .option,:root[data-mode=dark] .clue,:root[data-mode=dark] .mini.got,:root[data-mode=dark] .slots span,:root[data-mode=dark] .grid button,:root[data-mode=dark] .keys button,:root[data-mode=dark] .guide p,:root[data-mode=dark] .label,:root[data-mode=dark] .modes button,:root[data-mode=dark] .setting,:root[data-mode=dark] .tiles button,:root[data-mode=dark] .memory button.up{background:#24222B;color:#F1ECE2}
+:root[data-mode=dark] .topic,:root[data-mode=dark] .mini,:root[data-mode=dark] .keys button.wide,:root[data-mode=dark] .stop.locked .label,:root[data-mode=dark] .country.locked,:root[data-mode=dark] .ring>span{background:#302E38}
+:root[data-mode=dark] .stop{background:none}
+:root[data-mode=dark] .guide p::before{border-right-color:#24222B}
+:root[data-mode=dark] .clue p,:root[data-mode=dark] .guide p{color:#F1ECE2}
+:root[data-mode=dark] .option.ok{background:#2F6B2F}
+:root[data-mode=dark] .option.bad{background:#A8321C}
+:root[data-mode=dark] .grid button.act{background:#2C3A68}
+:root[data-mode=dark] .grid button.ok{background:#27502A}
+:root[data-mode=dark] .grid button.cur{background:#7A5A10}
+:root[data-mode=dark] article.surprise{background:#2E2718}
+:root[data-mode=dark] article strong{color:#FF9B84}
+:root[data-mode=dark] .ring>span{border-color:#17161C}
+:root[data-mode=dark] .setting.danger{color:#FF9B84}
+:root[data-mode=dark] .setting em,:root[data-mode=dark] .mini.got,:root[data-mode=dark] .passport em{color:#FF9B84}
+@media (prefers-color-scheme:dark){
+:root:not([data-mode=light]) body{background:#17161C;color:#F1ECE2}
+:root:not([data-mode=light]) p,:root:not([data-mode=light]) small,:root:not([data-mode=light]) .trial{color:#B9B2A6}
+:root:not([data-mode=light]) button{background:#302E38;color:#F1ECE2}
+:root:not([data-mode=light]) .primary,:root:not([data-mode=light]) .letters button,:root:not([data-mode=light]) .daily,:root:not([data-mode=light]) .memory button,:root:not([data-mode=light]) .tiles button.sel{background:#3553B8;color:#fff}
+:root:not([data-mode=light]) .daily.done{background:#2F6B2F}
+:root:not([data-mode=light]) .daily small{color:#DCE4FA}
+:root:not([data-mode=light]) .back,:root:not([data-mode=light]) .restart{background:none;color:#9DB2FF}
+:root:not([data-mode=light]) .hero,:root:not([data-mode=light]) .country,:root:not([data-mode=light]) .passport,:root:not([data-mode=light]) .topic.open,:root:not([data-mode=light]) article,:root:not([data-mode=light]) .option,:root:not([data-mode=light]) .clue,:root:not([data-mode=light]) .mini.got,:root:not([data-mode=light]) .slots span,:root:not([data-mode=light]) .grid button,:root:not([data-mode=light]) .keys button,:root:not([data-mode=light]) .guide p,:root:not([data-mode=light]) .label,:root:not([data-mode=light]) .modes button,:root:not([data-mode=light]) .setting,:root:not([data-mode=light]) .tiles button,:root:not([data-mode=light]) .memory button.up{background:#24222B;color:#F1ECE2}
+:root:not([data-mode=light]) .topic,:root:not([data-mode=light]) .mini,:root:not([data-mode=light]) .keys button.wide,:root:not([data-mode=light]) .stop.locked .label,:root:not([data-mode=light]) .country.locked,:root:not([data-mode=light]) .ring>span{background:#302E38}
+:root:not([data-mode=light]) .stop{background:none}
+:root:not([data-mode=light]) .guide p::before{border-right-color:#24222B}
+:root:not([data-mode=light]) .clue p,:root:not([data-mode=light]) .guide p{color:#F1ECE2}
+:root:not([data-mode=light]) .option.ok{background:#2F6B2F}
+:root:not([data-mode=light]) .option.bad{background:#A8321C}
+:root:not([data-mode=light]) .grid button.act{background:#2C3A68}
+:root:not([data-mode=light]) .grid button.ok{background:#27502A}
+:root:not([data-mode=light]) .grid button.cur{background:#7A5A10}
+:root:not([data-mode=light]) article.surprise{background:#2E2718}
+:root:not([data-mode=light]) article strong{color:#FF9B84}
+:root:not([data-mode=light]) .ring>span{border-color:#17161C}
+:root:not([data-mode=light]) .setting.danger{color:#FF9B84}
+:root:not([data-mode=light]) .setting em,:root:not([data-mode=light]) .mini.got,:root:not([data-mode=light]) .passport em{color:#FF9B84}
+}
+.ring .art{width:100%}
+button:focus-visible,input:focus-visible{outline:3px solid #E5A43A;outline-offset:2px}
+
+.mascot{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:10px 14px;text-align:left;font-weight:400}.mascot span{flex:1}.mascot b{display:block;color:#A8321C}
+.mascot img,.guide img{border-radius:50%;flex:none;background:#F6F1E7;animation:bob 3s ease-in-out infinite}.guide img{width:64px;height:64px}
+:root[data-mode=dark] .mascot{background:#24222B}
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]) .mascot{background:#24222B}}
