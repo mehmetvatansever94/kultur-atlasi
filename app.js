@@ -64,11 +64,26 @@ function newCross(){
 const keysOf = w => [...w.a].map((_,i)=>(w.r+(w.d?i:0))+','+(w.c+(w.d?0:i)));
 const solvedWord = w => keysOf(w).every(k => st.cells[k].val === st.cells[k].ch);
 
+const options = (q, attr) => {
+  const done = st.ans!=null;
+  return mix(q.o.map((_,i)=>i), seeded(q.q)).map(i=>`<button class="option ${done&&i===q.r?'ok':done&&i===st.ans?'bad':''}" ${attr}="${i}">${q.o[i]}${done&&i===q.r?' ✓':done&&i===st.ans?' ✕':''}</button>`).join('');
+};
+// yanlış bilinen sorular tekrar listesine girer
+const remember = (q, right) => {
+  const rest = (save.wrong||[]).filter(x=>x!==q.q);
+  save.wrong = right ? rest : [...rest, q.q]; persist();
+};
+// yarım kalan bölüm: içerik değiştiyse eski kayıt kullanılmaz
+const RUN = ['cards','word','quiz','cross'];
+const signature = t => seeded(JSON.stringify([t.cards,t.words,t.quiz,t.cross]))();
+const savedRun = (c,t) => { const r=save.run?.[c.id+t.id]; return r && r.v===signature(t) && (r.s.screen!=='cards'||r.s.i>0) ? r.s : null; };
+
 const screens = {
   home(){
     return `<header class="row between"><div><p>${rank()} · ${total()} puan</p><h1>Bugün nereyi keşfedelim?</h1></div>
     <button class="icon" data-act="mute" aria-label="Ses ${save.mute?'kapalı':'açık'}">${save.mute?'🔇':'🔊'}</button></header>
     ${dailyCard()}
+    ${save.wrong?.length?`<button class="passport review" data-act="review"><b>Yanlışlarını tekrar et</b><em>${save.wrong.length} soru →</em></button>`:''}
     ${CONTENT.map((c,i)=>{ const open=unlocked(i), done=playable(c).filter(t=>save.stamps[key(c,t)]).length;
       return open ? `<button class="country" data-country="${c.id}"><div class="thumb">${art(c.art,c.image)}</div><span><b>${c.name}</b><small>${done}/${playable(c).length} damga</small></span><i>${done?'Devam':'Başla'}</i></button>`
       : `<div class="country locked"><div class="thumb">🔒</div><span><b>${c.name}</b><small>${CONTENT[i-1].name} damgası alınca açılır</small></span></div>`; }).join('')}
@@ -80,13 +95,14 @@ const screens = {
     const all = CONTENT.flatMap(c=>playable(c).map(t=>({c,t,k:key(c,t)})));
     return `${back('home','Atlas')}<h1>Pasaportun</h1><p>${rank()} · ${total()} puan</p><div class="pages">${all.map(({c,t,k})=>save.stamps[k]
       ? `<div class="mini got"><b>${c.name}</b><small>${t.name}</small>${starRow(starsOf(k))}</div>`
-      : `<div class="mini"><b>${c.name}</b><small>${t.name}</small><small>boş</small></div>`).join('')}</div>`;
+      : `<div class="mini"><b>${c.name}</b><small>${t.name}</small><small>boş</small></div>`).join('')}</div>
+    <h2>Rozetler</h2><div class="pages">${badges().map(([name,how,got])=>`<div class="mini badge ${got?'got':''}"><b>${got?'🏅 ':''}${name}</b><small>${how}</small></div>`).join('')}</div>`;
   },
   topics(){
     const c = country();
     return `${back('home','Atlas')}<h1>${c.name}</h1><p>Önce gör ve oku, sonra bulmacayla pekiştir.</p>` +
     c.topics.map(t => t.cards
-      ? `<button class="topic open" data-topic="${t.id}"><s>${art(t.cards[0].art)}</s><span><b>${t.name}</b><small>${save.stamps[key(c,t)]?'En iyi: '+(save.best[key(c,t)]||0)+' puan':'Kartlar · kelimeler · sorular · kare bulmaca'}</small></span>${save.stamps[key(c,t)]?starRow(starsOf(key(c,t))):''}</button>`
+      ? (savedRun(c,t)?`<button class="restart" data-restart="${t.id}">${t.name}: baştan başla</button>`:'') + `<button class="topic open" data-topic="${t.id}"><s>${art(t.cards[0].art)}</s><span><b>${t.name}</b><small>${savedRun(c,t)?'Kaldığın yerden devam et':save.stamps[key(c,t)]?'En iyi: '+(save.best[key(c,t)]||0)+' puan':'Kartlar · kelimeler · sorular · kare bulmaca'}</small></span>${save.stamps[key(c,t)]?starRow(starsOf(key(c,t))):''}</button>`
       : `<div class="topic"><s style="background:${t.color}"></s><span><b>${t.name}</b><small>Yakında</small></span></div>`).join('');
   },
   cards(){
@@ -108,7 +124,7 @@ const screens = {
   quiz(){
     const list = topic().quiz, q = list[st.i], done = st.ans!=null;
     return `${back('topics','Bölümler')}<p>Bilgi sorusu · ${st.i+1} / ${list.length}</p><h1>${q.q}</h1>
-    ${q.o.map((o,i)=>`<button class="option ${done&&i===q.r?'ok':done&&i===st.ans?'bad':''}" data-answer="${i}">${o}${done&&i===q.r?' ✓':done&&i===st.ans?' ✕':''}</button>`).join('')}
+    ${options(q,'data-answer')}
     ${done?`<p role="status">${q.e}</p><button class="primary bottom" data-act="nextQ">${st.i<list.length-1?'Devam':'Büyük bulmacaya geç'}</button>`:''}`;
   },
   cross(){
@@ -136,6 +152,7 @@ const screens = {
 };
 let shown = '';
 function render(){
+  if (RUN.includes(st.screen)) { save.run = save.run||{}; save.run[st.c+st.t] = {v:signature(topic()), s:st}; persist(); }
   const id = [st.screen, st.i, st.t, st.c].join(); // giriş animasyonu yalnız yeni ekranda
   $.innerHTML = screens[st.screen](); $.className = st.screen + (id===shown?'':' enter'); shown = id;
 }
@@ -194,19 +211,24 @@ const acts = {
   stamp(){
     const k = st.c+st.t, stars = st.hints<=1 && st.score===topic().quiz.length ? 3 : st.hints<=4 ? 2 : 1;
     save.stamps[k] = Math.max(starsOf(k), stars);
-    save.best[k] = Math.max(save.best[k]||0, st.points); persist();
+    save.best[k] = Math.max(save.best[k]||0, st.points); delete save.run?.[k]; persist();
     go('done',{stars}); sfx.win(); buzz([40,60,80]); confetti();
   }
 };
 $.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.go) return go(d.go, d.go==='cards'?{i:0}:{});
+  if (d.go) return go(d.go, d.go==='cards'?{i:0,points:0,hints:0}:{});
   if (d.country) return go('topics',{c:d.country});
-  if (d.topic) return go('cards',{t:d.topic,i:0,points:0,hints:0});
+  if (d.topic) {
+    const run = savedRun(country(), country().topics.find(t=>t.id===d.topic));
+    if (run) { st = run; render(); return window.scrollTo(0,0); }
+    return go('cards',{t:d.topic,i:0,points:0,hints:0});
+  }
+  if (d.restart) { delete save.run[st.c+d.restart]; persist(); return render(); }
   if (d.act) return acts[d.act]();
   if (d.letter) return pick(+d.letter);
-  if (d.answer && st.ans==null) { st.ans=+d.answer; if (st.ans===topic().quiz[st.i].r) { st.score++; addScore(100); sfx.good(); } else { sfx.bad(); buzz(120); } return render(); }
+  if (d.answer && st.ans==null) { st.ans=+d.answer; remember(topic().quiz[st.i], st.ans===topic().quiz[st.i].r); if (st.ans===topic().quiz[st.i].r) { st.score++; addScore(100); sfx.good(); } else { sfx.bad(); buzz(120); } return render(); }
   if (d.cell) {
     const ids = st.cells[d.cell].w;
     const cur = keysOf(st.x.words[st.sel])[st.pos];
@@ -233,15 +255,16 @@ function makeLink(rnd){
 }
 function dailyCard(){
   const n = streak();
+  const half = save.daily?.day===dayKey() && save.daily.answers.length;
   return doneToday()
-    ? `<div class="daily done"><span><b>Bugünkü görev tamam ✓</b><small>Yarın yenisi gelecek</small></span><em>🔥 ${n} gün</em></div>`
-    : `<button class="daily" data-act="startDaily"><span><b>Günün görevi</b><small>3 soru + 1 Bağlantı</small></span><em>🔥 ${n} gün</em></button>`;
+    ? `<button class="daily done" data-go="streak"><span><b>Bugünkü görev tamam ✓</b><small>Sonucunu gör ve paylaş</small></span><em>🔥 ${n} gün</em></button>`
+    : `<button class="daily" data-act="startDaily"><span><b>Günün görevi</b><small>${half?'Kaldığın yerden devam et':'3 soru + 1 Bağlantı'}</small></span><em>🔥 ${n} gün</em></button>`;
 }
 const countryName = id => CONTENT.find(c=>c.id===id).name;
 screens.dq = () => {
   const q = st.qs[st.i], done = st.ans!=null;
   return `${back('home','Atlas')}<p>Günün görevi · soru ${st.i+1} / 3 · ${q.country}</p><h1>${q.q}</h1>
-  ${q.o.map((o,i)=>`<button class="option ${done&&i===q.r?'ok':done&&i===st.ans?'bad':''}" data-da="${i}">${o}${done&&i===q.r?' ✓':done&&i===st.ans?' ✕':''}</button>`).join('')}
+  ${options(q,'data-da')}
   ${done?`<p role="status">${q.e}</p><button class="primary bottom" data-act="nextDq">${st.i<2?'Devam':'Bağlantıya geç'}</button>`:''}`;
 };
 screens.link = () => {
@@ -255,7 +278,33 @@ screens.link = () => {
     ? `<button class="primary bottom" data-act="${L.daily?'finishDaily':'freeLink'}">${L.daily?'Görevi bitir':'Yeni bulmaca'}</button>`
     : `<p class="msg">Kalan hata hakkı: ${'●'.repeat(4-L.miss)}${'○'.repeat(L.miss)}</p><div class="row bottom"><button data-act="clearLink">Temizle</button><button class="primary" data-act="checkLink" ${L.sel.length===4?'':'disabled'}>Kontrol et</button></div>`}`;
 };
-screens.streak = () => `<div class="center"><div class="flame">🔥</div><h1>${streak()} günlük seri</h1><p>${st.score} soru ve ${st.link.found.length} grup doğru. +${st.gain} puan</p><p>En uzun serin: ${save.streak.best} gün</p></div><button class="primary bottom" data-go="home">Atlasa dön</button>`;
+screens.streak = () => {
+  const p = save.daily?.marks ? save.daily : null;
+  return `<div class="center"><div class="flame">🔥</div><h1>${streak()} günlük seri</h1>
+  ${p?`<p>${p.marks.filter(Boolean).length} soru ve ${p.found.length} grup doğru. +${p.gain} puan</p><p class="marks">${squares(p)}</p>`:''}
+  <p>En uzun serin: ${save.streak.best} gün</p><p class="msg" role="status">${st.note||''}</p></div>
+  ${p?`<button class="primary bottom" data-act="share">Sonucu paylaş</button><button data-go="home">Atlasa dön</button>`:`<button class="primary bottom" data-go="home">Atlasa dön</button>`}`;
+};
+const squares = p => `Sorular ${p.marks.map(m=>m?'🟩':'🟥').join('')}<br>Bağlantı ${'🟩'.repeat(p.found.length)}${'⬜'.repeat(4-p.found.length)} (${p.miss} hata)`;
+screens.rq = () => {
+  const q = st.qs[st.i];
+  if (!q) return `<div class="center"><h1>Tekrar bitti</h1><p>${st.qs.length} sorudan ${st.score} tanesini bu kez bildin.</p></div><button class="primary bottom" data-go="home">Atlasa dön</button>`;
+  return `${back('home','Atlas')}<p>Tekrar · ${st.i+1} / ${st.qs.length} · ${q.country}</p><h1>${q.q}</h1>${options(q,'data-rq')}
+  ${st.ans!=null?`<p role="status">${q.e}</p><button class="primary bottom" data-act="nextRq">${st.i<st.qs.length-1?'Devam':'Bitir'}</button>`:''}`;
+};
+const badges = () => {
+  const stamps = Object.keys(save.stamps), best = save.streak?.best||0;
+  const all = CONTENT.flatMap(c=>playable(c).map(t=>key(c,t)));
+  return [
+    ['İlk damga','Bir bölümü bitir', stamps.length>0],
+    ['Üç yıldız','Bir bölümden 3 yıldız al', stamps.some(k=>starsOf(k)===3)],
+    ['Hatasız Bağlantı','Hiç hata yapmadan 4 grubu bul', !!save.flawless],
+    ['Alışkanlık','3 günlük seri yap', best>=3],
+    ['Sadık gezgin','7 günlük seri yap', best>=7],
+    ['Dünya turu','Her ülkeden bir damga al', CONTENT.every(c=>playable(c).some(t=>save.stamps[key(c,t)]))],
+    ['Tam pasaport','Bütün damgaları topla', all.every(k=>save.stamps[k])]
+  ];
+};
 Object.assign(acts, {
   startDaily(){
     const day=dayKey(), rnd=seeded(day), qs=mix(allQuestions(),rnd).slice(0,3), link={...makeLink(rnd), daily:true};
@@ -272,7 +321,7 @@ Object.assign(acts, {
     const L=st.link, picked=L.sel.map(i=>L.tiles[i].c);
     if (picked.length!==4) return;
     const most=Math.max(...picked.map(c=>picked.filter(x=>x===c).length));
-    if (most===4){ L.found.push(picked[0]); L.sel=[]; L.msg='Doğru grup!'; L.found.length===4 ? (sfx.win(), confetti()) : sfx.good(); buzz(30); }
+    if (most===4){ L.found.push(picked[0]); L.sel=[]; L.msg='Doğru grup!'; L.found.length===4 ? (sfx.win(), confetti()) : sfx.good(); buzz(30); if (L.found.length===4 && !L.miss) { save.flawless=true; persist(); } }
     else { L.miss++; L.msg = most===3 ? 'Çok yakın: biri farklı.' : 'Bu dörtlü aynı gruptan değil.'; sfx.bad(); buzz(120); }
     if (L.daily){ save.daily.found=[...L.found]; save.daily.miss=L.miss; persist(); }
     render();
@@ -280,21 +329,51 @@ Object.assign(acts, {
   finishDaily(){
     if (!doneToday()){
       const n = save.streak?.last===yesterday() ? save.streak.n+1 : 1;
-      st.gain = st.score*100 + st.link.found.length*50;
-      save.bonus = (save.bonus||0) + st.gain;
+      const gain = st.score*100 + st.link.found.length*50;
+      Object.assign(save.daily, {gain, marks:st.qs.map((q,i)=>save.daily.answers[i]===q.r), found:[...st.link.found], miss:st.link.miss});
+      save.bonus = (save.bonus||0) + gain;
       save.streak = {last:dayKey(), n, best:Math.max(n, save.streak?.best||0)};
-      persist(); sfx.win(); confetti(); go('streak');
+      persist(); sfx.win(); confetti(); go('streak',{note:''});
     } else go('home');
+  },
+  review(){
+    const qs = allQuestions().filter(q=>save.wrong.includes(q.q));
+    if (!qs.length) { save.wrong=[]; persist(); return render(); } // içerikten kalkmış sorular
+    go('rq',{qs, i:0, ans:null, score:0});
+  },
+  nextRq(){ go('rq',{i:st.i+1, ans:null}); },
+  async share(){
+    const url = location.hostname.endsWith('github.io') ? '\n'+location.origin+location.pathname : '';
+    const text = `Kültür Atlası · ${save.daily.day.split('-').reverse().join('.')}\n${squares(save.daily).replace('<br>','\n')}\n🔥 ${streak()} gün${url}`;
+    // paylaşım penceresi yoksa ya da engelliyse panoya kopyalanır
+    try { if (navigator.share) return await navigator.share({text}); }
+    catch (e) { if (e.name==='AbortError') return; }
+    try { await navigator.clipboard.writeText(text); st.note='Kopyalandı.'; }
+    catch { st.note='Paylaşılamadı.'; }
+    render();
   }
 });
 $.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.da && st.ans==null){ const q=st.qs[st.i]; st.ans=+d.da; save.daily.answers[st.i]=st.ans; persist(); if (st.ans===q.r){ st.score++; sfx.good(); } else { sfx.bad(); buzz(120); } return render(); }
+  if (d.da && st.ans==null){ const q=st.qs[st.i]; st.ans=+d.da; save.daily.answers[st.i]=st.ans; remember(q, st.ans===q.r); if (st.ans===q.r){ st.score++; sfx.good(); } else { sfx.bad(); buzz(120); } return render(); }
+  if (d.rq && st.ans==null){ const q=st.qs[st.i]; st.ans=+d.rq; remember(q, st.ans===q.r); if (st.ans===q.r){ st.score++; sfx.good(); } else { sfx.bad(); buzz(120); } return render(); }
   if (d.tile){
     const L=st.link, i=+d.tile;
     L.sel = L.sel.includes(i) ? L.sel.filter(x=>x!==i) : L.sel.length<4 ? [...L.sel,i] : L.sel;
     L.msg=''; sfx.tap(); render();
+  }
+});
+// bilgisayarda klavyeyle yazma
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || !['word','cross'].includes(st.screen)) return;
+  const l = e.key.length===1 ? e.key.toLocaleUpperCase('tr') : '';
+  if (st.screen==='word') {
+    if (e.key==='Backspace') { e.preventDefault(); return acts.erase(); }
+    if (l) pick(st.letters.findIndex((x,j)=>x===l && !st.picked.includes(j)));
+  } else if (!st.x.words.every(solvedWord)) {
+    if (e.key==='Backspace') { e.preventDefault(); return acts.del(); }
+    if (/^[A-ZÇĞİÖŞÜ]$/.test(l)) type(l);
   }
 });
 window.claude?.hot?.snapshot(()=>st);

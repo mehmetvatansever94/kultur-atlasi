@@ -70,3 +70,7 @@ article.surprise{border:3px solid #D98E0B;background:#FFF6DC}article.surprise st
 .group{border-radius:14px;padding:10px 14px;color:#fff;text-align:center}.group span{display:block;font-size:13px;font-weight:700}
 .g-tr{background:#A8321C}.g-jp{background:#5E2A6E}.g-it{background:#2F6B2F}.g-mx{background:#0E6E73}
 .flame{font-size:88px}
+button.review{width:100%;align-items:center;margin-top:0;border-color:#1E3A8A}
+.restart{align-self:flex-end;background:none;color:#1E3A8A;min-height:32px;margin-bottom:-8px;font-size:14px}
+button.daily{width:100%}.marks{font-size:22px;line-height:1.8}
+.badge{padding:14px 8px}.badge b{display:block}
