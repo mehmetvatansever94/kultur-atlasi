@@ -1,7 +1,7 @@
 // Yeni ülke veya konu eklemek için yalnızca bu dosyayı düzenle.
 // Hazır fotoğraf/çizim eklemek için dosyayı gorseller/ içine koy ve yolunu
 // aşağıdaki GORSELLER listesine yaz. Listede yoksa art.js çizimi gösterilir.
-window.GORSELLER = ['gorseller/cay.jpg','gorseller/baklava.jpg'];
+window.GORSELLER = ['gorseller/cay.jpg','gorseller/baklava.jpg','gorseller/kahve.jpg'];
 window.CONTENT = [
  { id:'tr', name:'Türkiye', art:'cini', image:'gorseller/turkiye.jpg', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
