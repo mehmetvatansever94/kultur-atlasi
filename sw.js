@@ -1,5 +1,5 @@
 // Her yayında SURUM'u artır; eski önbellek silinir.
-const SURUM = 'atlas-v2';
+const SURUM = 'atlas-v5';
 const DOSYALAR = ['./','index.html','style.css','art.js','content.js','crossword.js','app.js','kurulum.js',
   'manifest.webmanifest','ikon/apple-180.png','ikon/icon-192.png','ikon/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(
