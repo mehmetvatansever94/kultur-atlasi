@@ -1,15 +1,15 @@
 // Yeni ülke veya konu eklemek için yalnızca bu dosyayı düzenle.
 // Hazır fotoğraf/çizim eklemek için dosyayı gorseller/ içine koy ve yolunu
 // aşağıdaki GORSELLER listesine yaz. Listede yoksa art.js çizimi gösterilir.
-window.GORSELLER = ['gorseller/cay.jpg','gorseller/baklava.jpg','gorseller/kahve.jpg'];
+window.GORSELLER = ['gorseller/cay.jpg','gorseller/baklava.jpg','gorseller/kahve.jpg','gorseller/cini.jpg','gorseller/ebru.jpg','gorseller/hali.jpg'];
 window.CONTENT = [
  { id:'tr', name:'Türkiye', art:'cini', image:'gorseller/turkiye.jpg', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
-     { title:'Çay', sub:'Her anın eşlikçisi', art:'cay', image:'gorseller/cay.jpg', text:'İnce belli bardakta içilir. Çayın büyük bölümü Karadeniz kıyısında, özellikle Rize’de yetişir.' },
-     { title:'Baklava', sub:'İncecik kat kat hamur', art:'baklava', image:'gorseller/baklava.jpg', text:'Antep fıstığı ve şerbetle yapılır. Gaziantep baklavası Avrupa Birliği’nde coğrafi işaretle korunur.' },
-     { title:'Türk kahvesi', sub:'Bir fincan sohbet', art:'kahve', image:'gorseller/kahve.jpg', text:'Cezvede telvesiyle pişirilir. Kahve kültürü ve geleneği 2013’te UNESCO listesine girdi.' },
-     { title:'Çay şampiyonu', sub:'Bunu biliyor muydun?', surprise:true, art:'bardaklar', text:'Türkiye, kişi başına çay tüketiminde dünyada ilk sırada gösterilir: kişi başına yılda 3 kilodan fazla.' }
+     { title:'Çay', sub:'Her anın eşlikçisi', art:'cay', image:'gorseller/cay.jpg', text:'İnce belli bardakta, tavşan kanı kırmızısıyla gelir. İlk yudum sıcacık ve hafif buruktur; şekerle yumuşar. Çayın büyük bölümü Rize çevresinde yetişir.' },
+     { title:'Baklava', sub:'İncecik kat kat hamur', art:'baklava', image:'gorseller/baklava.jpg', text:'Çatalı batırınca ince katlar çıtırdar, ağzına şerbet ve tereyağı yayılır, ardından Antep fıstığı gelir. Gaziantep baklavası AB’de coğrafi işaretle korunur.' },
+     { title:'Türk kahvesi', sub:'Bir fincan sohbet', art:'kahve', image:'gorseller/kahve.jpg', text:'Koyu, yoğun ve köpüklü: ilk yudumda kavrulmuş, hafif acı, bitter çikolatayı andıran bir tat gelir. Dibindeki telve içilmez. Geleneği 2013’te UNESCO listesine girdi.' },
+     { title:'Çay şampiyonu', sub:'Bunu biliyor muydun?', surprise:true, art:'bardaklar', text:'Sabah kahvaltıda, iş arasında, misafirlikte… Türkiye’de kişi başına yılda 3 kilodan fazla çay tüketilir ve bu, dünya birinciliği olarak gösterilir.' }
     ],
     words:[
      { a:'BAKLAVA', clue:'Kat kat hamur, fıstık ve şerbet', art:'baklava' },
@@ -28,10 +28,10 @@ window.CONTENT = [
     ] },
   { id:'sanat', name:'Sanat', color:'#14858A',
     cards:[
-     { title:'İznik çinisi', sub:'Ateşten çıkan bahçe', art:'cini', image:'gorseller/cini.jpg', text:'Lale ve karanfil motifleriyle süslenir. En parlak dönemini 16. yüzyılda yaşadı; mercan kırmızısıyla ünlüdür.' },
-     { title:'Ebru', sub:'Suyun üstüne resim', art:'ebru', image:'gorseller/ebru.jpg', text:'Kitre ile kıvam verilen suya boya serpilir, desen kâğıda alınır. 2014’te UNESCO listesine girdi.' },
-     { title:'Halı ve kilim', sub:'İlmek ilmek hikâye', art:'hali', image:'gorseller/hali.jpg', text:'Halı düğümle dokunur, kilim düz dokumadır. Hereke, ipek halılarıyla tanınır; motiflerin birçoğu bir anlam taşır.' },
-     { title:'Lalenin yolculuğu', sub:'Bunu biliyor muydun?', surprise:true, art:'lale', text:'Hollanda’yla özdeşleşen lale, Batı Avrupa’ya 16. yüzyılda Osmanlı topraklarından ulaştı.' }
+     { title:'İznik çinisi', sub:'Ateşten çıkan bahçe', art:'cini', image:'gorseller/cini.jpg', text:'Süt beyazı zeminde kobalt mavisi, turkuaz ve kabarık mercan kırmızısı parlar; parmağını gezdirsen camsı ve serin gelir. En parlak dönemi 16. yüzyıldı.' },
+     { title:'Ebru', sub:'Suyun üstüne resim', art:'ebru', image:'gorseller/ebru.jpg', text:'Boya damlası suya düşer, halka halka açılır; bir iğneyle çekince laleye dönüşür. Kâğıda bir kez alınan desen bir daha aynen yapılamaz. 2014’te UNESCO listesine girdi.' },
+     { title:'Halı ve kilim', sub:'İlmek ilmek hikâye', art:'hali', image:'gorseller/hali.jpg', text:'Halıda binlerce düğüm ayağının altında yumuşacık bir tüy olur; kilim ise düz ve incedir. Tezgâhta tarağın tok sesi duyulur. Hereke ipek halılarıyla ünlüdür.' },
+     { title:'Lalenin yolculuğu', sub:'Bunu biliyor muydun?', surprise:true, art:'lale', text:'Bugün lale denince akla rengârenk Hollanda tarlaları gelir. Oysa lale, Batı Avrupa’ya 16. yüzyılda Osmanlı topraklarından ulaştı.' }
     ],
     words:[
      { a:'EBRU', clue:'Su üzerinde yapılan sanat', art:'ebru' },
@@ -46,10 +46,10 @@ window.CONTENT = [
     ] },
   { id:'tarih', name:'Tarih', color:'#1E3A8A',
     cards:[
-     { title:'Göbeklitepe', sub:'Taşa kazınan hayvanlar', art:'gobekli', text:'Şanlıurfa’daki T biçimli dikili taşlar yaklaşık 11 bin yıl öncesine uzanır. 2018’de UNESCO Dünya Mirası Listesi’ne girdi.' },
-     { title:'Ayasofya', sub:'Dev bir kubbe', art:'ayasofya', text:'İstanbul’daki bu yapı, İmparator Justinianus döneminde 532–537 yılları arasında inşa edildi.' },
-     { title:'Efes', sub:'Mermer sokaklar', art:'efes', text:'İzmir yakınındaki antik kent. Dünyanın Yedi Harikası’ndan Artemis Tapınağı buradaydı. Efes 2015’te UNESCO listesine girdi.' },
-     { title:'İlk sikkeler', sub:'Bunu biliyor muydun?', surprise:true, art:'sikke', text:'Bilinen en eski sikkelerden bazılarını Batı Anadolu’daki Lidyalılar MÖ 7. yüzyılda, elektron denen altın-gümüş alaşımından bastı.' }
+     { title:'Göbeklitepe', sub:'Taşa kazınan hayvanlar', art:'gobekli', text:'İnsandan uzun T biçimli taşların üstünde tilkiler, yılanlar, yaban domuzları kabarır. Yaklaşık 11 bin yıl önce, metal aletler yokken dikildiler. 2018’den beri UNESCO listesinde.' },
+     { title:'Ayasofya', sub:'Dev bir kubbe', art:'ayasofya', text:'İçeri girince başını kaldırırsın: dev kubbe, altındaki pencerelerden süzülen ışıkla havada duruyormuş gibi görünür. 532–537 yıllarında, Justinianus döneminde yapıldı.' },
+     { title:'Efes', sub:'Mermer sokaklar', art:'efes', text:'Ayağının altında aşınmış mermer, iki yanda sütunlar, karşında Celsus Kütüphanesi’nin yüksek cephesi. Artemis Tapınağı da bu kentteydi. 2015’te UNESCO listesine girdi.' },
+     { title:'İlk sikkeler', sub:'Bunu biliyor muydun?', surprise:true, art:'sikke', text:'Avucunda fasulye tanesi gibi küçük, soluk sarı bir parça düşün: üstünde aslan başı. Lidyalılar bunları MÖ 7. yüzyılda altın-gümüş karışımı elektrondan bastı.' }
     ],
     words:[
      { a:'EFES', clue:'Artemis Tapınağı’nın antik kenti', art:'efes' },
@@ -64,10 +64,10 @@ window.CONTENT = [
     ] },
   { id:'gelenek', name:'Gelenekler', color:'#E5A43A',
     cards:[
-     { title:'Karagöz', sub:'Perdede gölge oyunu', art:'karagoz', text:'Tasvirlerin perdede oynatıldığı gölge oyununda Karagöz ile Hacivat atışır. 2009’da UNESCO listesine girdi.' },
-     { title:'Kırkpınar', sub:'Yağlı güreş', art:'gures', text:'Edirne’de pehlivanlar yağlanarak güreşir ve altın kemer için yarışır. Festival 2010’da UNESCO listesine girdi.' },
-     { title:'Hıdırellez', sub:'Bahar ve dilek', art:'hidirellez', text:'Mayıs başında baharın gelişi kutlanır, dilek tutulur. 2017’de Kuzey Makedonya ile ortak olarak UNESCO listesine girdi.' },
-     { title:'Islıkla konuşmak', sub:'Bunu biliyor muydun?', surprise:true, art:'kusdili', text:'Giresun’un bazı köylerinde insanlar uzaktan ıslıkla anlaşır. “Kuş dili” denen bu gelenek UNESCO listesindedir.' }
+     { title:'Karagöz', sub:'Perdede gölge oyunu', art:'karagoz', text:'Mum ışığı gibi aydınlanan perdede renkli tasvirler zıplar, tef çalar, Karagöz lafı yanlış anlar, Hacivat sabırla düzeltir. 2009’da UNESCO listesine girdi.' },
+     { title:'Kırkpınar', sub:'Yağlı güreş', art:'gures', text:'Davul zurna çalar, çayırda zeytinyağına bulanmış pehlivanlar kayıp duran rakibini tutmaya çalışır. Ödül altın kemer. Edirne’deki festival 2010’da UNESCO listesine girdi.' },
+     { title:'Hıdırellez', sub:'Bahar ve dilek', art:'hidirellez', text:'Mayıs akşamı ateşin üstünden atlanır, gül dalının dibine dilekler bırakılır. Baharın gelişi kutlanır. 2017’de Kuzey Makedonya ile birlikte UNESCO listesine girdi.' },
+     { title:'Islıkla konuşmak', sub:'Bunu biliyor muydun?', surprise:true, art:'kusdili', text:'Vadinin öbür yamacından tiz, kuş gibi bir ses gelir; aslında “Çaya gel” diyen bir komşudur. Giresun’un bazı köylerindeki “kuş dili” UNESCO listesindedir.' }
     ],
     words:[
      { a:'PERDE', clue:'Karagöz’ün sahnesi', art:'karagoz' },
@@ -84,10 +84,10 @@ window.CONTENT = [
  { id:'jp', name:'Japonya', art:'susi', image:'gorseller/japonya.jpg', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
-     { title:'Suşi', sub:'Sirkeli pirincin zarafeti', art:'susi', image:'gorseller/susi.jpg', text:'Sirkeli pirinç, balık veya sebzeyle hazırlanır. Kimi türleri nori adlı yosuna sarılır, yanında vasabi sunulur.' },
-     { title:'Ramen', sub:'Bir kâsede sıcaklık', art:'ramen', image:'gorseller/ramen.jpg', text:'Uzun erişte, yoğun bir et, tavuk veya balık suyunda sunulur. Çubuk ve kaşıkla yenir.' },
-     { title:'Maça', sub:'Yeşil bir tören', art:'maca', image:'gorseller/maca.jpg', text:'Toz yeşil çay, bambu fırçayla köpürtülür ve çay seremonisinin merkezindedir. Geleneksel Japon yemek kültürü washoku 2013’te UNESCO listesine girdi.' },
-     { title:'Vasabi sandığın şey', sub:'Bunu biliyor muydun?', surprise:true, art:'turp', text:'Japonya dışında vasabi diye sunulan yeşil ezme çoğunlukla yaban turpu karışımıdır. Gerçek vasabiyi yetiştirmek zordur.' }
+     { title:'Suşi', sub:'Sirkeli pirincin zarafeti', art:'susi', image:'gorseller/susi.jpg', text:'Ilık, hafif ekşi-tatlı pirincin üstünde serin, yumuşacık balık ağızda dağılır; nori deniz kokar. Yanındaki yeşil vasabi bir an burnunun direğini sızlatır.' },
+     { title:'Ramen', sub:'Bir kâsede sıcaklık', art:'ramen', image:'gorseller/ramen.jpg', text:'Kâseden buhar yükselir; yoğun, tuzlu-etli suyun içinde diri erişte, yumuşak yumurta ve dilim et. Japonya’da erişteyi höpürdeterek yemek ayıp sayılmaz.' },
+     { title:'Maça', sub:'Yeşil bir tören', art:'maca', image:'gorseller/maca.jpg', text:'Bambu fırçayla köpürtülen koyu yeşil çay: tadı taze ot gibi, hafif acı, sonra tatlımsı. Yanında küçük bir tatlı sunulur. Japon yemek kültürü washoku 2013’te UNESCO listesine girdi.' },
+     { title:'Vasabi sandığın şey', sub:'Bunu biliyor muydun?', surprise:true, art:'turp', text:'Genzini yakan o yeşil ezme Japonya dışında çoğunlukla yaban turpu karışımıdır. Gerçek vasabi taze rendelenir; acısı daha yumuşak, hafif tatlımsıdır.' }
     ],
     words:[
      { a:'SUŞİ', clue:'Sirkeli pirinçli lezzet', art:'susi' },
@@ -102,10 +102,10 @@ window.CONTENT = [
     ] },
   { id:'gelenek', name:'Gelenekler', color:'#14858A',
     cards:[
-     { title:'Hanami', sub:'Çiçek altında buluşma', art:'hanami', text:'İlkbaharda kiraz çiçeklerinin altında toplanıp piknik yapılır. Çiçeklenme tahminleri yakından izlenir.' },
-     { title:'Origami', sub:'Kâğıttan dünya', art:'origami', text:'Kâğıdı katlayarak figür yapma sanatıdır. Turna kuşu en bilinen figürlerden biridir.' },
-     { title:'Kimono', sub:'Kuşakla tamamlanır', art:'kimono', text:'Geleneksel Japon giysisidir; belde obi adlı geniş kuşakla bağlanır ve özel günlerde giyilir.' },
-     { title:'1400 yıllık şirket', sub:'Bunu biliyor muydun?', surprise:true, art:'tapinak', text:'Tapınak yapımcısı Kongo Gumi’nin 578’de kurulduğu kabul edilir. Şirket 2006’da başka bir grubun çatısı altına girdi.' }
+     { title:'Hanami', sub:'Çiçek altında buluşma', art:'hanami', text:'Kiraz ağacının altına örtü serilir, bento kutuları açılır; rüzgâr esince pembe yapraklar kar gibi yemeğin üstüne yağar. Çiçeklenme tahminleri yakından izlenir.' },
+     { title:'Origami', sub:'Kâğıttan dünya', art:'origami', text:'Kare bir kâğıt, birkaç keskin kıvrım, tırnağının altında hışırtı… ve kanatlarını açan bir turna. Makas da yapıştırıcı da gerekmeden figür çıkar.' },
+     { title:'Kimono', sub:'Kuşakla tamamlanır', art:'kimono', text:'Kat kat kumaş, geniş kollar, belde sımsıkı obi: içindeyken adımlar kısalır, duruş dikleşir. Bugün daha çok özel günlerde giyilir.' },
+     { title:'1400 yıllık şirket', sub:'Bunu biliyor muydun?', surprise:true, art:'tapinak', text:'Büyükbabanın büyükbabasının çok ötesi: tapınak yapımcısı Kongo Gumi’nin 578’de kurulduğu kabul edilir. 2006’da başka bir grubun çatısı altına girdi.' }
     ],
     words:[
      { a:'KİMONO', clue:'Kuşaklı geleneksel giysi', art:'kimono' },
@@ -120,10 +120,10 @@ window.CONTENT = [
     ] },
   { id:'tarih', name:'Tarih ve doğa', color:'#1E3A8A',
     cards:[
-     { title:'Fuji Dağı', sub:'Karlı zirve', art:'fuji', text:'Japonya’nın en yüksek dağı: 3776 metre. Uyuyan bir yanardağdır ve 2013’te UNESCO Dünya Mirası Listesi’ne girdi.' },
-     { title:'Himeji Kalesi', sub:'Beyaz Balıkçıl', art:'himeji', text:'Bembeyaz duvarları yüzünden “Beyaz Balıkçıl Kalesi” denir. 1993’te UNESCO listesine alındı.' },
-     { title:'Nara’nın Büyük Buda’sı', sub:'Tunçtan bir dev', art:'buda', text:'Todai-ji Tapınağı’ndaki dev tunç Buda heykelinin göz açma töreni 752 yılında yapıldı.' },
-     { title:'Hızlı trenin öncüsü', sub:'Bunu biliyor muydun?', art:'tren', surprise:true, text:'İlk Shinkansen hattı 1964’te, Tokyo Olimpiyatları’ndan kısa süre önce Tokyo ile Osaka arasında açıldı.' }
+     { title:'Fuji Dağı', sub:'Karlı zirve', art:'fuji', text:'Berrak bir sabah, karlı kusursuz koni bulutların üstünde pembeye boyanır. 3776 metrelik bu uyuyan yanardağ Japonya’nın zirvesi; 2013’te UNESCO listesine girdi.' },
+     { title:'Himeji Kalesi', sub:'Beyaz Balıkçıl', art:'himeji', text:'Bembeyaz duvarlar ve kat kat kıvrık çatılar, kanat açmış bir balıkçılı andırır; içeride dik ahşap merdivenler gıcırdar. 1993’te UNESCO listesine alındı.' },
+     { title:'Nara’nın Büyük Buda’sı', sub:'Tunçtan bir dev', art:'buda', text:'Loş ahşap salonda tütsü kokusu, karşında binalar boyunda tunç bir Buda: tek eli bile insandan büyük. Göz açma töreni 752’de yapıldı.' },
+     { title:'Hızlı trenin öncüsü', sub:'Bunu biliyor muydun?', art:'tren', surprise:true, text:'Uzun burunlu beyaz tren peronda sessizce durur, az sonra pencereden pirinç tarlaları akıp gider. İlk Shinkansen 1964’te Tokyo ile Osaka arasında açıldı.' }
     ],
     words:[
      { a:'FUJİ', clue:'Japonya’nın en yüksek dağı', art:'fuji' },
@@ -138,10 +138,10 @@ window.CONTENT = [
     ] },
   { id:'sanat', name:'Sanat', color:'#5E2A6E',
     cards:[
-     { title:'Büyük Dalga', sub:'Hokusai’nin baskısı', art:'dalga', text:'Katsushika Hokusai’nin “Kanagawa’nın Büyük Dalgası” adlı ahşap baskısı 1831 dolaylarında yapıldı. Dalganın ardında küçük Fuji görünür.' },
-     { title:'Kabuki', sub:'Boyalı yüzler', art:'kabuki', text:'Müzik, dans ve gösterişli makyajla oynanan tiyatrodur. Bugün bütün rolleri erkekler oynar. UNESCO listesindedir.' },
-     { title:'Kintsugi', sub:'Altınla onarım', art:'kintsugi', text:'Kırılan seramik, altın tozlu vernikle yapıştırılır. Çatlak gizlenmez, parçanın hikâyesi olur.' },
-     { title:'Van Gogh’un hayranlığı', sub:'Bunu biliyor muydun?', art:'aycicegi', surprise:true, text:'Van Gogh Japon baskıları toplardı ve 1887’de Hiroshige’nin iki eserini yağlı boyayla kopyaladı.' }
+     { title:'Büyük Dalga', sub:'Hokusai’nin baskısı', art:'dalga', text:'Lacivert dev dalga pençe gibi köpürür, kayıkçılar eğilmiş; uzakta küçücük Fuji. Hokusai bu ahşap baskıyı 1831 dolaylarında yaptı.' },
+     { title:'Kabuki', sub:'Boyalı yüzler', art:'kabuki', text:'Bembeyaz yüzde kırmızı çizgiler, ağır ipek kostümler, tahta tokmakların keskin “tak”ı ve donup kalan dramatik pozlar. Bütün rolleri erkekler oynar. UNESCO listesindedir.' },
+     { title:'Kintsugi', sub:'Altınla onarım', art:'kintsugi', text:'Kırık kâse atılmaz: parçalar vernikle birleştirilir, çatlaklar altın tozuyla ışıldar. Eline aldığında her altın çizgi bir hikâye anlatır.' },
+     { title:'Van Gogh’un hayranlığı', sub:'Bunu biliyor muydun?', art:'aycicegi', surprise:true, text:'Düz renkler, cesur çizgiler, yağmurlu köprüler… Van Gogh Japon baskıları topladı ve 1887’de Hiroshige’nin iki eserini yağlı boyayla kopyaladı.' }
     ],
     words:[
      { a:'DALGA', clue:'Hokusai’nin ünlü baskısındaki', art:'dalga' },
@@ -158,10 +158,10 @@ window.CONTENT = [
  { id:'it', name:'İtalya', art:'pizza', image:'gorseller/italya.jpg', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
-     { title:'Pizza', sub:'Napoli’nin hüneri', art:'pizza', image:'gorseller/pizza.jpg', text:'Margherita; domates, mozzarella ve fesleğenle yapılır. Napolili pizza ustalığı 2017’de UNESCO listesine girdi.' },
-     { title:'Makarna', sub:'Yüzlerce şekil', art:'makarna', image:'gorseller/makarna.jpg', text:'Kuru makarna sert buğday irmiğinden yapılır. İtalyanlar onu “al dente”, yani dişe gelecek kıvamda sever.' },
-     { title:'Espresso', sub:'Küçük fincan, yoğun tat', art:'espresso', image:'gorseller/espresso.jpg', text:'Sıcak su, ince çekilmiş kahveden basınçla geçirilir. Çoğu zaman barda ayakta içilir.' },
-     { title:'Domatessiz İtalya', sub:'Bunu biliyor muydun?', surprise:true, art:'domates', text:'Domates İtalya’ya ancak 16. yüzyılda, Amerika kıtasından geldi. Roma İmparatorluğu domates görmedi.' }
+     { title:'Pizza', sub:'Napoli’nin hüneri', art:'pizza', image:'gorseller/pizza.jpg', text:'Odun fırınından kabarmış, yer yer is lekeli kenarla çıkar: ortası yumuşak, domates hafif ekşi, mozzarella uzar, fesleğen mis gibi kokar. Napoli ustalığı UNESCO listesinde.' },
+     { title:'Makarna', sub:'Yüzlerce şekil', art:'makarna', image:'gorseller/makarna.jpg', text:'“Al dente” bir lokma dişine hafifçe direnir; sos kıvrımların içine dolar, üstüne rendelenen peynir tuzlu bir koku verir. Kuru makarna sert buğday irmiğinden yapılır.' },
+     { title:'Espresso', sub:'Küçük fincan, yoğun tat', art:'espresso', image:'gorseller/espresso.jpg', text:'İki üç yudumluk, koyu ve kıvamlı; üstünde fındık rengi köpük. Tadı yoğun, acımsı, damakta uzun kalır. İtalyanlar onu çoğu zaman barda ayakta içer.' },
+     { title:'Domatessiz İtalya', sub:'Bunu biliyor muydun?', surprise:true, art:'domates', text:'Domates soslu makarna olmayan bir İtalya düşün! Domates ancak 16. yüzyılda Amerika’dan geldi; Roma İmparatorluğu onun tadını hiç bilmedi.' }
     ],
     words:[
      { a:'PİZZA', clue:'Fırından çıkan yuvarlak lezzet', art:'pizza' },
@@ -176,10 +176,10 @@ window.CONTENT = [
     ] },
   { id:'tarih', name:'Tarih ve mimari', color:'#1E3A8A',
     cards:[
-     { title:'Kolezyum', sub:'Roma’nın dev arenası', art:'kolezyum', text:'Roma’daki büyük amfitiyatro MS 80 yılında açıldı ve gladyatör dövüşlerine sahne oldu.' },
-     { title:'Pisa Kulesi', sub:'Eğik ama ayakta', art:'pisa', text:'Katedralin çan kulesi olarak 1173’te yapımına başlandı. Yumuşak zemin yüzünden daha inşaat sürerken eğildi.' },
-     { title:'Venedik', sub:'Suyun üstünde şehir', art:'venedik', text:'Bir lagünde 118 küçük adaya yayılır. Kanalları ve gondollarıyla tanınır.' },
-     { title:'En eski üniversite', sub:'Bunu biliyor muydun?', surprise:true, art:'kitap', text:'Bologna Üniversitesi’nin kuruluşu geleneksel olarak 1088 kabul edilir; kesintisiz açık kalan en eski üniversite sayılır.' }
+     { title:'Kolezyum', sub:'Roma’nın dev arenası', art:'kolezyum', text:'Kat kat taş kemerlerin içinde on binlerce kişinin uğultusunu, kumun üstünde gladyatörlerin demir şakırtısını düşün. MS 80 yılında açıldı.' },
+     { title:'Pisa Kulesi', sub:'Eğik ama ayakta', art:'pisa', text:'Sarmal merdivenden çıkarken bir duvara yaslanır, sonra öbürüne savrulursun: eğimi ayaklarınla hissedersin. 1173’te başlandı, yumuşak zemin yüzünden inşaatta eğildi.' },
+     { title:'Venedik', sub:'Suyun üstünde şehir', art:'venedik', text:'Araba sesi yok: suyun duvarlara şıpırtısı, gondolcunun küreği, daracık sokaklar ve küçük köprüler. Şehir bir lagünde 118 adacığa yayılır.' },
+     { title:'En eski üniversite', sub:'Bunu biliyor muydun?', surprise:true, art:'kitap', text:'Kırmızı tuğlalı uzun revakların altında neredeyse bin yıldır öğrenciler koşuşuyor. Bologna Üniversitesi’nin kuruluşu geleneksel olarak 1088 kabul edilir.' }
     ],
     words:[
      { a:'ROMA', clue:'Kolezyum’un şehri', art:'kolezyum' },
@@ -194,10 +194,10 @@ window.CONTENT = [
     ] },
   { id:'sanat', name:'Sanat', color:'#14858A',
     cards:[
-     { title:'Davut heykeli', sub:'Mermerden bir genç', art:'davut', text:'Michelangelo’nun 1501–1504 arasında yonttuğu heykel 5 metreyi aşar. Floransa’daki Accademia Galerisi’ndedir.' },
-     { title:'Mona Lisa', sub:'Gizemli gülümseme', art:'tablo', text:'Leonardo da Vinci’nin ünlü portresi 16. yüzyıl başında yapıldı. Bugün Paris’teki Louvre Müzesi’ndedir.' },
-     { title:'Opera', sub:'Sahnede şarkıyla hikâye', art:'opera', text:'Opera İtalya’da doğdu. İtalyan opera şarkıcılığı geleneği 2023’te UNESCO listesine girdi.' },
-     { title:'Yarım kalmış mermer', sub:'Bunu biliyor muydun?', art:'mermer', surprise:true, text:'Michelangelo Davut’u, başka heykeltıraşların başlayıp bıraktığı, yıllarca açıkta bekleyen bir mermer bloktan çıkardı.' }
+     { title:'Davut heykeli', sub:'Mermerden bir genç', art:'davut', text:'Beş metreyi aşan mermer genç: çatık kaşlar, gergin boyun, elinin üstündeki damarlar bile belli. Michelangelo 1501–1504’te yonttu; Floransa’daki Accademia’da.' },
+     { title:'Mona Lisa', sub:'Gizemli gülümseme', art:'tablo', text:'Gözlerine bakınca gülümsüyor, dudaklarına bakınca gülüş kayboluyor gibi. Leonardo’nun sanıldığından küçük portresi Paris’teki Louvre’da.' },
+     { title:'Opera', sub:'Sahnede şarkıyla hikâye', art:'opera', text:'Işıklar söner, orkestra yükselir; bir ses mikrofonsuz koca salonu doldurur, tüylerin diken diken olur. İtalyan opera şarkıcılığı 2023’te UNESCO listesine girdi.' },
+     { title:'Yarım kalmış mermer', sub:'Bunu biliyor muydun?', art:'mermer', surprise:true, text:'Yıllarca açıkta bekleyen, başkalarının yarım bıraktığı dev bir taş blok… Michelangelo onun içinden Davut’u çıkardı.' }
     ],
     words:[
      { a:'DAVUT', clue:'Michelangelo’nun mermer genci', art:'davut' },
@@ -212,10 +212,10 @@ window.CONTENT = [
     ] },
   { id:'gelenek', name:'Gelenekler', color:'#E5A43A',
     cards:[
-     { title:'Venedik Karnavalı', sub:'Maskeler sokakta', art:'maske', text:'Şubat dolaylarında kutlanır; süslü kostümler ve maskelerle ünlüdür.' },
-     { title:'Siena Palio’su', sub:'Meydanda at yarışı', art:'palio', text:'Yılda iki kez, 2 Temmuz ve 16 Ağustos’ta yapılır. Mahalleler eyersiz atlarla şehir meydanında yarışır.' },
-     { title:'Cremona kemanları', sub:'Elde yapılan ses', art:'keman', text:'Stradivari’nin şehri Cremona’da kemanlar hâlâ elde yapılır. Bu ustalık 2012’de UNESCO listesine girdi.' },
-     { title:'Mantar avcıları', sub:'Bunu biliyor muydun?', art:'trufl', surprise:true, text:'İtalya’da eğitimli köpeklerle yer altındaki trüf mantarını arama geleneği 2021’de UNESCO listesine girdi.' }
+     { title:'Venedik Karnavalı', sub:'Maskeler sokakta', art:'maske', text:'Sisli meydanda kadife pelerinler, altın yaldızlı maskeler; kimin kim olduğu belli değil. Kızarmış tatlı kokusu eşliğinde kış sonuna doğru kutlanır.' },
+     { title:'Siena Palio’su', sub:'Meydanda at yarışı', art:'palio', text:'Tıklım tıklım meydan, mahalle bayrakları, davullar… Sonra eyersiz atlar toprak pistte fırlar, yarış bir-iki dakikada biter. 2 Temmuz ve 16 Ağustos’ta yapılır.' },
+     { title:'Cremona kemanları', sub:'Elde yapılan ses', art:'keman', text:'Atölye talaş ve vernik kokar; usta ince ahşabı parmağıyla tıklatıp sesini dinler. Stradivari’nin şehrinde kemanlar hâlâ elde yapılır. 2012’de UNESCO listesine girdi.' },
+     { title:'Mantar avcıları', sub:'Bunu biliyor muydun?', art:'trufl', surprise:true, text:'Sisli ormanda köpek burnunu toprağa gömüp eşelemeye başlar: aşağıda sarımsak ve ıslak toprak kokulu trüf var. Bu gelenek 2021’de UNESCO listesine girdi.' }
     ],
     words:[
      { a:'MASKE', clue:'Karnavalda yüze takılır', art:'maske' },
@@ -232,10 +232,10 @@ window.CONTENT = [
  { id:'mx', name:'Meksika', art:'tako', image:'gorseller/meksika.jpg', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
-     { title:'Tako', sub:'Elde yenen şölen', art:'tako', image:'gorseller/tako.jpg', text:'Mısır veya buğday tortillasına et, sebze ve salsa konur. Geleneksel Meksika mutfağı 2010’da UNESCO listesine girdi.' },
-     { title:'Avokado', sub:'Guacamole’nin kalbi', art:'avokado', image:'gorseller/avokado.jpg', text:'Ezilen avokado; misket limonu, soğan ve biberle guacamole olur. Kökleri Aztek mutfağına uzanır.' },
-     { title:'Kakao', sub:'Çikolatanın atası', art:'kakao', image:'gorseller/kakao.jpg', text:'Mayalar ve Aztekler kakaoyu içecek olarak tüketirdi. Kakao çekirdeği para yerine de kullanılırdı.' },
-     { title:'Sezar Meksikalı', sub:'Bunu biliyor muydun?', surprise:true, art:'salata', text:'Sezar salatasının adı Roma’dan gelmez. 1924’te Meksika’nın Tijuana kentinde, Caesar Cardini’nin lokantasında doğduğu kabul edilir.' }
+     { title:'Tako', sub:'Elde yenen şölen', art:'tako', image:'gorseller/tako.jpg', text:'Sıcacık mısır tortillasında sulu et, çıtır soğan, taze kişniş ve bir sıkım misket limonu; salsa acıysa dudakların yanar. Meksika mutfağı 2010’da UNESCO listesine girdi.' },
+     { title:'Avokado', sub:'Guacamole’nin kalbi', art:'avokado', image:'gorseller/avokado.jpg', text:'Tereyağı gibi yumuşak, hafif fındıksı. Misket limonu, soğan ve biberle ezilince ferah, kremamsı guacamole olur. Kökleri Aztek mutfağına uzanır.' },
+     { title:'Kakao', sub:'Çikolatanın atası', art:'kakao', image:'gorseller/kakao.jpg', text:'Aztek kakaosu bildiğin tatlı çikolata değildi: köpüklü, acımsı, bazen acı biberli bir içecekti. Çekirdekler para yerine de kullanılırdı.' },
+     { title:'Sezar Meksikalı', sub:'Bunu biliyor muydun?', surprise:true, art:'salata', text:'Çıtır marul, ekmek küpleri, peynirli sos… Sezar salatasının adı Roma’dan gelmez: 1924’te Tijuana’da, Caesar Cardini’nin lokantasında doğduğu kabul edilir.' }
     ],
     words:[
      { a:'TAKO', clue:'Katlanan tortillalı lezzet', art:'tako' },
@@ -250,10 +250,10 @@ window.CONTENT = [
     ] },
   { id:'gelenek', name:'Gelenek ve tarih', color:'#5E2A6E',
     cards:[
-     { title:'Ölüler Günü', sub:'Anmak bir şölen', art:'katrina', text:'Aileler yitirdiklerini sunaklar, çiçekler ve şeker kafataslarıyla anar. Bu gelenek 2008’de UNESCO listesine girdi.' },
-     { title:'Chichén Itzá', sub:'Mayaların piramidi', art:'chichen', text:'Maya kentindeki El Castillo piramidi Kukulkan’a adanmıştır. Ekinoksta merdivende yılanı andıran bir gölge belirir.' },
-     { title:'Mariachi', sub:'Telli, üflemeli, neşeli', art:'mariachi', text:'Gitar, keman ve trompet gibi çalgılarla çalan müzik topluluğudur. 2011’de UNESCO listesine girdi.' },
-     { title:'En büyük piramit', sub:'Bunu biliyor muydun?', surprise:true, art:'cholula', text:'Guinness’e göre hacimce en büyük piramit Mısır’da değil, Meksika’daki Cholula’da. Üstü toprak kaplı olduğu için tepeye benzer.' }
+     { title:'Ölüler Günü', sub:'Anmak bir şölen', art:'katrina', text:'Turuncu kadife çiçekleri, mum ışığı, şeker kafatasları ve sevilenlerin en sevdiği yemekler sunakta. Hüzün kadar neşe de vardır. 2008’de UNESCO listesine girdi.' },
+     { title:'Chichén Itzá', sub:'Mayaların piramidi', art:'chichen', text:'Güneş alçalırken merdivenin kenarında ışık ve gölge kıvrılır; taş yılan aşağı iniyormuş gibi görünür. Ekinoks günlerindeki bu piramit Kukulkan’a adanmıştır.' },
+     { title:'Mariachi', sub:'Telli, üflemeli, neşeli', art:'mariachi', text:'Parlak düğmeli takımlar, geniş şapkalar; trompet patlar, kemanlar ve gitarlar coşar, herkes nakarata katılır. 2011’de UNESCO listesine girdi.' },
+     { title:'En büyük piramit', sub:'Bunu biliyor muydun?', surprise:true, art:'cholula', text:'Yemyeşil bir tepeye tırmanırsın, üstünde bir kilise… ayağının altındaki aslında piramittir. Guinness’e göre hacimce en büyüğü Meksika’daki Cholula.' }
     ],
     words:[
      { a:'MAYA', clue:'Chichén Itzá’yı kuran uygarlık', art:'chichen' },
@@ -268,10 +268,10 @@ window.CONTENT = [
     ] },
   { id:'sanat', name:'Sanat', color:'#14858A',
     cards:[
-     { title:'Frida Kahlo', sub:'Renkli otoportreler', art:'frida', text:'Meksikalı ressam otoportreleriyle tanınır. Coyoacán’daki Mavi Ev bugün onun müzesidir.' },
-     { title:'Duvar resimleri', sub:'Sokakta tarih', art:'mural', text:'Diego Rivera ve çağdaşları, ülkenin tarihini herkes görsün diye dev duvarlara resmetti.' },
-     { title:'Talavera', sub:'Elde boyanan seramik', art:'talavera', text:'Puebla ve Tlaxcala’nın sırlı, mavi desenli seramiği. Yapım ustalığı 2019’da UNESCO listesine girdi.' },
-     { title:'Rüyadan çıkan hayvanlar', sub:'Bunu biliyor muydun?', art:'alebrije', surprise:true, text:'Rengârenk hayal yaratıkları alebrije’leri, sanatçı Pedro Linares’in bir ateşli hastalıkta gördüğü düşlerden yola çıkarak yaptığı anlatılır.' }
+     { title:'Frida Kahlo', sub:'Renkli otoportreler', art:'frida', text:'Birleşen kaşlar, saçta çiçekler, omuzda maymun ya da papağan: Frida tuvalden sana dimdik bakar. Coyoacán’daki Mavi Ev bugün onun müzesi.' },
+     { title:'Duvar resimleri', sub:'Sokakta tarih', art:'mural', text:'Başını kaldırırsın, bina boyu bir duvar: işçiler, savaşçılar, mısır tarlaları, canlı renkler. Diego Rivera ve çağdaşları tarihi herkes görsün diye duvara resmetti.' },
+     { title:'Talavera', sub:'Elde boyanan seramik', art:'talavera', text:'Kalın, parlak sırlı tabak elinde serin ve ağır; beyaz üstüne kobalt mavisi desenler fırçayla çizilir. Puebla ve Tlaxcala’nın ustalığı 2019’da UNESCO listesine girdi.' },
+     { title:'Rüyadan çıkan hayvanlar', sub:'Bunu biliyor muydun?', art:'alebrije', surprise:true, text:'Boynuzlu, kanatlı, mor benekli yaratıklar! Sanatçı Pedro Linares’in ateşli bir hastalıkta gördüğü düşlerden alebrije’leri yaptığı anlatılır.' }
     ],
     words:[
      { a:'FRİDA', clue:'Mavi Ev’in ressamı', art:'frida' },
@@ -286,10 +286,10 @@ window.CONTENT = [
     ] },
   { id:'doga', name:'Doğa ve tarih', color:'#3F7A3A',
     cards:[
-     { title:'Teotihuacan', sub:'Güneş Piramidi', art:'teo', text:'Aztekler’den yüzyıllar önce kurulan bu kentin Güneş Piramidi bugün hâlâ yükselir. Adı Aztekler verdi.' },
-     { title:'Gölün üstünde başkent', sub:'Tenochtitlan', art:'gol', text:'Aztek başkenti 1325’te bir gölün ortasındaki adada kuruldu. Bugünkü Mexico City onun üstünde durur.' },
-     { title:'Kral kelebekleri', sub:'Milyonlarca kanat', art:'kelebek', text:'Kral kelebekleri kışı Meksika’nın dağ ormanlarında geçirmek için binlerce kilometre uçar. Koruma alanı 2008’de UNESCO listesine girdi.' },
-     { title:'Gülümseyen aksolotl', sub:'Bunu biliyor muydun?', art:'aksolotl', surprise:true, text:'Xochimilco kanallarında yaşayan bu semender kopan bacağını yeniden çıkarabilir.' }
+     { title:'Teotihuacan', sub:'Güneş Piramidi', art:'teo', text:'Geniş taş yolda rüzgâr eser, dik basamakları tırmandıkça nefesin kesilir; karşında dev Güneş Piramidi. Kente bu adı yüzyıllar sonra Aztekler verdi.' },
+     { title:'Gölün üstünde başkent', sub:'Tenochtitlan', art:'gol', text:'Kanallarda kanolar, suyun üstünde sebze bahçeleri: Aztek başkenti Tenochtitlan 1325’te bir göl adasında kuruldu. Bugünkü Mexico City onun üstünde.' },
+     { title:'Kral kelebekleri', sub:'Milyonlarca kanat', art:'kelebek', text:'Ağaç dalları turuncu kanatlardan görünmez olur; hepsi havalanınca yağmur gibi bir hışırtı duyulur. Kışı geçirmek için binlerce kilometre uçarlar.' },
+     { title:'Gülümseyen aksolotl', sub:'Bunu biliyor muydun?', art:'aksolotl', surprise:true, text:'Pembe tüylü solungaçları ve hep gülümser gibi ağzı var. Xochimilco kanallarındaki bu semender kopan bacağını yeniden çıkarabilir.' }
     ],
     words:[
      { a:'AZTEK', clue:'Tenochtitlan’ı kuran halk', art:'gol' },
