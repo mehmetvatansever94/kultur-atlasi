@@ -1,4 +1,4 @@
-// Ana ekran (yolculuk haritası), rehber kırlangıç, Hafıza, Hız turu, ayarlar ve ilk açılış.
+// Ana ekran (yolculuk haritası), rehber kırlangıç, mini oyunlar, ayarlar ve ilk açılış.
 // app.js'ten sonra yüklenir; oyunu da bu dosyanın sonu başlatır.
 
 // --- rehber: Pırpır ---
@@ -21,15 +21,26 @@ function greeting(){
 const level = () => { const p=total(), n=Math.floor(Math.sqrt(p/250))+1, lo=250*(n-1)**2, hi=250*n**2; return {n, pct:Math.round((p-lo)/(hi-lo)*100), left:hi-p}; };
 
 // --- ülke maskotları (görseli ve replikleri olan ülkede görünür) ---
+const M = (name, id, hello, right, wrong) => ({name, image:`gorseller/maskot-${id}.jpg`, hello, right, wrong});
 const MASCOTS = {
   tr: { name:'Demli', image:'gorseller/demli.jpg',
         hello:'Merhaba! Türkiye’ye hoş geldiniz! Bir çay alır mıydınız?',
-        right:'Helal olsun! Sana bir çay daha.', wrong:'Olsun canım, çay iç, açılırsın.' }
+        right:'Helal olsun! Sana bir çay daha.', wrong:'Olsun canım, çay iç, açılırsın.' },
+  jp: M('Oni','jp','Konniçiva! Japonya’ya hoş geldin! Ben Oni, pirinç topuyum.','Sugoi! Harikasın!','Gambatte! Bir dahakine olacak.'),
+  it: M('Moka','it','Ciao! İtalya’ya hoş geldin! Bir espresso yudumlayalım mı?','Bravissimo!','Mamma mia! Neyse, bir yudum daha.'),
+  mx: M('Lolo','mx','Hola! Ben aksolotl Lolo. Meksika’yı birlikte gezelim!','Muy bien! Süpersin!','Ay ay ay! Yine de gülümse.'),
+  gr: M('Sofi','gr','Yassu! Ben baykuş Sofi. Yunanistan’a hoş geldin.','Bravo! Bilgeliğine şapka çıkardım.','Filozoflar da yanılır.'),
+  eg: M('Miu','eg','Miyav! Ben Miu. Mısır’ın kumlarına hoş geldin.','Mırrr, firavun gibi bildin!','Miyav, olsun. Bastet seni korusun.'),
+  es: M('Ole','es','¡Hola! Ben Ole. İspanya’da dans zamanı!','¡Olé! Muhteşem!','Olsun, ritmi birazdan yakalarsın.'),
+  fr: M('Bigo','fr','Bonjour! Ben Bigo, taze bir bagetim. Fransa’ya hoş geldin.','Magnifique!','Oh là là! Bir daha deneyelim.'),
+  cn: M('Bao','cn','Ni hao! Ben Bao. Çin’e hoş geldin!','Hen hao! Çok iyi!','Acele yok, ağır ağır öğrenilir.')
 };
 const face = m => `<img src="${m.image}" alt="${m.name}" width="84" height="84">`;
-const mascot = c => { const m = MASCOTS[c]; return m ? `<button class="mascot" data-speak="hello" data-c="${c}">${face(m)}<span><b>${m.name}</b>${m.hello}<small>🔊 Dinlemek için dokun</small></span></button>` : ''; };
+// görseli henüz üretilmemiş maskot görünmez
+const who = c => { const m = MASCOTS[c]; return m && (c==='tr' || (window.GORSELLER||[]).includes(m.image)) ? m : null; };
+const mascot = c => { const m = who(c); return m ? `<button class="mascot" data-speak="hello" data-c="${c}">${face(m)}<span><b>${m.name}</b>${m.hello}<small>🔊 Dinlemek için dokun</small></span></button>` : ''; };
 const react = (c, info, right) => {
-  const m = MASCOTS[c];
+  const m = who(c);
   if (!m) return say(info, right?'':'sad');
   return `<div class="guide">${face(m)}<p role="status"><b>${right?m.right:m.wrong}</b><br>${info}</p></div>`;
 };
@@ -67,13 +78,16 @@ screens.home = () => {
     <button data-act="freeLink"><s>🧩</s><b>Bağlantı</b><small>4’lü gruplar</small></button>
     <button data-act="memory"><s>🃏</s><b>Hafıza</b><small>${save.mem?`En iyi: ${save.mem} hamle`:'Eşini bul'}</small></button>
     <button data-act="blitz"><s>⏱️</s><b>Hız turu</b><small>${save.blitz?`Rekor: ${save.blitz}`:'60 saniye'}</small></button>
+    <button data-act="zoom"><s>🔍</s><b>Yakın Plan</b><small>${save.zoom?`Rekor: ${save.zoom}`:'Resmi tanı'}</small></button>
+    <button data-act="timeline"><s>⏳</s><b>Zaman Şeridi</b><small>Eskiden yeniye</small></button>
+    <button data-act="riddle"><s>👃</s><b>Duyu Bilmecesi</b><small>${save.riddle?`Rekor: ${save.riddle}`:'Tat, koku, ses'}</small></button>
   </div>
   <button class="passport" data-go="passport"><b>Kültür pasaportun</b><em>${stampCount()} damga →</em></button>`;
 };
 
 // --- ilk açılış ---
 const INTRO = [
-  ['cini','Kültür Atlası’na hoş geldin','Dört ülkeyi kartlarla gez, bulmacalarla aklında tut.'],
+  ['cini','Kültür Atlası’na hoş geldin','Dokuz ülkeyi kartlarla gez, bulmacalarla aklında tut.'],
   ['kelebek','Damga topla','Her bölümü bitirince pasaportuna damga basılır. İpucu kullanmazsan 3 yıldız alabilirsin.'],
   ['hanami','Her gün uğra','Günlük görevi yap, serini büyüt, rozetleri topla.']
 ];
@@ -148,6 +162,114 @@ function answerBlitz(i){
   setTimeout(()=>{ if (st.b===b && st.screen==='blitz' && b.left>0){ nextBlitz(); render(); } }, right?350:1100);
 }
 
+// --- Yakın Plan: çok yakından başlayan resmi tanı; erken bilen çok puan alır ---
+const ZOOM = [1, 2, 3, 4.5]; // kalan puana göre büyütme
+const photoCards = () => [...new Map(allCards().filter(c=>(window.GORSELLER||[]).includes(`gorseller/${c.art}.jpg`)).map(c=>[c.art,c])).values()];
+function zoomRound(z){
+  const cards = shuffle(photoCards());
+  const card = cards.find(c=>!z.seen.includes(c.art));
+  z.seen.push(card.art);
+  z.q = {card, opts: shuffle([card, ...cards.filter(c=>c.art!==card.art).slice(0,3)]), pts:4, out:[], done:false,
+         x: 30+Math.floor(Math.random()*41), y: 30+Math.floor(Math.random()*41)};
+}
+screens.zoom = () => {
+  const z = st.z, q = z.q;
+  if (z.over) return `<div class="center">${bird(z.score>=10?'':'sad')}<h1>${z.score} / 20 puan</h1><p>${z.record?'Yeni rekor! 🎉':`Rekorun: ${save.zoom||0}`}</p></div>
+    <button class="primary bottom" data-act="zoom">Tekrar oyna</button><button data-go="home">Atlasa dön</button>`;
+  return `${back('home','Atlas')}<div class="row between"><b>Resim ${z.seen.length} / 5</b><b>${z.score} puan</b></div>
+  <div class="closeup" style="--z:${q.done?1:ZOOM[q.pts-1]};--x:${q.x}%;--y:${q.y}%">${art(q.card.art)}</div>
+  <p class="msg" role="status">${q.done?`Doğru! +${q.pts} puan`:`Bu ne? Şimdi bilirsen ${q.pts} puan.`}</p>
+  ${q.opts.map((o,i)=>`<button class="option ${q.done&&o.art===q.card.art?'ok':q.out.includes(i)?'bad':''}" data-zo="${i}" ${q.done||q.out.includes(i)?'disabled':''}>${o.title}</button>`).join('')}
+  ${q.done?`<button class="primary bottom" data-act="zoomNext">${z.seen.length<5?'Sıradaki resim':'Sonucu gör'}</button>`
+    : q.pts>1?'<button class="bottom" data-act="zoomOut">Biraz uzaklaştır (−1 puan)</button>':''}`;
+};
+function guessZoom(i){
+  const z = st.z, q = z.q; if (q.done || q.out.includes(i)) return;
+  if (q.opts[i].art===q.card.art){ q.done = true; z.score += q.pts; sfx.good(); buzz(30); }
+  else { q.out.push(i); q.pts = Math.max(1, q.pts-1); sfx.bad(); buzz(120); }
+  render();
+}
+
+// --- Zaman Şeridi: dört olayı eskiden yeniye diz (tarihler KAYNAKLAR.md'de) ---
+const EVENTS = [
+  [-9000,'gobekli','Göbeklitepe’nin T biçimli taşları dikildi'],
+  [-2560,'piramit','Gize’nin büyük piramidi yapıldı'],
+  [-776,'olimpiya','Kayıtlardaki ilk olimpiyat oyunları'],
+  [-650,'sikke','Lidyalılar ilk sikkeleri bastı'],
+  [-447,'parthenon','Parthenon’un yapımı başladı'],
+  [80,'kolezyum','Roma’da Kolezyum açıldı'],
+  [537,'ayasofya','Ayasofya tamamlandı'],
+  [752,'buda','Japonya’da Büyük Buda’nın göz açma töreni'],
+  [1088,'kitap','Bologna Üniversitesi kuruldu (geleneksel tarih)'],
+  [1173,'pisa','Pisa Kulesi’nin yapımı başladı'],
+  [1325,'gol','Aztek başkenti Tenochtitlan kuruldu'],
+  [1501,'davut','Michelangelo Davut’u yontmaya başladı'],
+  [1822,'hiyeroglif','Champollion hiyeroglifleri çözdü'],
+  [1901,'antikythera','Antikythera düzeneği bir batıktan çıktı'],
+  [1922,'firavun','Tutankhamun’un mezarı bulundu'],
+  [1964,'tren','İlk Shinkansen yola çıktı'],
+  [105,'kagit','Cai Lun kâğıt yapımını geliştirdi'],
+  [1406,'yasaksehir','Pekin’de Yasak Şehir’in yapımı başladı'],
+  [1656,'meninas','Velázquez Las Meninas’ı yaptı'],
+  [1882,'sagrada','Sagrada Família’nın temeli atıldı'],
+  [1886,'ozgurluk','Özgürlük Heykeli New York’ta açıldı'],
+  [1889,'eyfel','Eyfel Kulesi tamamlandı'],
+  [1903,'tur','İlk Fransa Bisiklet Turu yapıldı']
+].map(([y,a,t])=>({y,a,t}));
+const yearText = y => y<0 ? `MÖ ${y===-9000?'yaklaşık 9000':y===-2560?'yaklaşık 2560':y===-650?'7. yüzyıl':-y}` : y<100 ? `MS ${y}` : `${y}`;
+screens.line = () => {
+  const l = st.l, won = l.done.length===l.items.length;
+  const row = (e,extra) => `<span class="ev">${art(e.a)}</span><span><b>${e.t}</b>${extra}</span>`;
+  return `${back('home','Atlas')}<div class="row between"><h1>Zaman Şeridi</h1><b>${l.miss} hata</b></div>
+  <div class="timeline">${l.done.map(i=>`<div class="event set">${row(l.items[i],`<small>${yearText(l.items[i].y)}</small>`)}</div>`).join('')}</div>
+  <p class="msg" role="status">${won?(l.miss?`Şerit tamam, ${l.miss} hatayla.`:'Hatasız şerit! 🎉'):l.msg}</p>
+  <div class="timeline">${l.items.map((e,i)=>l.done.includes(i)?'':`<button class="event" data-ev="${i}">${row(e,'')}</button>`).join('')}</div>
+  ${won?'<button class="primary bottom" data-act="timeline">Yeni şerit</button>':''}`;
+};
+function placeEvent(i){
+  const l = st.l; if (l.done.includes(i)) return;
+  const oldest = Math.min(...l.items.filter((e,j)=>!l.done.includes(j)).map(e=>e.y));
+  if (l.items[i].y===oldest){
+    l.done.push(i); l.msg = 'Doğru! Sıradaki en eski hangisi?'; sfx.good(); buzz(30);
+    if (l.done.length===l.items.length){ sfx.win(); if (!l.miss) confetti(); }
+  } else { l.miss++; l.msg = 'Ondan daha eskisi var.'; sfx.bad(); buzz(120); }
+  render();
+}
+
+// --- Duyu Bilmecesi: kartın anlatımı cümle cümle açılır, adı gizlenir ---
+const riddleCards = () => CONTENT.flatMap(c=>playable(c).flatMap(t=>t.cards.filter(k=>!k.surprise).map(k=>({...k, topic:t.id, country:c.name}))));
+// addaki sözcükleri (ekleriyle birlikte) metinden gizler
+const maskName = (text, title) => title.split(/\s+/).map(w=>w.replace(/[’'].*/,'')).filter(w=>w.length>=3 && w!=='Bir')
+  .reduce((out,w)=>out.replace(new RegExp(`(?<!\\p{L})(${w}|${w.toLocaleLowerCase('tr')})[\\p{L}’']*`,'gu'),'•••'), text);
+const sentences = text => text.match(/[^.!?…]+[.!?…]+[”"]?\s*/g) || [text];
+function riddleRound(r){
+  const all = riddleCards(), card = shuffle(all.filter(c=>!r.seen.includes(c.title)))[0];
+  r.seen.push(card.title);
+  const parts = sentences(card.text);
+  const others = shuffle(all.filter(c=>c.topic===card.topic && c.title!==card.title)).slice(0,3);
+  r.q = {card, parts, shown:1, out:[], done:false, opts:shuffle([card, ...others])};
+}
+const riddlePts = q => Math.max(1, 3-(q.shown-1)-q.out.length);
+screens.riddle = () => {
+  const r = st.r, q = r.q;
+  if (r.over) return `<div class="center">${bird(r.score>=8?'':'sad')}<h1>${r.score} / 15 puan</h1><p>${r.record?'Yeni rekor! 🎉':`Rekorun: ${save.riddle||0}`}</p></div>
+    <button class="primary bottom" data-act="riddle">Tekrar oyna</button><button data-go="home">Atlasa dön</button>`;
+  const text = q.done ? q.card.text : maskName(q.parts.slice(0,q.shown).join(''), q.card.title);
+  return `${back('home','Atlas')}<div class="row between"><b>Bilmece ${r.seen.length} / 5</b><b>${r.score} puan</b></div>
+  ${q.done?`<div class="pic">${art(q.card.art,q.card.image)}</div>`:''}
+  <p class="riddle">${text}</p>
+  <div class="row"><button data-act="riddleRead">🔊 Oku</button>${!q.done&&q.shown<q.parts.length?'<button data-act="riddleMore">Bir ipucu daha</button>':''}</div>
+  <p class="msg" role="status">${q.done?`${q.card.country}: ${q.card.title}. +${q.got} puan`:`Bu ne? Şimdi bilirsen ${riddlePts(q)} puan.`}</p>
+  ${q.opts.map((o,i)=>`<button class="option ${q.done&&o.title===q.card.title?'ok':q.out.includes(i)?'bad':''}" data-rd="${i}" ${q.done||q.out.includes(i)?'disabled':''}>${o.title}</button>`).join('')}
+  ${q.done?`<button class="primary bottom" data-act="riddleNext">${r.seen.length<5?'Sıradaki bilmece':'Sonucu gör'}</button>`:''}`;
+};
+function guessRiddle(i){
+  const r = st.r, q = r.q; if (q.done || q.out.includes(i)) return;
+  if (q.opts[i].title===q.card.title){ q.got = riddlePts(q); q.done = true; r.score += q.got; sfx.good(); buzz(30); }
+  else { q.out.push(i); sfx.bad(); buzz(120); }
+  render();
+}
+
 // --- ayarlar ---
 const applyTheme = () => {
   if (save.theme) document.documentElement.dataset.mode = save.theme;
@@ -169,10 +291,30 @@ screens.settings = () => {
 Object.assign(acts, {
   introNext(){ const i=st.step||0; if (i<INTRO.length-1) return go('intro',{step:i+1}); save.seen=true; persist(); go('home'); },
   memory(){
-    const picks = shuffle([...new Map(allCards().map(c=>[c.art,c])).values()]).slice(0,6);
+    const picks = shuffle([...new Map(allCards().filter(c=>ART[c.art]||(window.GORSELLER||[]).includes(`gorseller/${c.art}.jpg`)).map(c=>[c.art,c])).values()]).slice(0,6);
     const tiles = shuffle(picks.flatMap(c=>[{...c,id:c.art,pic:true},{...c,id:c.art,pic:false}]));
     go('memory',{m:{tiles, open:[], found:[], moves:0}});
   },
+  zoom(){ const z={seen:[], score:0, over:false}; zoomRound(z); go('zoom',{z}); },
+  zoomOut(){ if (st.z.q.pts>1) st.z.q.pts--; render(); },
+  zoomNext(){
+    const z = st.z;
+    if (z.seen.length<5){ zoomRound(z); render(); return window.scrollTo(0,0); }
+    z.over = true; z.record = z.score>(save.zoom||0);
+    if (z.record){ save.zoom=z.score; persist(); confetti(); sfx.win(); }
+    render();
+  },
+  riddle(){ const r={seen:[], score:0, over:false}; riddleRound(r); go('riddle',{r}); },
+  riddleMore(){ if (st.r.q.shown<st.r.q.parts.length) st.r.q.shown++; render(); },
+  riddleRead(){ const q=st.r.q; speak(q.done ? q.card.text : maskName(q.parts.slice(0,q.shown).join(''), q.card.title).replaceAll('•••','şey')); },
+  riddleNext(){
+    const r = st.r;
+    if (r.seen.length<5){ riddleRound(r); render(); return window.scrollTo(0,0); }
+    r.over = true; r.record = r.score>(save.riddle||0);
+    if (r.record){ save.riddle=r.score; persist(); confetti(); sfx.win(); }
+    render();
+  },
+  timeline(){ go('line',{l:{items:shuffle([...EVENTS]).slice(0,4), done:[], miss:0, msg:'En eskisinden başla.'}}); },
   blitz(){ stopClock(); st.b = {score:0, left:60, pool:[], end:Date.now()+60000}; nextBlitz(); go('blitz'); clock=setInterval(tick,250); },
   settings(){ go('settings',{sure:false}); },
   quiet(){ save.quiet=!save.quiet; persist(); buzz(60); render(); },
@@ -188,10 +330,13 @@ $.addEventListener('click', e => {
   const d = b.dataset;
   if (d.speak) return speak(MASCOTS[d.c][d.speak]);
   // ülkeye girerken maskot karşılar (tarayıcılar sesi yalnız dokunuşla başlatır)
-  if (d.country && MASCOTS[d.country]) return speak(MASCOTS[d.country].hello);
-  if (d.answer && st.screen==='quiz' && MASCOTS[st.c]) return speak(MASCOTS[st.c][st.ans===topic().quiz[st.i].r?'right':'wrong']);
+  if (d.country && who(d.country)) return speak(who(d.country).hello);
+  if (d.answer && st.screen==='quiz' && who(st.c)) return speak(who(st.c)[st.ans===topic().quiz[st.i].r?'right':'wrong']);
   if (d.mem) return flip(+d.mem);
   if (d.blitz) return answerBlitz(+d.blitz);
+  if (d.zo) return guessZoom(+d.zo);
+  if (d.rd) return guessRiddle(+d.rd);
+  if (d.ev) return placeEvent(+d.ev);
 });
 
 // kartlar arasında parmakla geçiş

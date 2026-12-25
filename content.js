@@ -1,7 +1,7 @@
 // Yeni ülke veya konu eklemek için yalnızca bu dosyayı düzenle.
 // Hazır fotoğraf/çizim eklemek için dosyayı gorseller/ içine koy ve yolunu
 // aşağıdaki GORSELLER listesine yaz. Listede yoksa art.js çizimi gösterilir.
-window.GORSELLER = ['gorseller/cay.jpg','gorseller/baklava.jpg','gorseller/kahve.jpg','gorseller/cini.jpg','gorseller/ebru.jpg','gorseller/hali.jpg'];
+window.GORSELLER = ['gorseller/aish.jpg','gorseller/aksolotl.jpg','gorseller/alebrije.jpg','gorseller/alicatado.jpg','gorseller/altamira.jpg','gorseller/amfora.jpg','gorseller/antikythera.jpg','gorseller/aslan.jpg','gorseller/avokado.jpg','gorseller/ayasofya.jpg','gorseller/aycicegi.jpg','gorseller/baget.jpg','gorseller/bahar.jpg','gorseller/baklava.jpg','gorseller/balik.jpg','gorseller/bardaklar.jpg','gorseller/buda.jpg','gorseller/burc.jpg','gorseller/buzuki.jpg','gorseller/cacik.jpg','gorseller/castells.jpg','gorseller/cay.jpg','gorseller/chichen.jpg','gorseller/cholula.jpg','gorseller/churros.jpg','gorseller/cin.jpg','gorseller/cini.jpg','gorseller/dalga.jpg','gorseller/davut.jpg','gorseller/dimsum.jpg','gorseller/domates.jpg','gorseller/ebru.jpg','gorseller/efes.jpg','gorseller/ejder.jpg','gorseller/elhamra.jpg','gorseller/espresso.jpg','gorseller/eyfel.jpg','gorseller/fallas.jpg','gorseller/fanus.jpg','gorseller/fener.jpg','gorseller/feta.jpg','gorseller/firavun.jpg','gorseller/flamenko.jpg','gorseller/fransa.jpg','gorseller/frida.jpg','gorseller/fuji.jpg','gorseller/ful.jpg','gorseller/gobekli.jpg','gorseller/gol.jpg','gorseller/guernica.jpg','gorseller/gures.jpg','gorseller/hali.jpg','gorseller/hanami.jpg','gorseller/hat.jpg','gorseller/hidirellez.jpg','gorseller/himeji.jpg','gorseller/hiyeroglif.jpg','gorseller/ipek.jpg','gorseller/ispanya.jpg','gorseller/italya.jpg','gorseller/japonya.jpg','gorseller/kabuki.jpg','gorseller/kagit.jpg','gorseller/kagitkesme.jpg','gorseller/kahve.jpg','gorseller/kakao.jpg','gorseller/karagoz.jpg','gorseller/karkade.jpg','gorseller/karnaval.jpg','gorseller/karyatid.jpg','gorseller/katrina.jpg','gorseller/kedi.jpg','gorseller/kelebek.jpg','gorseller/keman.jpg','gorseller/kemer.jpg','gorseller/kimono.jpg','gorseller/kintsugi.jpg','gorseller/kitap.jpg','gorseller/kleopatra.jpg','gorseller/knossos.jpg','gorseller/kolezyum.jpg','gorseller/koshari.jpg','gorseller/krep.jpg','gorseller/kruvasan.jpg','gorseller/kurabiye.jpg','gorseller/kusdili.jpg','gorseller/lale.jpg','gorseller/lantern.jpg','gorseller/lascaux.jpg','gorseller/longjing.jpg','gorseller/maca.jpg','gorseller/makarna.jpg','gorseller/mariachi.jpg','gorseller/maske.jpg','gorseller/maskot-cn.jpg','gorseller/maskot-eg.jpg','gorseller/maskot-es.jpg','gorseller/maskot-fr.jpg','gorseller/maskot-gr.jpg','gorseller/maskot-it.jpg','gorseller/maskot-jp.jpg','gorseller/maskot-mx.jpg','gorseller/mavi.jpg','gorseller/meksika.jpg','gorseller/meninas.jpg','gorseller/mermer.jpg','gorseller/misir.jpg','gorseller/monalisa.jpg','gorseller/monet.jpg','gorseller/mozaik.jpg','gorseller/mural.jpg','gorseller/musakka.jpg','gorseller/nil.jpg','gorseller/olimpiya.jpg','gorseller/opera.jpg','gorseller/ordek.jpg','gorseller/origami.jpg','gorseller/ozgurluk.jpg','gorseller/paella.jpg','gorseller/palio.jpg','gorseller/papirus.jpg','gorseller/parthenon.jpg','gorseller/petank.jpg','gorseller/piramit.jpg','gorseller/pisa.jpg','gorseller/pizza.jpg','gorseller/porselen.jpg','gorseller/ramen.jpg','gorseller/rokfor.jpg','gorseller/safran.jpg','gorseller/sagrada.jpg','gorseller/salata.jpg','gorseller/sam.jpg','gorseller/sed.jpg','gorseller/sfenks.jpg','gorseller/sicak.jpg','gorseller/sikke.jpg','gorseller/sirtaki.jpg','gorseller/susi.jpg','gorseller/tablo.jpg','gorseller/tahtib.jpg','gorseller/tako.jpg','gorseller/talavera.jpg','gorseller/tapas.jpg','gorseller/tapinak.jpg','gorseller/temmuz.jpg','gorseller/teo.jpg','gorseller/terrakotta.jpg','gorseller/tren.jpg','gorseller/trufl.jpg','gorseller/tur.jpg','gorseller/turkiye.jpg','gorseller/turp.jpg','gorseller/uzum.jpg','gorseller/venedik.jpg','gorseller/versay.jpg','gorseller/vitray.jpg','gorseller/yasaksehir.jpg','gorseller/yumurta.jpg','gorseller/yunanistan.jpg','gorseller/zeytin.jpg'];
 window.CONTENT = [
  { id:'tr', name:'Türkiye', art:'cini', image:'gorseller/turkiye.jpg', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
@@ -302,6 +302,376 @@ window.CONTENT = [
      { q:'Aksolotl neyiyle ünlüdür?', o:['Kopan uzvunu yenilemesiyle','Uçmasıyla','Işık saçmasıyla'], r:0, e:'Bacaklarını yeniden çıkarabilir.' },
      { q:'Kral kelebekleri Meksika’ya ne zaman gelir?', o:['Yazın yumurtlamaya','Baharda beslenmeye','Kışı geçirmeye'], r:2, e:'Dağ ormanlarında kışlarlar.' }
     ] }
+ ]},
+ { id:'gr', name:'Yunanistan', art:'yunanistan', image:'gorseller/yunanistan.jpg', topics:[
+  { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
+    cards:[
+     { title:'Zeytin ve zeytinyağı', sub:'Sofranın altını', art:'zeytin', text:'Ekmeği yeşil-altın yağa banınca burnuna taze çimen kokusu gelir, boğazında hafif bir biber yakışı kalır. Antik olimpiyatların galipleri zeytin dalından taç takardı.' },
+     { title:'Musakka', sub:'Kat kat fırın yemeği', art:'musakka', text:'Kaşık, kızarmış beşamelin çıtır kabuğunu kırar; altından patlıcan, tarçın kokulu kıyma ve buhar çıkar. Bugünkü beşamelli hâli 1920’lerde şef Nikolaos Tselementes’le yayıldı.' },
+     { title:'Cacık’ın akrabası', sub:'Tzatziki', art:'cacik', text:'Koyu süzme yoğurt, rendelenmiş salatalık, sarımsak ve zeytinyağı… Kaşık dik durur; serin ve keskin tadı sıcak pidenin üstünde insanı ferahlatır.' },
+     { title:'Adı korunan peynir', sub:'Bunu biliyor muydun?', surprise:true, art:'feta', text:'Beyaz, ufalanan, tuzlu ve ekşimsi: üstüne kekik serpilip zeytinyağı gezdirilir. “Feta” adı AB’de yalnız Yunanistan’da belirli yöntemle yapılan koyun-keçi peyniri için kullanılabilir.' }
+    ],
+    words:[
+     { a:'FETA', clue:'Tuzlu, beyaz, adı korunan peynir', art:'feta' },
+     { a:'MUSAKKA', clue:'Beşamelli patlıcan yemeği', art:'musakka' },
+     { a:'ZEYTİN', clue:'Galiplerin tacının yaprağı', art:'zeytin' }
+    ],
+    cross:[['MUSAKKA','Fırından kat kat gelen yemek'],['ZEYTİN','Yağı çıkarılan meyve'],['YOĞURT','Tzatziki’nin temeli'],['SARIMSAK','Cacığa keskinlik verir'],['PATLICAN','Musakkanın mor sebzesi'],['KEKİK','Peynire serpilen ot'],['FETA','Salamura beyaz peynir'],['KOYUN','Fetanın sütünü veren hayvan'],['PİDE','Cacığın yanındaki yassı ekmek']],
+    quiz:[
+     { q:'Antik olimpiyat galiplerinin tacı neyden yapılırdı?', o:['Zeytin dalı','Çam dalı','Altın yaprak'], r:0, e:'Kutsal zeytin ağacından kesilen dallar taç yapılırdı.' },
+     { q:'Tzatziki’nin ana malzemesi nedir?', o:['Ayran','Süzme yoğurt','Krema'], r:1, e:'Süzme yoğurda salatalık, sarımsak ve zeytinyağı eklenir.' },
+     { q:'Feta hangi sütten yapılır?', o:['İnek','Koyun ve keçi','Manda'], r:1, e:'Feta, koyun sütünden ve bir miktar keçi sütünden yapılır.' }
+    ] },
+  { id:'sanat', name:'Sanat', color:'#14858A',
+    cards:[
+     { title:'Amfora', sub:'Vazonun anlattığı hikâye', art:'amfora', text:'Turuncu kil üstünde kapkara siluetler koşar, mızrak kaldırır. İki kulplu amforaları elinde tartarsan zeytinyağı ve şarap taşımak için ne kadar sağlam olduklarını anlarsın.' },
+     { title:'Karyatidler', sub:'Sütun olan kadınlar', art:'karyatid', text:'Atina Akropolisi’nde Erechtheion’un sundurmasını altı genç kız başının üstünde taşır; elbiselerinin kıvrımları mermerde rüzgâr gibi akar. Biri bugün Londra’da British Museum’dadır.' },
+     { title:'Çakıl mozaik', sub:'Taştan resim', art:'mozaik', text:'Islatılınca parlayan minik çakıllar yan yana dizilir, bir yunus ya da av sahnesi doğar. Pella’daki evlerin MÖ 4. yüzyıldan kalma zeminleri bu teknikle yapıldı.' },
+     { title:'Renkli heykeller', sub:'Bunu biliyor muydun?', surprise:true, art:'aslan', text:'Müzelerdeki bembeyaz heykelleri düşün… Oysa pek çoğu kırmızı, mavi, sarıya boyalıydı; boyalar zamanla döküldü, bilim insanları kalan izlerden renkleri okuyor.' }
+    ],
+    words:[
+     { a:'AMFORA', clue:'İki kulplu antik kap', art:'amfora' },
+     { a:'MOZAİK', clue:'Küçük taşlardan resim', art:'mozaik' },
+     { a:'MERMER', clue:'Karyatidlerin taşı', art:'karyatid' }
+    ],
+    cross:[['AMFORA','İki kulplu toprak küp'],['MOZAİK','Taşlarla döşenen resim'],['MERMER','Heykelin parlak beyaz taşı'],['AKROPOL','Atina’nın tepesindeki kutsal alan'],['YUNUS','Mozaikte sıçrayan deniz canlısı'],['SÜTUN','Çatıyı taşıyan dikme'],['PELLA','Mozaikleriyle ünlü antik kent'],['KİL','Vazonun hamuru'],['BOYA','Heykellerden dökülen renk']],
+    quiz:[
+     { q:'Karyatid nedir?', o:['Sütun görevi gören kadın heykeli','Bir vazo türü','Bir tiyatro maskesi'], r:0, e:'Karyatidler çatıyı başlarının üstünde taşır.' },
+     { q:'Antik Yunan mermer heykelleri nasıldı?', o:['Hep bembeyaz','Çoğu boyalı','Altın kaplı'], r:1, e:'Kalan boya izleri pek çok heykelin renkli olduğunu gösteriyor.' },
+     { q:'Amforayla en çok ne taşınırdı?', o:['Zeytinyağı ve şarap','Kum','Kitap'], r:0, e:'Amforalar deniz ticaretinin ana kabıydı.' }
+    ] },
+  { id:'tarih', name:'Tarih', color:'#1E3A8A',
+    cards:[
+     { title:'Parthenon', sub:'Tepedeki tapınak', art:'parthenon', text:'Akropolis’e tırmanınca öğle güneşinde bal rengine dönen sütunlar karşılar seni. Tapınak MÖ 447–432 arasında tanrıça Athena için yapıldı.' },
+     { title:'Olympia', sub:'İlk olimpiyatlar', art:'olimpiya', text:'Zeytin ağaçları arasında taş bir tünelden stadyuma çıkarsın; kalabalığın uğultusunu hayal et. Kayıtlardaki ilk oyunlar MÖ 776’da burada yapıldı, dört yılda bir tekrarlandı.' },
+     { title:'Knossos', sub:'Labirent sarayı', art:'knossos', text:'Girit’te kırmızı sütunlar, dolambaçlı koridorlar, duvarlarda boğa ve yunus resimleri… Minos uygarlığının bu sarayı Minotor’un labirenti efsanesine ilham verdi.' },
+     { title:'Antik bilgisayar', sub:'Bunu biliyor muydun?', surprise:true, art:'antikythera', text:'Paslı, küçük bir bronz yığını: içinde onlarca ince dişli. 1901’de bir batıktan çıkan Antikythera düzeneği, Güneş ve Ay’ın hareketlerini hesaplıyordu; yaşı 2 bin yıldan fazla.' }
+    ],
+    words:[
+     { a:'ATHENA', clue:'Parthenon’un adandığı tanrıça', art:'parthenon' },
+     { a:'GİRİT', clue:'Knossos’un adası', art:'knossos' },
+     { a:'DİŞLİ', clue:'Antik düzeneğin dönen parçası', art:'antikythera' }
+    ],
+    cross:[['ATHENA','Bilgelik tanrıçası'],['KNOSSOS','Girit’teki ünlü saray'],['STADYUM','Koşuların yapıldığı alan'],['MİNOS','Girit’in efsane kralı'],['BOĞA','Saray duvarındaki güçlü hayvan'],['DİŞLİ','Düzeneğin tırtıklı çarkı'],['BRONZ','Düzeneğin metali'],['GİRİT','En büyük Yunan adası'],['ATİNA','Akropolis’in şehri']],
+    quiz:[
+     { q:'Parthenon kime adandı?', o:['Zeus','Athena','Poseidon'], r:1, e:'Parthenon, Atina’nın koruyucu tanrıçası Athena’nındır.' },
+     { q:'Kayıtlardaki ilk olimpiyat hangi yılda?', o:['MÖ 776','MS 100','MÖ 2000'], r:0, e:'Geleneksel tarih MÖ 776’dır.' },
+     { q:'Knossos hangi adadadır?', o:['Rodos','Girit','Korfu'], r:1, e:'Knossos, Girit’te Kandiye yakınındadır.' }
+    ] },
+  { id:'gelenek', name:'Gelenekler', color:'#E5A43A',
+    cards:[
+     { title:'Rebetiko ve buzuki', sub:'Meyhanenin türküsü', art:'buzuki', text:'Uzun saplı buzukinin tiz, titrek sesi yayılır; biri ayağa kalkıp kollarını açar, ağır ağır döner. Rebetiko 2017’de UNESCO listesine girdi.' },
+     { title:'Kırmızı yumurta', sub:'Paskalya tokuşturması', art:'yumurta', text:'Sofrada parlak kırmızı yumurtalar: herkes birini kapar, uçlarını “tık!” diye tokuşturur. Kabuğu en son kırılan o yılın şanslısı sayılır.' },
+     { title:'Patras Karnavalı', sub:'Maskeler sokakta', art:'karnaval', text:'Kışın sonunda sokaklar konfeti, davul ve rengârenk kostümlerle dolar. Patras’taki karnaval ülkenin en kalabalıklarından biridir.' },
+     { title:'Sirtaki genç çıktı', sub:'Bunu biliyor muydun?', surprise:true, art:'sirtaki', text:'Omuz omuza başlayan ağır adımlar giderek hızlanır, herkes güler, nefes nefese kalır. Antik sanılır ama 1964 yapımı “Zorba” filmi için uyarlandı.' }
+    ],
+    words:[
+     { a:'BUZUKİ', clue:'Uzun saplı telli çalgı', art:'buzuki' },
+     { a:'YUMURTA', clue:'Paskalya’da tokuşturulur', art:'yumurta' },
+     { a:'SİRTAKİ', clue:'Giderek hızlanan dans', art:'sirtaki' }
+    ],
+    cross:[['BUZUKİ','Rebetikonun çalgısı'],['SİRTAKİ','Zorba filmiyle ünlenen dans'],['REBETİKO','Şehir meyhanelerinin müziği'],['PATRAS','Karnavalıyla ünlü liman şehri'],['MASKE','Karnavalda yüzü gizler'],['YUMURTA','Kırmızıya boyanır'],['ZORBA','Sirtakiyi dünyaya tanıtan film'],['DAVUL','Alayda ritmi verir'],['TEL','Buzukide titreşen şey']],
+    quiz:[
+     { q:'Sirtaki hangi film için uyarlandı?', o:['Zorba','Truva','Mamma Mia'], r:0, e:'1964 yapımı Zorba filmiyle dünyaya yayıldı.' },
+     { q:'Rebetiko’nun temel çalgısı hangisi?', o:['Gayda','Buzuki','Arp'], r:1, e:'Buzuki rebetikonun sesidir.' },
+     { q:'Paskalya yumurtaları genellikle hangi renge boyanır?', o:['Mavi','Kırmızı','Mor'], r:1, e:'Geleneksel renk kırmızıdır.' }
+    ] }
+ ]},
+ { id:'eg', name:'Mısır', art:'misir', image:'gorseller/misir.jpg', topics:[
+  { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
+    cards:[
+     { title:'Koşari', sub:'Sokağın karışık kâsesi', art:'koshari', text:'Pirinç, mercimek, makarna, nohut üst üste; üstüne domates sosu, sirkeli sarımsak ve çıtır soğan. Her kaşıkta başka doku gelir. 2025’te UNESCO listesine girdi.' },
+     { title:'Ful medames', sub:'Sabahın baklası', art:'ful', text:'Ağır ağır pişen bakla, limon, zeytinyağı ve kimyonla ezilir. Sıcak ekmeği banınca toprak gibi, doyurucu, limonlu bir tat yayılır.' },
+     { title:'Karkade', sub:'Kıpkırmızı ferahlık', art:'karkade', text:'Kurutulmuş ebegümeci çiçeğinden demlenir: buz gibi içince nar gibi mayhoş, kıpkırmızı. Kışın sıcak da içilir.' },
+     { title:'Ekmeğin adı “hayat”', sub:'Bunu biliyor muydun?', surprise:true, art:'aish', text:'Fırından balon gibi kabarık çıkar, yırtınca buhar fışkırır. Mısır Arapçasında ekmeğe “aiş” denir; bu kelime aynı zamanda “yaşam” demektir.' }
+    ],
+    words:[
+     { a:'KOŞARİ', clue:'Pirinç, mercimek, makarna karışımı', art:'koshari' },
+     { a:'BAKLA', clue:'Ful’un tanesi', art:'ful' },
+     { a:'KARKADE', clue:'Kırmızı çiçek içeceği', art:'karkade' }
+    ],
+    cross:[['KOŞARİ','Mısır’ın karışık sokak yemeği'],['MERCİMEK','Koşarideki minik bakliyat'],['NOHUT','Yuvarlak bakliyat'],['BAKLA','Ful’un ana malzemesi'],['KİMYON','Keskin kokulu baharat'],['KARKADE','Mayhoş kırmızı içecek'],['LİMON','Ful’a sıkılır'],['EKMEK','Aiş’in Türkçesi'],['SİRKE','Koşari sosundaki ekşi']],
+    quiz:[
+     { q:'Koşaride hangisi bulunmaz?', o:['Mercimek','Pirinç','Balık'], r:2, e:'Koşari tamamen bitkisel malzemelerden yapılır.' },
+     { q:'Karkade hangi bitkiden demlenir?', o:['Ebegümeci (hibisküs)','Papatya','Nane'], r:0, e:'Kurutulmuş hibiskus çiçekleri kullanılır.' },
+     { q:'Mısır Arapçasında ekmeğe verilen ad aynı zamanda ne demek?', o:['Güneş','Yaşam','Nehir'], r:1, e:'“Aiş” yaşam anlamına gelir.' }
+    ] },
+  { id:'sanat', name:'Sanat', color:'#14858A',
+    cards:[
+     { title:'Hiyeroglifler', sub:'Resimle yazı', art:'hiyeroglif', text:'Taşa oyulmuş kuşlar, gözler, dalgalar… Parmağını gezdirirsen her biri bir ses ya da anlam. Sır, 1822’de Champollion’un Rosetta Taşı’ndan yararlanmasıyla çözüldü.' },
+     { title:'Papirüs', sub:'Nil kamışından sayfa', art:'papirus', text:'Kamışın özü ince şeritlere kesilir, çapraz dizilip bastırılır; kuruyunca hafifçe hışırdayan sarımsı bir sayfa olur. “Paper” sözcüğü bu addan gelir.' },
+     { title:'Tutankhamun’un maskesi', sub:'Altın ve lacivert', art:'firavun', text:'Işık vurunca altın yüz parlar, başlıktaki lacivert çizgiler derinleşir. Howard Carter genç firavunun mezarını 1922’de neredeyse dokunulmamış buldu.' },
+     { title:'İlk yapay mavi', sub:'Bunu biliyor muydun?', surprise:true, art:'mavi', text:'Gökyüzünü taşa sığdırmak istediler: kum, bakır ve kireci fırında pişirip “Mısır mavisi” adlı boyayı yaptılar. En eski yapay pigmentlerden biri sayılır.' }
+    ],
+    words:[
+     { a:'PAPİRÜS', clue:'Kamıştan yapılan sayfa', art:'papirus' },
+     { a:'ALTIN', clue:'Maskeyi parlatan metal', art:'firavun' },
+     { a:'ROSETTA', clue:'Hiyeroglifleri çözen taş', art:'hiyeroglif' }
+    ],
+    cross:[['HİYEROGLİF','Resimlerden oluşan yazı'],['PAPİRÜS','Nil kıyısındaki yazı kamışı'],['FİRAVUN','Antik Mısır hükümdarı'],['ROSETTA','Üç yazılı ünlü taş'],['ALTIN','Güneş gibi parlayan maden'],['CARTER','Mezarı bulan arkeolog'],['BAKIR','Mavi boyaya rengini veren metal'],['MASKE','Firavunun yüzünü örten eser'],['KAMIŞ','Papirüsün bitkisi']],
+    quiz:[
+     { q:'Hiyeroglifleri çözen bilim insanı kimdir?', o:['Champollion','Newton','Galileo'], r:0, e:'Jean-François Champollion 1822’de çözümü duyurdu.' },
+     { q:'Tutankhamun’un mezarı hangi yıl bulundu?', o:['1822','1922','2002'], r:1, e:'Howard Carter 1922’de buldu.' },
+     { q:'Mısır mavisi nedir?', o:['Bir kumaş','Yapay bir boya','Bir değerli taş'], r:1, e:'Kum, bakır ve kireç pişirilerek üretilen bir pigmenttir.' }
+    ] },
+  { id:'tarih', name:'Tarih', color:'#1E3A8A',
+    cards:[
+     { title:'Gize piramitleri', sub:'Çölde dağlar', art:'piramit', text:'Sıcak kumdan başını kaldırırsın: her taş neredeyse beline gelir ve sıralar göğe uzanır. Firavun Khufu’nun büyük piramidi yaklaşık 4500 yıl önce yapıldı.' },
+     { title:'Büyük Sfenks', sub:'Sessiz bekçi', art:'sfenks', text:'İnsan başlı, aslan gövdeli dev, pençelerini kuma uzatmış güneşin doğuşuna bakar. Tek bir kireçtaşı kayadan yontuldu.' },
+     { title:'Nil’in armağanı', sub:'Taşkın ve toprak', art:'nil', text:'Yaz sonunda nehir taşar, çekildiğinde ardında kapkara, verimli bir çamur bırakır. Buğday ve keten bu toprakta yeşerirdi.' },
+     { title:'Zaman şaşırtmacası', sub:'Bunu biliyor muydun?', surprise:true, art:'kleopatra', text:'Kleopatra, büyük piramidin yapılışından çok Ay’a ilk ayak basışa daha yakın yaşadı: piramitle arasında yaklaşık 2500, Ay yolculuğuyla yaklaşık 2000 yıl var.' }
+    ],
+    words:[
+     { a:'SFENKS', clue:'İnsan başlı aslan', art:'sfenks' },
+     { a:'PİRAMİT', clue:'Üçgen yüzlü dev mezar', art:'piramit' },
+     { a:'TAŞKIN', clue:'Nil’in her yıl yaptığı', art:'nil' }
+    ],
+    cross:[['PİRAMİT','Gize’nin dev yapısı'],['SFENKS','Aslan gövdeli bekçi'],['KHUFU','Büyük piramidin firavunu'],['KAHİRE','Gize’ye komşu başkent'],['NİL','Mısır’a can veren nehir'],['TAŞKIN','Suların yükselip yayılması'],['KUM','Çölü kaplar'],['KETEN','Nil toprağında yetişen lif bitkisi'],['GİZE','Piramitlerin platosu']],
+    quiz:[
+     { q:'Büyük piramit hangi firavun için yapıldı?', o:['Khufu','Tutankhamun','Ramses'], r:0, e:'Khufu (Keops) için yapıldı.' },
+     { q:'Sfenks’in gövdesi hangi hayvana aittir?', o:['Kedi','Aslan','Boğa'], r:1, e:'İnsan başlı, aslan gövdelidir.' },
+     { q:'Nil taşkını neden önemliydi?', o:['Verimli toprak bırakırdı','Tuz getirirdi','Piramitleri yıkardı'], r:0, e:'Çekilen sular verimli alüvyon bırakırdı.' }
+    ] },
+  { id:'gelenek', name:'Gelenekler', color:'#E5A43A',
+    cards:[
+     { title:'Ramazan fenerleri', sub:'Renkli ışıklar', art:'fanus', text:'Sokaklar boyunca sarkan renkli camlı fanuslar akşam olunca kırmızı, yeşil, sarı ışık saçar; çocuklar fenerleri sallayarak şarkı söyler.' },
+     { title:'Tahtib', sub:'Sopayla dans', art:'tahtib', text:'Davul ve zurna sesiyle iki oyuncu uzun değneklerini savurur, tak diye çarpışır ama kimse incinmesin diye ölçülüdür. 2016’da UNESCO listesine girdi.' },
+     { title:'Şem en-Nesim', sub:'Bahar pikniği', art:'sam', text:'Baharda herkes parklara, Nil kıyısına akar: boyalı yumurtalar, yeşil soğan ve tuzlu balık sepetlerden çıkar. Kökeni antik Mısır bahar kutlamalarına dayandırılır.' },
+     { title:'Kedilerin ülkesi', sub:'Bunu biliyor muydun?', surprise:true, art:'kedi', text:'Antik Mısır’da kediler evin koruyucusu sayılır, tanrıça Bastet kedi başlıyla çizilirdi. Bugün de Kahire sokaklarında güneşte yayılan kedileri görürsün.' }
+    ],
+    words:[
+     { a:'FANUS', clue:'Ramazanın renkli feneri', art:'fanus' },
+     { a:'BASTET', clue:'Kedi başlı tanrıça', art:'kedi' },
+     { a:'TAHTİB', clue:'Değnekli gösteri', art:'tahtib' }
+    ],
+    cross:[['FANUS','Renkli camlı fener'],['TAHTİB','Sopalarla oynanan oyun'],['BASTET','Kedilerin tanrıçası'],['BAHAR','Şem en-Nesim’in mevsimi'],['DAVUL','Tahtibe ritim verir'],['KEDİ','Evin miyavlayan koruyucusu'],['SOĞAN','Piknik sofrasının yeşili'],['BALIK','Tuzlanıp yenir'],['FENER','Fanusun öz Türkçesi']],
+    quiz:[
+     { q:'Tahtib hangi araçla yapılır?', o:['Kılıç','Uzun değnek','Mendil'], r:1, e:'İki oyuncu uzun sopalarla karşılaşır.' },
+     { q:'Şem en-Nesim hangi mevsimde kutlanır?', o:['Bahar','Kış','Sonbahar'], r:0, e:'Bir bahar bayramıdır.' },
+     { q:'Kedi başlı tanrıça kimdir?', o:['İsis','Bastet','Hathor'], r:1, e:'Bastet kedi başıyla betimlenir.' }
+    ] }
+ ]},
+ { id:'es', name:'İspanya', art:'ispanya', image:'gorseller/ispanya.jpg', topics:[
+  { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
+    cards:[
+     { title:'Paella', sub:'Geniş tavanın güneşi', art:'paella', text:'Tavanın dibinde safran sarısı pirinç cızırdar; kaşığı daldırınca en alttaki çıtır tabaka gelir, ispanyollar ona “socarrat” der. Valensiya’nın yemeğidir.' },
+     { title:'Tapas', sub:'Küçük tabakların sohbeti', art:'tapas', text:'Tezgâhta zeytin, sarımsaklı karides, patatesli omlet… Her lokma başka: tuzlu, yağlı, sıcak. Ayakta, konuşa konuşa, tabaktan tabağa gezilir.' },
+     { title:'Churros', sub:'Çikolataya banılan', art:'churros', text:'Kızgın yağdan altın rengi ve çıtır çıkar, üstüne şeker serpilir. Koyu, puding gibi sıcak çikolataya banınca dışı kıtır, içi yumuşacık gelir.' },
+     { title:'Altından pahalı baharat', sub:'Bunu biliyor muydun?', surprise:true, art:'safran', text:'Bir çiğdem çiçeğinde yalnız üç ince kırmızı tel vardır ve hepsi elle toplanır. Bir kilo safran için yüz binden fazla çiçek gerekir.' }
+    ],
+    words:[
+     { a:'PAELLA', clue:'Safranlı tava pilavı', art:'paella' },
+     { a:'SAFRAN', clue:'Kırmızı telli pahalı baharat', art:'safran' },
+     { a:'TAPAS', clue:'Küçük tabaklar', art:'tapas' }
+    ],
+    cross:[['PAELLA','Valensiya’nın pilavı'],['SAFRAN','Pilavı sarartan baharat'],['CHURROS','Çikolataya banılan hamur'],['TAPAS','Küçük meze tabakları'],['PİRİNÇ','Tavanın ana malzemesi'],['KARİDES','Sarımsakla sevilen deniz ürünü'],['PATATES','Tortillanın yumrusu'],['ZEYTİN','Barların değişmez ikramı'],['TAVA','Geniş, sığ pişirme kabı']],
+    quiz:[
+     { q:'Paella hangi kentle özdeşleşmiştir?', o:['Valensiya','Bilbao','Sevilla'], r:0, e:'Paella Valensiya kökenlidir.' },
+     { q:'Paellaya sarı rengi ne verir?', o:['Zerdali','Safran','Hardal'], r:1, e:'Safran telleri renk ve koku verir.' },
+     { q:'Churros genellikle neyle yenir?', o:['Sıcak çikolata','Yoğurt','Balsamik sirke'], r:0, e:'Koyu sıcak çikolataya banılır.' }
+    ] },
+  { id:'sanat', name:'Sanat', color:'#14858A',
+    cards:[
+     { title:'Sagrada Família', sub:'Taştan orman', art:'sagrada', text:'İçeride ağaç gövdesi gibi dallanan sütunlar, vitraylardan dökülen turuncu ve mavi ışık… Antoni Gaudí’nin Barselona’daki bazilikasının yapımı 1882’de başladı ve yüz yılı çoktan aştı.' },
+     { title:'Guernica', sub:'Siyah beyaz çığlık', art:'guernica', text:'Koca tuvalde yalnız siyah, beyaz, gri: kişneyen bir at, bir boğa, göğe açılan eller. Picasso 1937’de bombalanan Guernica kasabası için yaptı; bugün Madrid’de.' },
+     { title:'Elhamra çinileri', sub:'Bitmeyen desen', art:'alicatado', text:'Küçük sırlı parçalar yıldız yıldız birbirine geçer: yeşil, mavi, bal rengi. Gözün nereden başlayacağını bilemez; desen her yöne sürer gider.' },
+     { title:'Resmin içindeki ressam', sub:'Bunu biliyor muydun?', surprise:true, art:'meninas', text:'Velázquez’in “Las Meninas” tablosunda küçük prensese bakarken bir de ressamın kendisini görürsün: fırçası elinde, sana bakıyor. Arkadaki aynada kral ve kraliçe belirir.' }
+    ],
+    words:[
+     { a:'GAUDİ', clue:'Barselona’nın ünlü mimarı', art:'sagrada' },
+     { a:'PİCASSO', clue:'Guernica’nın ressamı', art:'guernica' },
+     { a:'PRADO', clue:'Madrid’in büyük müzesi', art:'meninas' }
+    ],
+    cross:[['GAUDİ','Sagrada Família’nın mimarı'],['PİCASSO','Guernica’yı yapan'],['KRAL','Las Meninas’ta aynada kraliçeyle beliren'],['GRANADA','Elhamra’nın şehri'],['PRADO','Ünlü Madrid müzesi'],['VİTRAY','Renkli cam süsleme'],['ÇİNİ','Sırlı süs karosu'],['BOĞA','Guernica’daki güçlü hayvan'],['AYNA','Arkada kraliyet çiftini yansıtır']],
+    quiz:[
+     { q:'Sagrada Família hangi şehirdedir?', o:['Madrid','Barselona','Toledo'], r:1, e:'Gaudí’nin bazilikası Barselona’dadır.' },
+     { q:'Guernica hangi renklerle yapılmıştır?', o:['Siyah, beyaz, gri','Kırmızı ve sarı','Mavi tonları'], r:0, e:'Renksizlik acıyı keskinleştirir.' },
+     { q:'Las Meninas’ta kendini de çizen ressam kimdir?', o:['Goya','Velázquez','Dalí'], r:1, e:'Velázquez fırçasıyla tabloda durur.' }
+    ] },
+  { id:'tarih', name:'Tarih', color:'#1E3A8A',
+    cards:[
+     { title:'Altamira mağarası', sub:'Tavandaki bizonlar', art:'altamira', text:'Loş tavanda kızıl ve kara bizonlar, kayanın kabarıklığına göre şişip kıvrılır. Kuzey İspanya’daki bu resimler on binlerce yıl önce yapıldı.' },
+     { title:'Segovia su kemeri', sub:'Harçsız duran taşlar', art:'kemer', text:'Başını kaldırınca iki kat kemer göğü dilimler. Romalılar iri granit blokları harç kullanmadan üst üste oturttu; şehre yüzlerce yıl su taşıdı.' },
+     { title:'Elhamra', sub:'Kızıl saray', art:'elhamra', text:'Gün batarken surlar kiremit rengine döner; avluda su şırıldar, on iki aslan bir fıskiyeyi taşır. Granada’daki saray Nasri sultanlarınındı.' },
+     { title:'Hâlâ yanan Roma feneri', sub:'Bunu biliyor muydun?', surprise:true, art:'fener', text:'A Coruña’daki Herkül Kulesi’ni Romalılar yaklaşık 1900 yıl önce dikti. Rüzgâr ve dalga sesi arasında bugün de gemilere ışık tutuyor.' }
+    ],
+    words:[
+     { a:'BİZON', clue:'Mağara tavanındaki hayvan', art:'altamira' },
+     { a:'KEMER', clue:'Segovia’da su taşıyan yapı', art:'kemer' },
+     { a:'ELHAMRA', clue:'Granada’nın kızıl sarayı', art:'elhamra' }
+    ],
+    cross:[['ALTAMİRA','Bizon resimli mağara'],['SEGOVİA','Su kemeriyle ünlü şehir'],['ELHAMRA','Nasri sarayı'],['GRANADA','Endülüs’te saraylı şehir'],['GRANİT','Kemerin sert taşı'],['ASLAN','Fıskiyeyi taşıyan hayvan'],['BİZON','Mağaradaki iri hayvan'],['FENER','Gemilere yol gösterir'],['ROMA','Kemeri yapan imparatorluk']],
+    quiz:[
+     { q:'Segovia su kemeri nasıl ayakta durur?', o:['Harçsız, taşların ağırlığıyla','Demir çivilerle','Çimentoyla'], r:0, e:'Bloklar harçsız oturtulmuştur.' },
+     { q:'Elhamra hangi şehirdedir?', o:['Sevilla','Granada','Cordoba'], r:1, e:'Elhamra Granada’dadır.' },
+     { q:'Herkül Kulesi nedir?', o:['Bir deniz feneri','Bir çan kulesi','Bir sur kapısı'], r:0, e:'Roma döneminden kalma, hâlâ çalışan bir fenerdir.' }
+    ] },
+  { id:'gelenek', name:'Gelenekler', color:'#E5A43A',
+    cards:[
+     { title:'Flamenko', sub:'Topuk, alkış, gitar', art:'flamenko', text:'Gitar hızlanır, eller “tak tak” ritim tutar, topuklar tahtayı döver; kırmızı etek savrulur. Endülüs’ün bu sanatı 2010’da UNESCO listesine girdi.' },
+     { title:'Las Fallas', sub:'Dev kuklalar alev alev', art:'fallas', text:'Valensiya’da mart ayında evler boyu renkli figürler dikilir, barut kokusu ve patlamalar sokakları sarar; son gece hepsi yakılır.' },
+     { title:'İnsan kuleleri', sub:'Omuz üstünde omuz', art:'castells', text:'Katalonya’da beyaz pantolonlu, renkli gömlekli ekipler kat kat yükselir; en tepeye küçük bir çocuk tırmanıp elini kaldırır, meydan alkıştan inler.' },
+     { title:'On iki üzüm', sub:'Bunu biliyor muydun?', surprise:true, art:'uzum', text:'Yılbaşı gecesi saat on ikiyi vururken her vuruşta bir üzüm yenir. Ağzı dolup gülmeden on ikisini bitirene yeni yıl uğurlu gelirmiş.' }
+    ],
+    words:[
+     { a:'FLAMENKO', clue:'Topuklu, gitarlı dans', art:'flamenko' },
+     { a:'GİTAR', clue:'Telli eşlik çalgısı', art:'flamenko' },
+     { a:'ÜZÜM', clue:'Yılbaşında on iki tane', art:'uzum' }
+    ],
+    cross:[['FLAMENKO','Endülüs’ün dansı'],['GİTAR','Dansa eşlik eden çalgı'],['FALLAS','Kukla yakılan şenlik'],['KATALONYA','İnsan kulelerinin yurdu'],['ÜZÜM','Gece yarısı yenir'],['TOPUK','Ritmi yere vurur'],['BARUT','Şenliğin kokusu'],['ALKIŞ','Ellerle tutulan ritim'],['KULE','İnsanlardan yükselen yapı']],
+    quiz:[
+     { q:'Las Fallas hangi şehrin şenliğidir?', o:['Valensiya','Madrid','Malaga'], r:0, e:'Mart ayında Valensiya’da yapılır.' },
+     { q:'Yılbaşında İspanya’da ne yenir?', o:['12 zeytin','12 üzüm','12 badem'], r:1, e:'Saat vuruşlarıyla birlikte yenir.' },
+     { q:'İnsan kuleleri hangi bölgenin geleneğidir?', o:['Galiçya','Katalonya','Bask'], r:1, e:'“Castells” Katalonya geleneğidir.' }
+    ] }
+ ]},
+ { id:'fr', name:'Fransa', art:'fransa', image:'gorseller/fransa.jpg', topics:[
+  { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
+    cards:[
+     { title:'Baget', sub:'Çıtırtılı uzun ekmek', art:'baget', text:'Koparınca kabuk çatırdar, içinden ılık buğday kokusu yayılır; içi süngerimsi ve yumuşaktır. Baget ustalığı 2022’de UNESCO listesine girdi.' },
+     { title:'Rokfor', sub:'Mağarada olgunlaşan', art:'rokfor', text:'Fildişi peynirin içinde mavi-yeşil damarlar gezer. Keskin, tuzlu, kremsi; burna mahzen kokusu gelir. Koyun sütünden yapılır, Roquefort mağaralarında bekler.' },
+     { title:'Krep', sub:'Dantel kenarlı', art:'krep', text:'Sıcak sacda hamur incecik yayılır, kenarı kahverengi dantel gibi çıtırlaşır. Üstüne tereyağı ve şeker: basit, sıcacık. Brötanya’nın gururudur.' },
+     { title:'Kruvasanın dedesi', sub:'Bunu biliyor muydun?', surprise:true, art:'kruvasan', text:'Kat kat, tereyağlı, ısırınca kırıntı yağdıran kruvasan Fransa’nın simgesi sayılır. Oysa atası, Avusturya’nın hilal biçimli “kipferl” çöreğidir.' }
+    ],
+    words:[
+     { a:'BAGET', clue:'Uzun çıtır ekmek', art:'baget' },
+     { a:'ROKFOR', clue:'Mavi damarlı peynir', art:'rokfor' },
+     { a:'KREP', clue:'İnce tava hamuru', art:'krep' }
+    ],
+    cross:[['BAGET','Kolun altında taşınan ekmek'],['ROKFOR','Küflü koyun peyniri'],['KREP','Brötanya’nın incesi'],['KRUVASAN','Hilal biçimli kahvaltılık'],['TEREYAĞI','Katları lezzetlendirir'],['MAYA','Hamuru kabartır'],['FIRIN','Ekmeğin piştiği yer'],['MAĞARA','Rokforun bekleme yeri'],['PEYNİR','Sütten yapılan sofralık']],
+    quiz:[
+     { q:'Rokfor hangi sütten yapılır?', o:['İnek','Koyun','Keçi'], r:1, e:'Koyun sütünden yapılır.' },
+     { q:'Kruvasanın atası sayılan çörek hangi ülkeden?', o:['Avusturya','Belçika','İsviçre'], r:0, e:'Viyana’nın kipferl’i.' },
+     { q:'Krep en çok hangi bölgeyle anılır?', o:['Provence','Brötanya','Alsace'], r:1, e:'Brötanya krepleriyle ünlüdür.' }
+    ] },
+  { id:'sanat', name:'Sanat', color:'#14858A',
+    cards:[
+     { title:'Mona Lisa', sub:'Küçük tablo, büyük kalabalık', art:'monalisa', text:'Louvre’da camın arkasında, sandığından küçüktür: yumuşak gölgeler, belli belirsiz bir gülümseme. İtalyan Leonardo yaptı; 1911’de çalınınca ünü daha da arttı.' },
+     { title:'İzlenimcilik', sub:'Işığın anı', art:'monet', text:'Pusun içinde turuncu bir güneş, suda titreyen fırça darbeleri. Monet’nin “İzlenim, Gün Doğumu” tablosu bir akıma adını verdi.' },
+     { title:'Chartres vitrayları', sub:'Mavi ışık', art:'vitray', text:'Loş katedralde güneş camlardan geçince taş zemine koyu mavi ve yakut kırmızısı lekeler düşer. Camların çoğu 13. yüzyıldan kalmadır.' },
+     { title:'Okyanusu aşan hediye', sub:'Bunu biliyor muydun?', surprise:true, art:'ozgurluk', text:'New York’taki Özgürlük Heykeli Fransa’nın armağanıdır: parçalar hâlinde sandıklara konup gemiyle gönderildi, 1886’da dikildi. Bakır gövdesi zamanla yeşile döndü.' }
+    ],
+    words:[
+     { a:'LOUVRE', clue:'Paris’in dev müzesi', art:'monalisa' },
+     { a:'MONET', clue:'İzlenimci ressam', art:'monet' },
+     { a:'VİTRAY', clue:'Renkli cam resmi', art:'vitray' }
+    ],
+    cross:[['LOUVRE','Mona Lisa’nın evi'],['MONET','Nilüferlerin ressamı'],['VİTRAY','Pencerede renkli cam'],['LEONARDO','Mona Lisa’yı yapan'],['CHARTRES','Mavisiyle ünlü katedralin şehri'],['FIRÇA','Ressamın aleti'],['TUVAL','Resmin yapıldığı bez'],['BAKIR','Heykelin yeşillenen metali'],['NİLÜFER','Monet’nin su çiçeği']],
+    quiz:[
+     { q:'İzlenimcilik adını kimin tablosundan aldı?', o:['Monet','Renoir','Degas'], r:0, e:'“İzlenim, Gün Doğumu”.' },
+     { q:'Mona Lisa hangi müzededir?', o:['Orsay','Louvre','Prado'], r:1, e:'Louvre Müzesi’ndedir.' },
+     { q:'Özgürlük Heykeli neden yeşildir?', o:['Yeşile boyandı','Bakır zamanla renk değiştirdi','Yosun kapladı'], r:1, e:'Bakır havayla tepkimeye girip yeşil bir tabaka oluşturur.' }
+    ] },
+  { id:'tarih', name:'Tarih', color:'#1E3A8A',
+    cards:[
+     { title:'Eyfel Kulesi', sub:'Demirden dantel', art:'eyfel', text:'Altında durup yukarı bakınca binlerce demir kiriş örgü gibi daralır. 1889 Dünya Fuarı için yapıldı; başta beğenmeyen çoktu.' },
+     { title:'Lascaux mağarası', sub:'Koşan atlar', art:'lascaux', text:'Fener ışığında duvarda sarı atlar, kara boğalar canlanır gibi olur. Yaklaşık 17 bin yıllık resimleri 1940’ta gençler buldu.' },
+     { title:'Versay Aynalar Salonu', sub:'Işık içinde yürümek', art:'versay', text:'Bir yanda bahçeye açılan pencereler, karşısında onları yansıtan aynalar; tepede kristal avizeler. Salonda 350’den fazla ayna vardır.' },
+     { title:'Yazın uzayan kule', sub:'Bunu biliyor muydun?', surprise:true, art:'sicak', text:'Sıcakta demir genleşir: Eyfel yaz günlerinde kış hâline göre birkaç santimetreden 15 santimetreye kadar uzayabilir, serinleyince geri döner.' }
+    ],
+    words:[
+     { a:'EYFEL', clue:'Paris’in demir kulesi', art:'eyfel' },
+     { a:'VERSAY', clue:'Aynalı salonun sarayı', art:'versay' },
+     { a:'DEMİR', clue:'Kulenin malzemesi', art:'eyfel' }
+    ],
+    cross:[['EYFEL','1889’un kulesi'],['VERSAY','Güneş Kral’ın sarayı'],['MAĞARA','Atların koştuğu kaya oyuğu'],['AVİZE','Tavandan sarkan kristal'],['AYNA','Salonu çoğaltır'],['DEMİR','Sıcakta genleşen metal'],['PARİS','Fransa’nın başkenti'],['FUAR','Kulenin yapılış nedeni'],['BOĞA','Mağaradaki iri hayvan']],
+    quiz:[
+     { q:'Eyfel Kulesi ne için yapıldı?', o:['1889 Dünya Fuarı','Bir zafer anıtı olarak','Deniz feneri olarak'], r:0, e:'Fuarın giriş simgesiydi.' },
+     { q:'Eyfel yazın neden uzar?', o:['Turist ağırlığından','Demir sıcakta genleştiği için','Rüzgârdan'], r:1, e:'Isıl genleşme.' },
+     { q:'Lascaux ne ile ünlüdür?', o:['Mağara resimleri','Sarkıtlar','Tuz madeni'], r:0, e:'Tarih öncesi resimleri vardır.' }
+    ] },
+  { id:'gelenek', name:'Gelenekler', color:'#E5A43A',
+    cards:[
+     { title:'Petank', sub:'Çınar altında metal toplar', art:'petank', text:'Güney Fransa’da öğleden sonra: ayaklar bitişik, küçük tahta topun yanına ağır metal küreyi bırakırsın. “Tık!” sesi ve ardından uzun tartışmalar.' },
+     { title:'Fransa Bisiklet Turu', sub:'Sarı mayo', art:'tur', text:'Yazın yol kenarı zil ve alkışla dolar; rengârenk bir sürü vınlayarak geçer, lider sarı mayo giyer. 1903’ten beri düzenleniyor.' },
+     { title:'14 Temmuz', sub:'Havai fişek gecesi', art:'temmuz', text:'1789’da Bastille baskınının yıl dönümünde geçit töreni yapılır, gece gökyüzü mavi-beyaz-kırmızı patlar, meydanlarda dans edilir.' },
+     { title:'Nisan balığı', sub:'Bunu biliyor muydun?', surprise:true, art:'balik', text:'1 Nisan’da Fransız çocukları kâğıttan balığı gizlice arkadaşının sırtına yapıştırır. Fark edilince herkes bağırır: “Poisson d’avril!”' }
+    ],
+    words:[
+     { a:'PETANK', clue:'Metal toplu oyun', art:'petank' },
+     { a:'BİSİKLET', clue:'Turun aracı', art:'tur' },
+     { a:'BALIK', clue:'Nisan şakasının kâğıdı', art:'balik' }
+    ],
+    cross:[['PETANK','Güneyin top oyunu'],['BİSİKLET','İki tekerlekli yarış aracı'],['MAYO','Liderin sarı forması'],['BASTİLLE','1789’da basılan hapishane'],['BALIK','Sırta yapıştırılır'],['FİŞEK','Gökte patlayan'],['NİSAN','Şaka ayı'],['ZİL','Seyircinin çaldığı'],['ÇINAR','Meydanın gölge ağacı']],
+    quiz:[
+     { q:'Turda lider hangi renk mayo giyer?', o:['Sarı','Kırmızı','Beyaz'], r:0, e:'Sarı mayo genel klasman liderinindir.' },
+     { q:'14 Temmuz neyin yıl dönümü?', o:['Bir taç giyme','Bastille baskını','Eyfel’in açılışı'], r:1, e:'1789 Devrimi’nin simgesi.' },
+     { q:'Petankta toplar neyin yanına atılır?', o:['Küçük hedef topun','Bir çukurun','Bir direğin'], r:0, e:'Küçük tahta topa en yakın olan kazanır.' }
+    ] }
+ ]},
+ { id:'cn', name:'Çin', art:'cin', image:'gorseller/cin.jpg', topics:[
+  { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
+    cards:[
+     { title:'Dim sum', sub:'Bambu sepette lokmalar', art:'dimsum', text:'Kapağı kaldırınca buhar yüzüne vurur: yarı saydam hamurun içinden pembe karides görünür. Kanton’da yanında bol çayla, ağır ağır yenir.' },
+     { title:'Pekin ördeği', sub:'Cam gibi çıtır deri', art:'ordek', text:'Kızıl, parlak deri ısırınca kıtır kıtır kırılır. İnce bir yufkaya koyup tatlı sos, taze soğan ve salatalıkla sararsın.' },
+     { title:'Longjing çayı', sub:'Kestane kokulu yeşil', art:'longjing', text:'Yassı yeşil yapraklar bardakta dik dik süzülür; kestaneyi andıran koku yayılır, tadı yumuşak ve tatlımsıdır. Hangzhou çevresinin çayıdır.' },
+     { title:'Şans kurabiyesi Çinli değil', sub:'Bunu biliyor muydun?', surprise:true, art:'kurabiye', text:'Kırınca içinden fal kâğıdı çıkan gevrek kurabiyeyi Çin yemeği sanırız. Oysa Japon kökenlidir ve ABD’de yaygınlaştı.' }
+    ],
+    words:[
+     { a:'DİMSUM', clue:'Buharda küçük lokmalar', art:'dimsum' },
+     { a:'ÖRDEK', clue:'Pekin’in kuşu', art:'ordek' },
+     { a:'BUHAR', clue:'Sepetten yükselen', art:'dimsum' }
+    ],
+    cross:[['DİMSUM','Kanton’un lokmaları'],['ÖRDEK','Çıtır derisiyle ünlü'],['LONGJİNG','Ejder Kuyusu çayı'],['BAMBU','Sepetin malzemesi'],['BUHAR','Lokmaları pişirir'],['PEKİN','Başkentin adı'],['YUFKA','Ördeği saran'],['SOĞAN','İnce doğranan yeşillik'],['KARİDES','Hamurdan görünen pembe']],
+    quiz:[
+     { q:'Dim sum çoğunlukla nasıl pişirilir?', o:['Buharda','Közde','Salamurada'], r:0, e:'Bambu sepetlerde buharda.' },
+     { q:'Şans kurabiyesi nerede yaygınlaştı?', o:['Çin','ABD','Tayland'], r:1, e:'Japon kökenli, ABD’de yaygın.' },
+     { q:'Longjing ne tür bir çaydır?', o:['Siyah','Yeşil','Meyve'], r:1, e:'Tavada kurutulan yeşil çaydır.' }
+    ] },
+  { id:'sanat', name:'Sanat', color:'#14858A',
+    cards:[
+     { title:'Hat sanatı', sub:'Fırçanın dansı', art:'hat', text:'Kurt ya da keçi kılından fırça mürekkebe batar; tek solukta kâğıda kalın-ince bir çizgi akar. Çin hat sanatı 2009’da UNESCO listesine girdi.' },
+     { title:'Mavi beyaz porselen', sub:'Fiskeyle çınlayan', art:'porselen', text:'Bembeyaz zeminde kobalt mavisi ejderler, dalgalar. Fiske vurunca çan gibi çınlar. Jingdezhen kenti yüzyıllardır porselen merkezidir.' },
+     { title:'Kâğıt kesme', sub:'Pencerede kırmızı', art:'kagitkesme', text:'Makas döne döne ilerler, katlı kırmızı kâğıt açılınca balıklar, çiçekler belirir. Bayramda camlara yapıştırılır.' },
+     { title:'Bir kozadan bir tel', sub:'Bunu biliyor muydun?', surprise:true, art:'ipek', text:'Tek bir ipek böceği kozasından yüzlerce metre kesintisiz tel sağılabilir. Parmağının arasında neredeyse hissedilmez, ama şaşırtıcı ölçüde sağlamdır.' }
+    ],
+    words:[
+     { a:'FIRÇA', clue:'Hattatın aleti', art:'hat' },
+     { a:'İPEK', clue:'Kozadan gelen', art:'ipek' },
+     { a:'PORSELEN', clue:'İnce beyaz seramik', art:'porselen' }
+    ],
+    cross:[['PORSELEN','Çınlayan seramik'],['MÜREKKEP','Fırçanın karası'],['FIRÇA','Yazıyı akıtan'],['EJDER','Efsanevi uzun yaratık'],['İPEK','Parlak ince dokuma'],['KOZA','Böceğin ördüğü yuva'],['MAKAS','Kâğıdı oyan'],['KOBALT','Maviyi veren maden'],['KIRMIZI','Uğur rengi']],
+    quiz:[
+     { q:'Porselen merkezi olarak bilinen kent hangisi?', o:['Jingdezhen','Şanghay','Lhasa'], r:0, e:'Jingdezhen porselenin başkentidir.' },
+     { q:'İpek neyden elde edilir?', o:['Pamuk','Koza','Keten'], r:1, e:'İpek böceği kozasından.' },
+     { q:'Kâğıt kesmelerde en sevilen renk?', o:['Kırmızı','Gri','Siyah'], r:0, e:'Kırmızı uğur sayılır.' }
+    ] },
+  { id:'tarih', name:'Tarih', color:'#1E3A8A',
+    cards:[
+     { title:'Çin Seddi', sub:'Dağ sırtında taş yılan', art:'sed', text:'Basamaklar dikleşir, rüzgâr kulağında uğuldar; sur tepeden tepeye kıvrılıp ufukta kaybolur. Farklı hanedanların yaptığı duvarlardan oluşur.' },
+     { title:'Toprak askerler', sub:'Sessiz ordu', art:'terrakotta', text:'Xi’an’da binlerce insan boyu asker sıra sıra bekler; yüzleri birbirinden farklıdır. 1974’te kuyu kazan köylüler buldu.' },
+     { title:'Yasak Şehir', sub:'Altın rengi damlar', art:'yasaksehir', text:'Kızıl duvarlar, sarı sırlı kiremitler, geniş taş avlular. Pekin’deki saray 1406–1420 arasında yapıldı; yüzyıllarca halka kapalıydı.' },
+     { title:'Kâğıdın yolculuğu', sub:'Bunu biliyor muydun?', surprise:true, art:'kagit', text:'Ağaç kabuğu, eski bez ve ağ parçaları suda dövülüp süzgeçte kurutuldu. Saray görevlisi Cai Lun 105 yılı dolaylarında bu yöntemi geliştirdi.' }
+    ],
+    words:[
+     { a:'SUR', clue:'Dağlarda uzanan duvar', art:'sed' },
+     { a:'ASKER', clue:'Toprak ordunun eri', art:'terrakotta' },
+     { a:'KAĞIT', clue:'Cai Lun’un geliştirdiği', art:'kagit' }
+    ],
+    cross:[['SEDDİ','Çin …: uzun savunma duvarı'],['HANEDAN','Hüküm süren aile'],['TOPRAK','Sessiz ordunun hammaddesi'],['ASKER','Sıra sıra duran heykel'],['SARAY','Yasak Şehir aslında budur'],['KİREMİT','Sarı sırlı dam örtüsü'],['PEKİN','Sarayın bulunduğu başkent'],['KAĞIT','Yazının hafif zemini'],['KUYU','Köylülerin kazdığı']],
+    quiz:[
+     { q:'Toprak askerler nasıl bulundu?', o:['Kuyu kazılırken','Uydu fotoğrafıyla','Depremde'], r:0, e:'1974’te köylüler kuyu kazarken.' },
+     { q:'Yasak Şehir hangi kenttedir?', o:['Xi’an','Pekin','Nankin'], r:1, e:'Pekin’in merkezindedir.' },
+     { q:'Kâğıt yapımını geliştiren kimdir?', o:['Konfüçyüs','Cai Lun','Marco Polo'], r:1, e:'Cai Lun, yaklaşık 105.' }
+    ] },
+  { id:'gelenek', name:'Gelenekler', color:'#E5A43A',
+    cards:[
+     { title:'Bahar Bayramı', sub:'Ay takviminin yılbaşı', art:'bahar', text:'Sokaklar kırmızı fenerlerle donanır, davul eşliğinde aslan dansı zıplar, sofrada mantılar dizilir. 2024’te UNESCO listesine girdi.' },
+     { title:'Ejder Teknesi Bayramı', sub:'Davulla kürek', art:'ejder', text:'Ejder başlı ince tekneler davulun temposuyla suyu döver. Kıyıda bambu yaprağına sarılı yapışkan pirinç, “zongzi” yenir.' },
+     { title:'Fener Bayramı', sub:'Gecede yüzlerce ışık', art:'lantern', text:'Yeni yılın on beşinci gecesi her yer fener; kâğıtlara bilmeceler asılır. Susam dolgulu sıcak pirinç topları yenir.' },
+     { title:'Burçlarda kedi yok', sub:'Bunu biliyor muydun?', surprise:true, art:'burc', text:'On iki hayvanlı Çin takviminde fare, öküz, kaplan, ejderha var ama kedi yok. Efsaneye göre fare onu büyük yarışa uyandırmamış.' }
+    ],
+    words:[
+     { a:'FENER', clue:'Kırmızı kâğıt ışık', art:'lantern' },
+     { a:'EJDER', clue:'Teknenin başı', art:'ejder' },
+     { a:'DAVUL', clue:'Küreğe tempo verir', art:'ejder' }
+    ],
+    cross:[['FENER','Bayram gecesinin ışığı'],['EJDER','Uzun efsane yaratığı'],['DAVUL','Tempoyu tutar'],['ZONGZİ','Yaprağa sarılı pirinç'],['MANTI','Yılbaşı sofrasının hamuru'],['KÜREK','Tekneyi yürütür'],['SUSAM','Topların dolgusu'],['KAPLAN','Çizgili burç hayvanı'],['FARE','Yarışı kazanan küçük']],
+    quiz:[
+     { q:'Çin takviminde hangisi yoktur?', o:['Kedi','Kaplan','Yılan'], r:0, e:'Kedi on iki hayvan arasında değildir.' },
+     { q:'Zongzi hangi bayramda yenir?', o:['Fener','Ejder Teknesi','Güz Ortası'], r:1, e:'Duanwu bayramında.' },
+     { q:'Fener Bayramı yeni yılın kaçıncı günü?', o:['İlk','On beşinci','Otuzuncu'], r:1, e:'İlk dolunayda, 15. gün.' }
+    ] }
  ]}
 ];
 // Bağlantı modu: her kelime yalnızca tek ülkeyle ilişkilendirilebilmeli.
@@ -309,5 +679,10 @@ window.GRUPLAR = {
  tr:['BAKLAVA','KARAGÖZ','EBRU','KIRKPINAR','EFES','CEZVE','KİLİM','HACİVAT'],
  jp:['SUŞİ','RAMEN','HANAMİ','KİMONO','ORİGAMİ','MAÇA','VASABİ','FUJİ','KABUKİ','KİNTSUGİ','HİMEJİ'],
  it:['PİZZA','ESPRESSO','KOLEZYUM','GONDOL','VENEDİK','BOLOGNA','MOZZARELLA','PALİO','CREMONA','FLORANSA','LEONARDO'],
- mx:['TAKO','MARİACHİ','KUKULKAN','CHOLULA','AVOKADO','TORTİLLA','SALSA','FRİDA','ALEBRİJE','TALAVERA','AKSOLOTL']
+ mx:['TAKO','MARİACHİ','KUKULKAN','CHOLULA','AVOKADO','TORTİLLA','SALSA','FRİDA','ALEBRİJE','TALAVERA','AKSOLOTL'],
+ gr:['FETA','MUSAKKA','BUZUKİ','SİRTAKİ','PARTHENON','AMFORA','KNOSSOS','REBETİKO','ATHENA'],
+ eg:['KOŞARİ','PİRAMİT','SFENKS','PAPİRÜS','KARKADE','NİL','FANUS','FİRAVUN','TAHTİB'],
+ es:['PAELLA','TAPAS','CHURROS','FLAMENKO','GAUDİ','ELHAMRA','ALTAMİRA','FALLAS','PRADO'],
+ fr:['BAGET','KRUVASAN','ROKFOR','EYFEL','LOUVRE','VERSAY','PETANK','MONET','LASCAUX'],
+ cn:['DİMSUM','PORSELEN','İPEK','ZONGZİ','LONGJİNG','SEDDİ','JİNGDEZHEN','HANGZHOU','CAİ LUN']
 };

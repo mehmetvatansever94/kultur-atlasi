@@ -41,8 +41,10 @@ const country = () => CONTENT.find(c => c.id === st.c);
 const topic = () => country().topics.find(t => t.id === st.t);
 const go = (screen, extra={}) => { st = {...st, screen, ...extra}; render(); window.scrollTo(0,0); };
 
+// görseli henüz hazır olmayan kartlar için sade yer tutucu
+const YER_TUTUCU = '<rect width="300" height="260" fill="#EADFC8"/><circle cx="150" cy="130" r="52" fill="none" stroke="#B59B6A" stroke-width="6"/><path d="M150 94l14 36-14 36-14-36Z" fill="#B59B6A"/>';
 const art = (key, image) =>
-  `<div class="art"><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[key]||''}</svg>` +
+  `<div class="art"><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[key]||YER_TUTUCU}</svg>` +
   // hazır görsel varsa çizimin üstüne gelir; yolu verilmezse çizim adıyla aranır
   [image || `gorseller/${key}.jpg`].filter(src=>(window.GORSELLER||[]).includes(src)).map(src=>`<img src="${src}" alt="" onerror="this.remove()">`).join('') + `</div>`;
 const back = (to, label) => `<button class="back" data-go="${to}">← ${label}</button>`;
@@ -241,7 +243,7 @@ function seeded(text){ let h=2166136261; for (const ch of text) h=Math.imul(h^ch
 const mix = (a, rnd) => { const o=[...a]; for (let i=o.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; } return o; };
 const allQuestions = () => CONTENT.flatMap(c=>playable(c).flatMap(t=>t.quiz.map(q=>({...q, country:c.name}))));
 function makeLink(rnd){
-  const tiles = mix(Object.entries(GRUPLAR).flatMap(([c,words])=>mix(words,rnd).slice(0,4).map(w=>({w,c}))), rnd);
+  const tiles = mix(mix(Object.entries(GRUPLAR),rnd).slice(0,4).flatMap(([c,words])=>mix(words,rnd).slice(0,4).map(w=>({w,c}))), rnd);
   return {tiles, sel:[], found:[], miss:0, msg:''};
 }
 function dailyCard(){
@@ -260,7 +262,7 @@ screens.dq = () => {
 };
 screens.link = () => {
   const L = st.link, lost = L.miss>=4, won = L.found.length===4, over = lost||won;
-  const groups = lost ? Object.keys(GRUPLAR) : L.found;
+  const groups = lost ? [...new Set(L.tiles.map(t=>t.c))] : L.found;
   return `${back('home','Atlas')}<h1>Bağlantı</h1><p>Aynı ülkeye ait 4 kelimeyi seç.</p>
   ${groups.map(c=>`<div class="group g-${c}"><b>${countryName(c)}</b><span>${L.tiles.filter(t=>t.c===c).map(t=>t.w).join(' · ')}</span></div>`).join('')}
   <div class="tiles">${over?'':L.tiles.map((t,i)=>L.found.includes(t.c)?'':`<button data-tile="${i}" class="${L.sel.includes(i)?'sel':''}" aria-pressed="${L.sel.includes(i)}">${t.w}</button>`).join('')}</div>
