@@ -37,14 +37,16 @@ const MASCOTS = {
   fr: M('Bigo','fr','Bonjour! Ben Bigo, taze bir bagetim. Fransa’ya hoş geldin.','Magnifique!','Oh là là! Bir daha deneyelim.'),
   cn: M('Bao','cn','Ni hao! Ben Bao. Çin’e hoş geldin!','Hen hao! Çok iyi!','Acele yok, ağır ağır öğrenilir.')
 };
-const face = m => `<img src="${m.image}" alt="${m.name}" width="84" height="84">`;
+// sevinçli ya da üzgün poz henüz üretilmediyse normal resim kullanılır
+const pose = (c, right) => { const p = `gorseller/maskot-${c}-${right?'mutlu':'uzgun'}.webp`; return (window.GORSELLER||[]).includes(p) ? p : MASCOTS[c].image; };
+const face = (m, src=m.image) => `<img src="${src}" alt="${m.name}" width="84" height="84">`;
 // görseli henüz üretilmemiş maskot görünmez
 const who = c => { const m = MASCOTS[c]; return m && (c==='tr' || (window.GORSELLER||[]).includes(m.image)) ? m : null; };
 const mascot = c => { const m = who(c); return m ? `<button class="mascot" data-speak="hello" data-c="${c}">${face(m)}<span><b>${m.name}</b>${m.hello}<small>🔊 Dinlemek için dokun</small></span></button>` : ''; };
 const react = (c, info, right) => {
   const m = who(c);
   if (!m) return say(info, right?'':'sad');
-  return `<div class="guide">${face(m)}<p role="status"><b>${right?m.right:m.wrong}</b><br>${info}</p></div>`;
+  return `<div class="guide react">${face(m, pose(c,right))}<p role="status"><b>${right?m.right:m.wrong}</b><br>${info}</p></div>`;
 };
 // telefonun kendi Türkçe sesiyle konuşur; ses kapalıysa susar
 function speak(text, pitch=1.35, lang='tr-TR'){
@@ -57,6 +59,19 @@ function speak(text, pitch=1.35, lang='tr-TR'){
 }
 
 // --- ana ekran ---
+// her ülkenin kendi rengi: harita halkaları, etiketler ve ülke sayfası bunu kullanır
+const TINT = {tr:'#C0392B',jp:'#8E44AD',it:'#2E7D32',mx:'#0E8A8F',gr:'#2465C4',eg:'#B7760B',es:'#D35400',fr:'#4A55B5',cn:'#B0203A'};
+const tint = id => `--tint:${TINT[id]||'#1E3A8A'}`;
+const GAMES = [
+  ['freeLink','mozaik','Bağlantı',()=>'4’lü gruplar','#2465C4'],
+  ['memory','maske','Hafıza',()=>(save.nine?save.mem9:save.mem)?`En iyi: ${save.nine?save.mem9:save.mem} hamle`:'Eşini bul','#8E44AD'],
+  ['blitz','tren','Hız turu',()=>save.blitz?`Rekor: ${save.blitz}`:'60 saniye','#C0392B'],
+  ['zoom','hiyeroglif','Yakın Plan',()=>save.zoom?`Rekor: ${save.zoom}`:'Resmi tanı','#B7760B'],
+  ['timeline','antikythera','Zaman Şeridi',()=>'Eskiden yeniye','#0E8A8F'],
+  ['riddle','safran','Duyu Bilmecesi',()=>save.riddle?`Rekor: ${save.riddle}`:'Tat, koku, ses','#D35400'],
+  ['duel','gures','İki kişilik',()=>'Sırayla yarış','#2E7D32'],
+  ['where','venedik','Hangi ülke?',()=>save.where?`Rekor: ${save.where}`:'Resimden bul','#4A55B5']
+];
 screens.home = () => {
   if (!save.seen) return screens.intro();
   const lv = level();
@@ -73,20 +88,12 @@ screens.home = () => {
   <div class="map">${CONTENT.map((c,i)=>{
     const open=unlocked(i), list=playable(c), done=list.filter(t=>save.stamps[key(c,t)]).length, pct=done/list.length*100;
     const here = c === CONTENT.find((x,j)=>unlocked(j) && playable(x).some(t=>!save.stamps[key(x,t)]));
-    const inner = `${here?`<span class="here" aria-label="Buradasın">${bird()}</span>`:''}<span class="ring" style="--p:${pct}"><span>${open?art(c.art,c.image):'🔒'}</span></span>
+    const inner = `${here?`<span class="here" aria-label="Buradasın">${bird()}</span>`:''}<span class="ring" style="--p:${pct}"><span>${art(c.art,c.image)}</span>${open?'':'<em class="lock" aria-hidden="true">🔒</em>'}</span>
       <span class="label"><b>${c.name}</b><small>${open?`${done}/${list.length} damga`:`${CONTENT[i-1].name}’${CONTENT[i-1].id==='tr'?'den':'dan'} bir damga al`}</small></span>`;
-    return open ? `<button class="stop" data-country="${c.id}">${inner}</button>` : `<div class="stop locked">${inner}</div>`;
+    return open ? `<button class="stop" data-country="${c.id}" style="${tint(c.id)}">${inner}</button>` : `<div class="stop locked" style="${tint(c.id)}">${inner}</div>`;
   }).join('')}</div>
   <h2>Mini oyunlar</h2>
-  <div class="modes">
-    <button data-act="freeLink"><s>🧩</s><b>Bağlantı</b><small>4’lü gruplar</small></button>
-    <button data-act="memory"><s>🃏</s><b>Hafıza</b><small>${(save.nine?save.mem9:save.mem)?`En iyi: ${save.nine?save.mem9:save.mem} hamle`:'Eşini bul'}</small></button>
-    <button data-act="blitz"><s>⏱️</s><b>Hız turu</b><small>${save.blitz?`Rekor: ${save.blitz}`:'60 saniye'}</small></button>
-    <button data-act="zoom"><s>🔍</s><b>Yakın Plan</b><small>${save.zoom?`Rekor: ${save.zoom}`:'Resmi tanı'}</small></button>
-    <button data-act="timeline"><s>⏳</s><b>Zaman Şeridi</b><small>Eskiden yeniye</small></button>
-    <button data-act="riddle"><s>👃</s><b>Duyu Bilmecesi</b><small>${save.riddle?`Rekor: ${save.riddle}`:'Tat, koku, ses'}</small></button>
-    <button data-act="where"><s>🗺️</s><b>Hangi ülke?</b><small>${save.where?`Rekor: ${save.where}`:'Resimden bul'}</small></button>
-  </div>
+  <div class="modes">${GAMES.map(([act,pic,name,sub,color])=>`<button data-act="${act}" style="--tint:${color}">${art(pic)}<b>${name}</b><small>${sub()}</small></button>`).join('')}</div>
   <button class="passport review" data-go="album"><b>Kart albümün</b><em>${(save.viewed||[]).length} kart →</em></button>
   <button class="passport" data-go="passport"><b>Kültür pasaportun</b><em>${stampCount()} damga →</em></button>`;
 };

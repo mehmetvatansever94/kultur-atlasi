@@ -39,7 +39,8 @@ const rank = () => [['Yeni gezgin',0],['Kaşif',1],['Kültür dostu',4],['Kült�
 const starRow = n => `<span class="stars" aria-label="${n} yıldız">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}">★</span>`).join('')}</span>`;
 const country = () => CONTENT.find(c => c.id === st.c);
 const topic = () => country().topics.find(t => t.id === st.t);
-const go = (screen, extra={}) => { window.speechSynthesis?.cancel(); st = {...st, screen, ...extra}; render(); window.scrollTo(0,0); };
+let homeY = 0;
+const go = (screen, extra={}) => { window.speechSynthesis?.cancel(); if (st.screen==='home') homeY = scrollY; st = {...st, screen, ...extra}; render(); window.scrollTo(0, screen==='home' ? homeY : 0); };
 
 // görseli henüz hazır olmayan kartlar için sade yer tutucu
 const YER_TUTUCU = '<rect width="300" height="260" fill="#EADFC8"/><circle cx="150" cy="130" r="52" fill="none" stroke="#B59B6A" stroke-width="6"/><path d="M150 94l14 36-14 36-14-36Z" fill="#B59B6A"/>';
@@ -104,7 +105,7 @@ const screens = {
   },
   topics(){
     const c = country();
-    return `${back('home','Atlas')}<h1>${c.name}</h1>${mascot(c.id) || '<p>Önce gör ve oku, sonra bulmacayla pekiştir.</p>'}${phraseBox(c.id)}${certButton(c)}` +
+    return `${back('home','Atlas')}<div class="cover" style="${tint(c.id)}">${art(c.art, (window.GORSELLER||[]).includes(`gorseller/kapak-${c.id}.webp`) ? `gorseller/kapak-${c.id}.webp` : c.image)}<h1>${c.name}</h1></div>${mascot(c.id) || '<p>Önce gör ve oku, sonra bulmacayla pekiştir.</p>'}${phraseBox(c.id)}${recipeButton(c)}${certButton(c)}` +
     c.topics.map(t => t.cards
       ? (savedRun(c,t)?`<button class="restart" data-restart="${t.id}">${t.name}: baştan başla</button>`:'') + `<button class="topic open" data-topic="${t.id}"><s>${art(t.cards[0].art)}</s><span><b>${t.name}</b><small>${savedRun(c,t)?'Kaldığın yerden devam et':save.stamps[key(c,t)]?'En iyi: '+(save.best[key(c,t)]||0)+' puan':'Kartlar · kelimeler · sorular · kare bulmaca'}</small></span>${save.stamps[key(c,t)]?starRow(starsOf(key(c,t))):''}</button>`
       : `<div class="topic"><s style="background:${t.color}"></s><span><b>${t.name}</b><small>Yakında</small></span></div>`).join('');
@@ -150,10 +151,12 @@ const screens = {
       :`<div class="keys bottom">${['ERTYUIOPĞÜ','ASDFGHJKLŞİ','ZCVBNMÖÇ'].map(row=>`<div>${[...row].map(l=>`<button data-key="${l}">${l}</button>`).join('')}${row[0]==='Z'?'<button class="wide" data-act="del" aria-label="Sil">⌫</button><button class="wide" data-act="reveal">İpucu</button>':''}</div>`).join('')}</div>`}`;
   },
   done(){
-    return `<div class="center"><div class="stamp"><b>${country().name.toLocaleUpperCase('tr')}</b><span>${topic().name}</span></div>${starRow(st.stars)}<h1>${st.points} puan</h1>
+    const next = playable(country()).find(t=>!save.stamps[key(country(),t)]);
+    return `<div class="center">${who(st.c)?`<img class="cheer" src="${pose(st.c,true)}" alt="${who(st.c).name}">`:''}<div class="stamp"><b>${country().name.toLocaleUpperCase('tr')}</b><span>${topic().name}</span></div>${starRow(st.stars)}<h1>${st.points} puan</h1>
     <p>${topic().quiz.length} sorudan ${st.score} tanesini bildin, ${st.hints} ipucu kullandın.</p><p><b>Unvanın: ${rank()}</b></p>
     ${say(st.opened?`Yeni durak açıldı: <b>${st.opened}</b>!`:st.stars===3?'Kusursuz! Üç yıldız senin.':'Güzel iş! İpucusuz ve hatasız bitirirsen 3 yıldız alırsın.')}</div>
-    <button class="primary bottom" data-go="home">Atlasa dön</button>`;
+    ${next?`<button class="primary bottom" data-topic="${next.id}">Sıradaki bölüm: ${next.name}</button><button data-go="home">Atlasa dön</button>`
+      :'<button class="primary bottom" data-go="topics">Ülkeye dön</button><button data-go="home">Atlasa dön</button>'}`;
   }
 };
 let shown = '';
@@ -173,6 +176,7 @@ function render(){
   const id = [st.screen, st.i, st.t, st.c].join(); // giriş animasyonu yalnız yeni ekranda
   const same = id===shown, f = same && $.contains(document.activeElement) ? document.activeElement : null;
   const mark = f && [...f.attributes].find(a=>a.name.startsWith('data-'));
+  $.style.setProperty('--tint', (st.c && ['topics','cards','word','quiz','recipe','done'].includes(st.screen) && TINT[st.c]) || '#1E3A8A');
   $.innerHTML = screens[st.screen](); $.className = st.screen + (same?'':' enter'); shown = id;
   // yeniden çizimde klavye odağı yerinde kalır, yeni ekranda başlığa geçer
   if (mark) $.querySelector(`[${mark.name}="${mark.value}"]`)?.focus({preventScroll:true});
@@ -299,7 +303,7 @@ screens.link = () => {
   const groups = lost ? [...new Set(L.tiles.map(t=>t.c))] : L.found;
   return `${back('home','Atlas')}<h1>Bağlantı</h1><p>Aynı ülkeye ait 4 kelimeyi seç.</p>
   ${groups.map(c=>`<div class="group g-${c}"><b>${countryName(c)}</b><span>${L.tiles.filter(t=>t.c===c).map(t=>t.w).join(' · ')}</span></div>`).join('')}
-  <div class="tiles">${over?'':L.tiles.map((t,i)=>L.found.includes(t.c)?'':`<button data-tile="${i}" class="${L.sel.includes(i)?'sel':''}" aria-pressed="${L.sel.includes(i)}">${t.w}</button>`).join('')}</div>
+  <div class="tiles">${over?'':L.tiles.map((t,i)=>L.found.includes(t.c)?'':`<button data-tile="${i}" class="${L.sel.includes(i)?'sel':''}${t.w.length>7?' long':''}" aria-pressed="${L.sel.includes(i)}">${t.w}</button>`).join('')}</div>
   <p class="msg" role="status">${won?'Dört grubu da buldun!':lost?'Hakkın bitti, doğru gruplar yukarıda.':L.msg}</p>
   ${over
     ? `<button class="primary bottom" data-act="${L.daily?'finishDaily':'freeLink'}">${L.daily?'Görevi bitir':'Yeni bulmaca'}</button>`

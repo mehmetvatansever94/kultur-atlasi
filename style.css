@@ -101,7 +101,6 @@ button.daily{width:100%}.marks{font-size:22px;line-height:1.8}
 .ring>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;background:#E9E2D3;border:3px solid #F6F1E7;font-size:28px}
 .label{background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 6px 18px #1e1e3c1a}.label b{font-size:18px}
 .stop.locked .label{background:#E9E2D3;box-shadow:none}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.modes button{background:#fff;padding:12px 4px;border:2px solid #1E3A8A}.modes s{display:block;text-decoration:none;font-size:30px}
 .pic.big{height:min(340px,42dvh)}
 .memory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.memory button{aspect-ratio:1;background:#1E3A8A;color:#fff;padding:0;overflow:hidden;position:relative}
 .memory button em{font-style:normal;font-size:34px}.memory button.up{background:#fff;color:#1C1A17;animation:flip .25s ease-out}.memory button.up b{display:block;padding:6px;font-size:15px}.memory button.got{outline:4px solid #2F6B2F;outline-offset:-4px}
@@ -195,3 +194,77 @@ h1:focus,h2:focus{outline:none}
 :root[data-mode=dark] :is(.today,.phrases button,.stat){background:#24222B;color:#F1ECE2}
 @media (prefers-color-scheme:dark){:root:not([data-mode=light]) :is(.today,.phrases button,.stat){background:#24222B;color:#F1ECE2}}
 .cert{width:100%;border-radius:12px}
+
+/* iki kişilik ve tarif */
+.tiles button.long{font-size:clamp(9px,2.6vw,12px);letter-spacing:-.2px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.score div{background:#fff;border:3px solid transparent;border-radius:16px;padding:6px;text-align:center}
+.score b{font-size:28px}.score .p0 b{color:#1E3A8A}.score .p1 b{color:#A8321C}.score .p0.on{border-color:#1E3A8A}.score .p1.on{border-color:#A8321C}
+article h2{margin:16px 0 6px}article ul,article ol{margin:0 0 12px;padding-left:20px;line-height:1.55}
+:root[data-mode=dark] .score div{background:#24222B}:root[data-mode=dark] .score .p0 b{color:#9DB2FF}:root[data-mode=dark] .score .p1 b{color:#FF9B84}
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]) .score div{background:#24222B}:root:not([data-mode=light]) .score .p0 b{color:#9DB2FF}:root:not([data-mode=light]) .score .p1 b{color:#FF9B84}}
+
+/* --- canlılık: renkli zemin, ülke renkleri, hareket --- */
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60% 40% at 0% 0%,#F6C45366,transparent 70%),radial-gradient(55% 40% at 100% 30%,#35B0AB3d,transparent 70%),radial-gradient(70% 45% at 20% 100%,#E8735A3d,transparent 70%)}
+h2{display:flex;align-items:center;gap:8px}h2::before{content:'';width:8px;height:1em;border-radius:4px;background:linear-gradient(#E5A43A,#C8432B)}
+article h2::before{background:var(--tint,#C8432B)}
+
+button.daily{background:linear-gradient(120deg,#1E3A8A,#6B3FA0 55%,#C8432B);box-shadow:0 10px 22px #6B3FA04d;position:relative;overflow:hidden}
+button.daily.done{background:linear-gradient(120deg,#1F6B3A,#0E8A8F)}
+button.daily::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff40 50%,transparent 65%);translate:-100% 0;animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{60%,100%{translate:100% 0}}
+
+/* günün kartı büyük kapak (yalnız ana ekranda) */
+#app.home .today{display:block;padding:0;overflow:hidden;border-radius:22px;box-shadow:0 10px 26px #1e1e3c2e;flex:none}
+#app.home .today s{display:block;width:100%;height:170px;border-radius:0;overflow:hidden}
+#app.home .today>span{display:block;padding:10px 16px 14px}#app.home .today b{font-size:21px;font-family:Fraunces,Georgia,serif}
+#app.home .today .art img,.cover .art img,article>.art img{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.09) translateY(-1.5%)}}
+
+/* harita */
+.map::before{border-left:6px dotted #E5A43A}
+.ring{background:conic-gradient(#FFC83D calc(var(--p)*1%),var(--tint) 0);box-shadow:0 8px 20px color-mix(in srgb,var(--tint) 45%,transparent);position:relative}
+.stop .label{border-bottom:5px solid var(--tint)}.stop .label b{color:var(--tint)}
+.stop.locked .ring{filter:saturate(.45);box-shadow:none;background:#D8CFBC}
+.stop.locked .art{opacity:.55}
+.lock{font-style:normal;position:absolute;right:0;bottom:0;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 8px #0003}
+
+/* resimli mini oyunlar */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.modes button{background:#fff;padding:0 0 10px;overflow:hidden;border-radius:18px;border-bottom:6px solid var(--tint);box-shadow:0 8px 18px #1e1e3c1f}
+.modes .art{height:92px;margin-bottom:8px}.modes b{display:block;color:var(--tint)}
+
+/* ülke kapağı ve bölümler */
+.cover{position:relative;height:190px;flex:none;border-radius:24px;overflow:hidden;box-shadow:0 12px 28px color-mix(in srgb,var(--tint) 40%,transparent)}
+.cover h1{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-size:36px;background:linear-gradient(transparent,color-mix(in srgb,var(--tint) 92%,#000));text-shadow:0 2px 8px #0006}
+.topic.open{border:0;border-left:8px solid var(--tint);box-shadow:0 8px 18px #1e1e3c1a}
+#app.topics .primary,#app.cards .primary,#app.quiz .primary,#app.word .primary,#app.done .primary{background:var(--tint,#1E3A8A)}
+.bar .on{background:var(--tint,#1E3A8A)}
+
+/* maskot pozları */
+.guide.react img{width:88px;height:88px}
+.cheer{width:130px;height:130px;border-radius:50%;animation:bob 2s ease-in-out infinite}
+.center:has(.cheer){gap:10px}.center:has(.cheer) .stamp{width:170px;height:170px}.center:has(.cheer) .stamp b{font-size:24px}
+
+/* sırayla belirme ve dokunuş geri bildirimi */
+#app.enter>*:nth-child(2){animation-delay:.05s}#app.enter>*:nth-child(3){animation-delay:.1s}#app.enter>*:nth-child(4){animation-delay:.15s}#app.enter>*:nth-child(5){animation-delay:.2s}#app.enter>*:nth-child(n+6){animation-delay:.25s}
+button{transition:scale .12s}
+.option.ok{animation:pop .4s}.option.bad{animation:shake .35s}
+@supports (animation-timeline:view()){
+  .stop,.modes button{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+@keyframes rise{from{opacity:0;scale:.82;translate:0 24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+:root[data-mode=dark] body::before{opacity:.35}
+:root[data-mode=dark] .modes button,:root[data-mode=dark] .lock{background:#24222B}
+:root[data-mode=dark] .stop .label b,:root[data-mode=dark] .modes b{color:color-mix(in srgb,var(--tint) 45%,#fff)}
+:root[data-mode=dark] button.daily{background:linear-gradient(120deg,#2B47A0,#6B3FA0 55%,#A33A28)}
+:root[data-mode=dark] button.daily.done{background:linear-gradient(120deg,#1F6B3A,#0E6E73)}
+@media (prefers-color-scheme:dark){
+:root:not([data-mode=light]) body::before{opacity:.35}
+:root:not([data-mode=light]) .modes button,:root:not([data-mode=light]) .lock{background:#24222B}
+:root:not([data-mode=light]) .stop .label b,:root:not([data-mode=light]) .modes b{color:color-mix(in srgb,var(--tint) 45%,#fff)}
+:root:not([data-mode=light]) button.daily{background:linear-gradient(120deg,#2B47A0,#6B3FA0 55%,#A33A28)}
+:root:not([data-mode=light]) button.daily.done{background:linear-gradient(120deg,#1F6B3A,#0E6E73)}
+}

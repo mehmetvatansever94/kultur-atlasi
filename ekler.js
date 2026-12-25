@@ -184,3 +184,82 @@ $.addEventListener('click', e => {
   if (st.w.q.pick===st.w.q.right) { st.w.score++; sfx.good(); buzz(30); } else { sfx.bad(); buzz(120); }
   render();
 });
+
+// --- İki kişilik: aynı telefonda sırayla. Bilemezsen soru rakibe geçer ---
+// Misafirin cevapları telefon sahibinin tekrar listesine ve istatistiğine yazılmaz.
+const PLAYERS = ['1. oyuncu','2. oyuncu'];
+screens.duel = () => {
+  const d = st.d;
+  const board = `<div class="score">${PLAYERS.map((n,i)=>`<div class="p${i} ${!d.over&&d.turn===i?'on':''}"><small>${n}</small><b>${d.pts[i]}</b></div>`).join('')}</div>`;
+  if (d.over) {
+    const [a,b] = d.pts;
+    return `<div class="center">${bird()}<h1>${a===b?'Berabere!':`${PLAYERS[a>b?0:1]} kazandı! 🎉`}</h1>${board}</div>
+    <button class="primary bottom" data-act="duel">Rövanş</button><button data-go="home">Atlasa dön</button>`;
+  }
+  const q = d.qs[d.i];
+  return `${back('home','Atlas')}${board}<p>Soru ${d.i+1} / ${d.qs.length} · ${q.country}</p><h1>${q.q}</h1>
+  <p class="msg" role="status">${d.done ? (d.won==null?'Bu soru boşa gitti.':`${PLAYERS[d.won]} +${d.got}`) : d.out.length ? `Olmadı! ${PLAYERS[d.turn]}, kapma sırası sende.` : `Sıra ${PLAYERS[d.turn]}da.`}</p>
+  ${mix(q.o.map((_,i)=>i), seeded(q.q)).map(i=>`<button class="option ${d.done&&i===q.r?'ok':d.out.includes(i)?'bad':''}" data-duel="${i}" ${d.done||d.out.includes(i)?'disabled':''}>${q.o[i]}</button>`).join('')}
+  ${d.done?`<p>${q.e}</p><button class="primary bottom" data-act="duelNext">${d.i<d.qs.length-1?'Sıradaki soru':'Sonucu gör'}</button>`:''}`;
+};
+acts.duel = () => go('duel',{d:{qs:shuffle(allQuestions()).slice(0,10), i:0, turn:0, pts:[0,0], out:[], done:false, wait:0}});
+acts.duelNext = () => {
+  const d = st.d;
+  if (d.i < d.qs.length-1) { d.i++; d.turn = d.i%2; d.out = []; d.done = false; render(); return window.scrollTo(0,0); }
+  d.over = true; sfx.win(); confetti(); render();
+};
+$.addEventListener('click', e => {
+  const b = e.target.closest('button[data-duel]'); if (!b) return;
+  const d = st.d, i = +b.dataset.duel;
+  // yanlıştan hemen sonraki ikinci dokunuş rakibin hakkını harcamasın
+  if (d.done || d.out.includes(i) || Date.now()<d.wait) return;
+  if (i===d.qs[d.i].r) { d.done = true; d.won = d.turn; d.got = d.out.length?1:2; d.pts[d.turn] += d.got; sfx.good(); buzz(30); }
+  else {
+    d.out.push(i); sfx.bad(); buzz(120);
+    if (d.out.length>1) { d.done = true; d.won = null; } else { d.turn = 1-d.turn; d.wait = Date.now()+700; }
+  }
+  render();
+});
+
+// --- Tarif kartları: her ülkeden evde yapılabilecek basit bir tarif ---
+const R = (name, img, time, taste, items, steps) => ({name, img, time, taste, items, steps});
+const RECIPES = {
+  tr: R('Cacık','cacik','10 dakika · 4 kişilik','Buz gibi, ferah, sarımsak kokulu. Kaşıkta salatalık çıtırdar.',
+    ['2 su bardağı yoğurt','1 su bardağı soğuk su','2 salatalık','1 diş sarımsak','Yarım çay kaşığı tuz','Kuru nane ve zeytinyağı'],
+    ['Salatalıkları küçük küçük doğra ya da rendele.','Sarımsağı tuzla ez.','Yoğurdu soğuk suyla pürüzsüz olana kadar çırp.','Hepsini karıştır. Üstüne nane serpip zeytinyağı gezdir.']),
+  jp: R('Onigiri','maskot-jp','35 dakika · 6 adet','Ilık pirinç, çıtır yosun, tam ortada tuzlu bir sürpriz.',
+    ['1 su bardağı kısa taneli pirinç (suşi ya da baldo)','1¼ su bardağı su','Tuz','Ton balığı ya da peynir (iç için)','Kuru yosun yaprağı (nori), istersen'],
+    ['Pirinci suyu berraklaşana kadar yıka.','Kısık ateşte kapağı kapalı 15 dakika pişir, 10 dakika dinlendir.','Ellerini ıslatıp tuzla. Ilık pirinçten bir avuç al, ortasına iç koy.','Bastırarak üçgen yap ve altını yosunla sar.']),
+  it: R('Bruschetta','zeytin','15 dakika · 4 dilim','Kıtır ekmek, sulu domates, ezilmiş fesleğenin yeşil kokusu.',
+    ['4 dilim köy ekmeği','3 olgun domates','1 diş sarımsak','6 yaprak fesleğen','2 yemek kaşığı zeytinyağı','Tuz'],
+    ['Domatesleri küp doğra; fesleğen, tuz ve yağla karıştır.','Ekmekleri kızarana kadar ısıt.','Sıcak ekmeğe sarımsağı sürt.','Domatesli karışımı üstüne koy ve bekletmeden ye.']),
+  mx: R('Guacamole','avokado','10 dakika · 4 kişilik','Kremsi avokado, ekşi misket limonu, dilde hafif bir acılık.',
+    ['2 olgun avokado','1 misket limonu (ya da yarım limon)','Yarım küçük soğan','1 domates','Biraz kişniş ya da maydanoz','Tuz, istersen acı biber'],
+    ['Avokadoları ikiye kes, çekirdeğini çıkar, içini kaşıkla al.','Çatalla ez; biraz pütürlü kalsın.','Limonu hemen sık, böylece kararmaz.','İnce doğranmış soğan, domates, yeşillik ve tuzu ekle.']),
+  gr: R('Yunan salatası','feta','15 dakika · 4 kişilik','Güneşte olmuş domates, tuzlu beyaz peynir, kekik kokusu.',
+    ['3 domates','1 salatalık','1 küçük kırmızı soğan','Yeşil biber','Bir avuç zeytin','1 kalın dilim feta ya da beyaz peynir','Zeytinyağı ve kekik'],
+    ['Sebzeleri iri iri doğra.','Geniş bir kâseye al, zeytinleri ekle.','Peyniri ufalamadan, tek parça üstüne koy.','Kekik serp, zeytinyağını gezdir. Marul konmaz.']),
+  eg: R('Karkade','karkade','20 dakika + soğuma · 4 bardak','Yakut kırmızısı, mayhoş ve buz gibi.',
+    ['Yarım su bardağı kuru hibiskus','4 su bardağı su','2–3 yemek kaşığı şeker','Buz ve nane'],
+    ['Hibiskusu süzgeçte kısaca yıka.','Kaynayan suya at, ocağı kapat, 15 dakika demle.','Süz, ılıkken şekeri karıştır.','Buzdolabında soğutup buz ve naneyle sun.']),
+  es: R('Pan con tomate','tapas','10 dakika · 4 dilim','Çıtır ekmeğin gözeneklerine dolan domates ve zeytinyağı.',
+    ['4 dilim ekmek','2 çok olgun domates','1 diş sarımsak','Zeytinyağı','Tuz'],
+    ['Ekmekleri kızart.','Sarımsağı ikiye kesip ekmeğe hafifçe sürt.','Domatesi ikiye kes, kabuğu elinde kalana kadar ekmeğe sürt.','Zeytinyağı gezdir, bir tutam tuz at.']),
+  fr: R('Krep','krep','30 dakika · 8 adet','Tereyağı cızırtısı, ince dantel kenarlar, sıcacık vanilya kokusu.',
+    ['1 su bardağı un','2 yumurta','1¼ su bardağı süt','1 yemek kaşığı erimiş tereyağı','Bir tutam tuz','Bal, reçel ya da meyve'],
+    ['Un ve tuza yumurtaları kır, sütü azar azar ekleyip çırp.','Tereyağını kat, hamuru 15 dakika dinlendir.','Yağlanmış sıcak tavaya bir kepçe dök, tavayı çevirerek yay.','Kenarı altın rengi olunca çevir. İçine sevdiğini koy.']),
+  cn: R('Domatesli yumurta','maskot-cn','15 dakika · 2 kişilik','Yumuşacık yumurta, tatlı-ekşi domates suyu, yanında buğulu pilav.',
+    ['3 yumurta','2 domates','1 sap yeşil soğan','1 çay kaşığı şeker','Tuz ve sıvı yağ'],
+    ['Yumurtaları bir tutam tuzla çırp.','Kızgın yağda yumuşak kalacak kadar pişirip tabağa al.','Domatesleri aynı tavada şekerle suyunu salana kadar pişir.','Yumurtayı geri ekle, bir kez çevir, yeşil soğan serp.'])
+};
+const recipeButton = c => RECIPES[c.id] ? `<button class="today" data-go="recipe"><s>${art(RECIPES[c.id].img)}</s><span><small>Tarif kartı</small><b>${RECIPES[c.id].name} yap</b></span></button>` : '';
+screens.recipe = () => {
+  const r = RECIPES[st.c];
+  return `${back('topics','Bölümler')}
+    <article>${art(r.img)}<div><h1>${r.name}</h1><strong>${r.time}</strong><p>${r.taste}</p>
+    <h2>Malzemeler</h2><ul>${r.items.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h2>Yapılışı</h2><ol>${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <p><small>Ocak ve bıçak işlerinde küçük aşçılar bir büyükten yardım alsın.</small></p>
+    ${save.mute?'':'<button class="listen" data-act="readRecipe">🔊 Sesli oku</button>'}</div></article>`;
+};
+acts.readRecipe = () => { const r = RECIPES[st.c]; speak(`${r.name}. Malzemeler: ${r.items.join(', ')}. Yapılışı: ${r.steps.join(' ')}`, 1); };
