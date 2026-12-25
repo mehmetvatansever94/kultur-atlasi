@@ -20,7 +20,7 @@ function beep(notes, type='sine'){
 const sfx = { tap:()=>beep([520]), good:()=>beep([523,659,784]), bad:()=>beep([200,150],'square'), win:()=>beep([523,659,784,1047,784,1047]) };
 const buzz = ms => { if (save.quiet) return; try { navigator.vibrate?.(ms); } catch {} };
 function addScore(n){
-  st.points = (st.points||0) + n;
+  if (typeof n==='number') st.points = (st.points||0) + n;
   const f = document.createElement('div'); f.className='float'; f.textContent=(n>0?'+':'')+n; document.body.append(f); setTimeout(()=>f.remove(),900);
 }
 function confetti(){
@@ -39,14 +39,14 @@ const rank = () => [['Yeni gezgin',0],['Kaşif',1],['Kültür dostu',4],['Kült�
 const starRow = n => `<span class="stars" aria-label="${n} yıldız">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}">★</span>`).join('')}</span>`;
 const country = () => CONTENT.find(c => c.id === st.c);
 const topic = () => country().topics.find(t => t.id === st.t);
-const go = (screen, extra={}) => { st = {...st, screen, ...extra}; render(); window.scrollTo(0,0); };
+const go = (screen, extra={}) => { window.speechSynthesis?.cancel(); st = {...st, screen, ...extra}; render(); window.scrollTo(0,0); };
 
 // görseli henüz hazır olmayan kartlar için sade yer tutucu
 const YER_TUTUCU = '<rect width="300" height="260" fill="#EADFC8"/><circle cx="150" cy="130" r="52" fill="none" stroke="#B59B6A" stroke-width="6"/><path d="M150 94l14 36-14 36-14-36Z" fill="#B59B6A"/>';
 const art = (key, image) =>
   `<div class="art"><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[key]||YER_TUTUCU}</svg>` +
   // hazır görsel varsa çizimin üstüne gelir; yolu verilmezse çizim adıyla aranır
-  [image || `gorseller/${key}.jpg`].filter(src=>(window.GORSELLER||[]).includes(src)).map(src=>`<img src="${src}" alt="" onerror="this.remove()">`).join('') + `</div>`;
+  [image || `gorseller/${key}.webp`].filter(src=>(window.GORSELLER||[]).includes(src)).map(src=>`<img src="${src}" alt="" onerror="this.remove()">`).join('') + `</div>`;
 const back = (to, label) => `<button class="back" data-go="${to}">← ${label}</button>`;
 const shuffle = a => { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 function newWord(i){
@@ -71,11 +71,24 @@ const options = (q, attr) => {
   const done = st.ans!=null;
   return mix(q.o.map((_,i)=>i), seeded(q.q)).map(i=>`<button class="option ${done&&i===q.r?'ok':done&&i===st.ans?'bad':''}" ${attr}="${i}">${q.o[i]}${done&&i===q.r?' ✓':done&&i===st.ans?' ✕':''}</button>`).join('');
 };
-// yanlış bilinen sorular tekrar listesine girer
+// aralıklı tekrar: yanlış bilinen soru listeye girer; doğru bildikçe 1, 3, 7 gün sonra yeniden sorulur
+const WAIT = [1,3,7];
+const later = n => { const d=new Date(); d.setDate(d.getDate()+n); return dayKey(d); };
 const remember = (q, right) => {
-  const rest = (save.wrong||[]).filter(x=>x!==q.q);
-  save.wrong = right ? rest : [...rest, q.q]; persist();
+  save.wrong = save.wrong||[]; save.plan = save.plan||{};
+  const on = save.wrong.includes(q.q), p = save.plan[q.q];
+  if (!right) { if (!on) save.wrong.push(q.q); save.plan[q.q] = {box:0, due:dayKey()}; }
+  else if (on && !(p?.due > dayKey())) {
+    const box = (p?.box||0)+1;
+    if (box > WAIT.length) { save.wrong = save.wrong.filter(x=>x!==q.q); delete save.plan[q.q]; }
+    else save.plan[q.q] = {box, due:later(WAIT[box-1])};
+  }
+  // istatistik yalnız bilgi sorularını sayar
+  const land = q.country || (st.c && country()?.name);
+  if (land && !q.q.startsWith('Hangi kelime? ')) { const s = (save.stat = save.stat||{})[land] || [0,0]; save.stat[land] = [s[0]+(right?1:0), s[1]+1]; }
+  persist();
 };
+const dueList = () => (save.wrong||[]).filter(q => !(save.plan?.[q]?.due > dayKey()));
 // yarım kalan bölüm: içerik değiştiyse eski kayıt kullanılmaz
 const RUN = ['cards','word','quiz','cross'];
 const signature = t => seeded(JSON.stringify([t.cards,t.words,t.quiz,t.cross]))();
@@ -84,14 +97,14 @@ const savedRun = (c,t) => { const r=save.run?.[c.id+t.id]; return r && r.v===sig
 const screens = {
   passport(){
     const all = CONTENT.flatMap(c=>playable(c).map(t=>({c,t,k:key(c,t)})));
-    return `${back('home','Atlas')}<h1>Pasaportun</h1><p>${rank()} · ${total()} puan</p><div class="pages">${all.map(({c,t,k})=>save.stamps[k]
-      ? `<div class="mini got"><b>${c.name}</b><small>${t.name}</small>${starRow(starsOf(k))}</div>`
+    return `${back('home','Atlas')}<h1>Pasaportun</h1><p>${rank()} · ${total()} puan</p>${statBox()}<div class="pages">${all.map(({c,t,k})=>save.stamps[k]
+      ? `<div class="mini got seal s-${c.id}"><em aria-hidden="true">${SEALS[c.id]||'✦'}</em><b>${c.name}</b><small>${t.name}</small>${starRow(starsOf(k))}<small>${save.dates?.[k]?.split('-').reverse().join('.')||''}</small></div>`
       : `<div class="mini"><b>${c.name}</b><small>${t.name}</small><small>boş</small></div>`).join('')}</div>
     <h2>Rozetler</h2><div class="pages">${badges().map(([name,how,got])=>`<div class="mini badge ${got?'got':''}"><b>${got?'🏅 ':''}${name}</b><small>${how}</small></div>`).join('')}</div>`;
   },
   topics(){
     const c = country();
-    return `${back('home','Atlas')}<h1>${c.name}</h1>${mascot(c.id) || '<p>Önce gör ve oku, sonra bulmacayla pekiştir.</p>'}` +
+    return `${back('home','Atlas')}<h1>${c.name}</h1>${mascot(c.id) || '<p>Önce gör ve oku, sonra bulmacayla pekiştir.</p>'}${phraseBox(c.id)}${certButton(c)}` +
     c.topics.map(t => t.cards
       ? (savedRun(c,t)?`<button class="restart" data-restart="${t.id}">${t.name}: baştan başla</button>`:'') + `<button class="topic open" data-topic="${t.id}"><s>${art(t.cards[0].art)}</s><span><b>${t.name}</b><small>${savedRun(c,t)?'Kaldığın yerden devam et':save.stamps[key(c,t)]?'En iyi: '+(save.best[key(c,t)]||0)+' puan':'Kartlar · kelimeler · sorular · kare bulmaca'}</small></span>${save.stamps[key(c,t)]?starRow(starsOf(key(c,t))):''}</button>`
       : `<div class="topic"><s style="background:${t.color}"></s><span><b>${t.name}</b><small>Yakında</small></span></div>`).join('');
@@ -99,14 +112,14 @@ const screens = {
   cards(){
     const list = topic().cards, c = list[st.i];
     return `${back('topics','Bölümler')}<div class="bar">${list.map((_,i)=>`<span class="${i<=st.i?'on':''}"></span>`).join('')}</div>
-    <article class="${c.surprise?'surprise':''}">${art(c.art,c.image)}<div><h1>${c.title}</h1><strong>${c.sub}</strong><p>${c.text}</p></div></article>
+    <article class="${c.surprise?'surprise':''}">${art(c.art,c.image)}<div><h1>${c.title}</h1><strong>${c.sub}</strong><p>${c.text}</p>${save.mute?'':'<button class="listen" data-act="readCard">🔊 Sesli oku</button>'}</div></article>
     <button class="primary bottom" data-act="nextCard">${st.i<list.length-1?'Sıradaki kart':'Bulmacaya geç'}</button>`;
   },
   word(){
     const list = topic().words, w = list[st.i];
     const typed = st.picked.map(i=>st.letters[i]).join(''), full = typed.length===w.a.length, ok = typed===w.a;
     return `${back('cards','Kartlar')}<p>Kelime bulmaca · ${st.i+1} / ${list.length}</p><div class="pic">${art(w.art)}</div><h2>${w.clue}</h2>
-    <div class="slots ${ok?'ok':full?'bad':''}">${[...w.a].map((_,i)=>`<span>${typed[i]||''}</span>`).join('')}</div>
+    <div class="slots ${ok?'ok':full?'bad':''}">${[...w.a].map((_,i)=>typed[i]&&!ok?`<span data-slot="${i}" role="button" tabindex="0" aria-label="${typed[i]} harfini geri al">${typed[i]}</span>`:`<span>${typed[i]||''}</span>`).join('')}</div>
     <p class="msg" role="status">${ok?'Doğru!':full?'Olmadı, sil ve tekrar dene.':''}</p>
     <div class="letters">${st.letters.map((l,i)=>`<button data-letter="${i}" ${st.picked.includes(i)?'disabled':''}>${l}</button>`).join('')}</div>
     ${ok?`<button class="primary bottom" data-act="nextWord">Devam</button>`
@@ -125,9 +138,10 @@ const screens = {
     for (let r=0;r<x.rows;r++) for (let c=0;c<x.cols;c++){
       const k=r+','+c, cell=cells[k];
       if (!cell){ grid+='<span></span>'; continue; }
-      const cls=[cell.w.some(i=>solvedWord(x.words[i]))?'ok':'', active.includes(k)?'act':'', k===cur&&!all?'cur':''].join(' ');
+      const cls=[cell.w.some(i=>solvedWord(x.words[i]))?'ok':'', active.includes(k)?'act':'', k===cur&&!all?'cur':'', st.flash?.includes(k)?'flash':''].join(' ');
       grid+=`<button class="${cls}" data-cell="${k}" aria-label="Satır ${r+1}, sütun ${c+1} ${cell.val}">${cell.no?`<sup>${cell.no}</sup>`:''}${cell.val}</button>`;
     }
+    st.flash = null;
     const wrong = !solvedWord(w) && active.every(k=>cells[k].val);
     return `<div class="row between">${back('topics','Bölümler')}<b>Büyük bulmaca · ${x.words.filter(solvedWord).length}/${x.words.length}</b></div>
     <div class="grid" style="--cols:${x.cols}">${grid}</div>
@@ -143,18 +157,35 @@ const screens = {
   }
 };
 let shown = '';
+// telefonun geri tuşu: ana ekran dışındayken geçmişte bir adımlık tampon tutulur
+let trapped = false;
+const atHome = () => st.screen==='home' || st.screen==='intro';
+addEventListener('popstate', () => {
+  if (!trapped) return;
+  trapped = false;
+  if (atHome()) return history.back();
+  const b = $.querySelector('.back'); b ? b.click() : go('home');
+});
 function render(){
+  if (st.screen==='cards') { const a = topic().cards[st.i].art; if (!(save.viewed||[]).includes(a)) { save.viewed = [...(save.viewed||[]), a]; persist(); } }
+  if (!trapped && !atHome()) { history.pushState({atlas:1}, ''); trapped = true; }
   if (RUN.includes(st.screen)) { save.run = save.run||{}; save.run[st.c+st.t] = {v:signature(topic()), s:st}; persist(); }
   const id = [st.screen, st.i, st.t, st.c].join(); // giriş animasyonu yalnız yeni ekranda
-  $.innerHTML = screens[st.screen](); $.className = st.screen + (id===shown?'':' enter'); shown = id;
+  const same = id===shown, f = same && $.contains(document.activeElement) ? document.activeElement : null;
+  const mark = f && [...f.attributes].find(a=>a.name.startsWith('data-'));
+  $.innerHTML = screens[st.screen](); $.className = st.screen + (same?'':' enter'); shown = id;
+  // yeniden çizimde klavye odağı yerinde kalır, yeni ekranda başlığa geçer
+  if (mark) $.querySelector(`[${mark.name}="${mark.value}"]`)?.focus({preventScroll:true});
+  else if (!same) { const h=$.querySelector('h1,h2'); if (h) { h.tabIndex=-1; h.focus({preventScroll:true}); } }
 }
 
 function type(letter){
   const keys = keysOf(st.x.words[st.sel]), cell = st.cells[keys[st.pos]];
-  const before = st.x.words.filter(solvedWord).length;
+  const before = st.x.words.filter(solvedWord).length, had = new Set(st.x.words.filter(solvedWord));
   if (!cell.w.some(i=>solvedWord(st.x.words[i]))) cell.val = letter;
   if (st.pos < keys.length-1) st.pos++;
   const gained = st.x.words.filter(solvedWord).length - before;
+  st.flash = st.x.words.filter(w=>solvedWord(w)&&!had.has(w)).flatMap(keysOf);
   if (gained) { addScore(50*gained); sfx.good(); buzz(30); } else sfx.tap();
   // kelime çözülünce sıradaki çözülmemiş ipucuna geç
   if (solvedWord(st.x.words[st.sel])) {
@@ -169,7 +200,7 @@ function pick(j){
   st.picked.push(j);
   if (st.picked.length===a.length){
     if (st.picked.map(i=>st.letters[i]).join('')===a){ addScore(100); sfx.good(); buzz(30); }
-    else { sfx.bad(); buzz(120); }
+    else { sfx.bad(); buzz(120); remember({q:wordKey(topic().words[st.i])}, false); }
   } else sfx.tap();
   render();
 }
@@ -180,7 +211,7 @@ const acts = {
   hint(){
     const a = topic().words[st.i].a; let n = 0;
     while (n < st.picked.length && st.letters[st.picked[n]] === a[n]) n++;
-    st.picked.length = n; st.hints++;
+    st.picked.length = n; st.hints++; remember({q:wordKey(topic().words[st.i])}, false);
     pick(st.letters.findIndex((l,j)=>l===a[n] && !st.picked.includes(j)));
   },
   nextQ(){ st.i < topic().quiz.length-1 ? go('quiz',{i:st.i+1,ans:null}) : newCross(); },
@@ -204,7 +235,7 @@ const acts = {
     const i = CONTENT.findIndex(c=>c.id===st.c), wasLocked = !!CONTENT[i+1] && !unlocked(i+1);
     const k = st.c+st.t, stars = st.hints<=1 && st.score===topic().quiz.length ? 3 : st.hints<=4 ? 2 : 1;
     save.stamps[k] = Math.max(starsOf(k), stars);
-    save.best[k] = Math.max(save.best[k]||0, st.points); delete save.run?.[k]; persist();
+    save.best[k] = Math.max(save.best[k]||0, st.points); (save.dates = save.dates||{})[k] = dayKey(); delete save.run?.[k]; persist();
     go('done',{stars, opened: wasLocked && unlocked(i+1) ? CONTENT[i+1].name : ''}); sfx.win(); buzz([40,60,80]); confetti();
   }
 };
@@ -242,6 +273,9 @@ function seeded(text){ let h=2166136261; for (const ch of text) h=Math.imul(h^ch
   return () => { h=Math.imul(h^(h>>>15),2246822507); h=Math.imul(h^(h>>>13),3266489909); return ((h^=h>>>16)>>>0)/4294967296; }; }
 const mix = (a, rnd) => { const o=[...a]; for (let i=o.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; } return o; };
 const allQuestions = () => CONTENT.flatMap(c=>playable(c).flatMap(t=>t.quiz.map(q=>({...q, country:c.name}))));
+const wordKey = w => `Hangi kelime? ${w.clue}`;
+const wordQuestions = () => CONTENT.flatMap(c=>playable(c).flatMap(t=>t.words.map(w=>({
+  q:wordKey(w), o:[w.a, ...mix(t.words.filter(x=>x.a!==w.a), seeded(w.a)).slice(0,2).map(x=>x.a)], r:0, e:`Doğrusu: ${w.a}`, country:c.name}))));
 function makeLink(rnd){
   const tiles = mix(mix(Object.entries(GRUPLAR),rnd).slice(0,4).flatMap(([c,words])=>mix(words,rnd).slice(0,4).map(w=>({w,c}))), rnd);
   return {tiles, sel:[], found:[], miss:0, msg:''};
@@ -275,13 +309,13 @@ screens.streak = () => {
   const p = save.daily?.marks ? save.daily : null;
   return `<div class="center"><div class="flame">🔥</div><h1>${streak()} günlük seri</h1>
   ${p?`<p>${p.marks.filter(Boolean).length} soru ve ${p.found.length} grup doğru. +${p.gain} puan</p><p class="marks">${squares(p)}</p>`:''}
-  <p>En uzun serin: ${save.streak.best} gün</p><p class="msg" role="status">${st.note||''}</p></div>
+  <p>En uzun serin: ${save.streak.best} gün</p>${bonusRound()}<p class="msg" role="status">${st.note||''}</p></div>
   ${p?`<button class="primary bottom" data-act="share">Sonucu paylaş</button><button data-go="home">Atlasa dön</button>`:`<button class="primary bottom" data-go="home">Atlasa dön</button>`}`;
 };
 const squares = p => `Sorular ${p.marks.map(m=>m?'🟩':'🟥').join('')}<br>Bağlantı ${'🟩'.repeat(p.found.length)}${'⬜'.repeat(4-p.found.length)} (${p.miss} hata)`;
 screens.rq = () => {
   const q = st.qs[st.i];
-  if (!q) return `<div class="center"><h1>Tekrar bitti</h1><p>${st.qs.length} sorudan ${st.score} tanesini bu kez bildin.</p></div><button class="primary bottom" data-go="home">Atlasa dön</button>`;
+  if (!q) return `<div class="center"><h1>Tekrar bitti</h1><p>${st.qs.length} sorudan ${st.score} tanesini bu kez bildin.</p><p>Bildiklerin 1, 3 ve 7 gün sonra bir kez daha sorulacak.</p></div><button class="primary bottom" data-go="home">Atlasa dön</button>`;
   return `${back('home','Atlas')}<p>Tekrar · ${st.i+1} / ${st.qs.length} · ${q.country}</p><h1>${q.q}</h1>${options(q,'data-rq')}
   ${st.ans!=null?`${say(q.e, st.ans===q.r?'':'sad')}<button class="primary bottom" data-act="nextRq">${st.i<st.qs.length-1?'Devam':'Bitir'}</button>`:''}`;
 };
@@ -332,8 +366,8 @@ Object.assign(acts, {
     } else go('home');
   },
   review(){
-    const qs = allQuestions().filter(q=>save.wrong.includes(q.q));
-    if (!qs.length) { save.wrong=[]; persist(); return render(); } // içerikten kalkmış sorular
+    const due = dueList(), qs = [...allQuestions(), ...wordQuestions()].filter(q=>due.includes(q.q));
+    if (!qs.length) { save.wrong=save.wrong.filter(q=>!due.includes(q)); persist(); return render(); } // içerikten kalkmış sorular
     go('rq',{qs, i:0, ans:null, score:0});
   },
   nextRq(){ go('rq',{i:st.i+1, ans:null}); },
@@ -359,6 +393,11 @@ $.addEventListener('click', e => {
     L.msg=''; sfx.tap(); render();
   }
 });
+$.addEventListener('click', e => {
+  const s = e.target.closest('[data-slot]');
+  if (s && st.screen==='word') { st.picked.length = +s.dataset.slot; sfx.tap(); render(); }
+});
+$.addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.matches('[data-slot]')) { e.preventDefault(); e.target.click(); } });
 // bilgisayarda klavyeyle yazma
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || !['word','cross'].includes(st.screen)) return;

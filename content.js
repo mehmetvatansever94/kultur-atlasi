@@ -1,14 +1,14 @@
 // Yeni ülke veya konu eklemek için yalnızca bu dosyayı düzenle.
 // Hazır fotoğraf/çizim eklemek için dosyayı gorseller/ içine koy ve yolunu
 // aşağıdaki GORSELLER listesine yaz. Listede yoksa art.js çizimi gösterilir.
-window.GORSELLER = ['gorseller/aish.jpg','gorseller/aksolotl.jpg','gorseller/alebrije.jpg','gorseller/alicatado.jpg','gorseller/altamira.jpg','gorseller/amfora.jpg','gorseller/antikythera.jpg','gorseller/aslan.jpg','gorseller/avokado.jpg','gorseller/ayasofya.jpg','gorseller/aycicegi.jpg','gorseller/baget.jpg','gorseller/bahar.jpg','gorseller/baklava.jpg','gorseller/balik.jpg','gorseller/bardaklar.jpg','gorseller/buda.jpg','gorseller/burc.jpg','gorseller/buzuki.jpg','gorseller/cacik.jpg','gorseller/castells.jpg','gorseller/cay.jpg','gorseller/chichen.jpg','gorseller/cholula.jpg','gorseller/churros.jpg','gorseller/cin.jpg','gorseller/cini.jpg','gorseller/dalga.jpg','gorseller/davut.jpg','gorseller/dimsum.jpg','gorseller/domates.jpg','gorseller/ebru.jpg','gorseller/efes.jpg','gorseller/ejder.jpg','gorseller/elhamra.jpg','gorseller/espresso.jpg','gorseller/eyfel.jpg','gorseller/fallas.jpg','gorseller/fanus.jpg','gorseller/fener.jpg','gorseller/feta.jpg','gorseller/firavun.jpg','gorseller/flamenko.jpg','gorseller/fransa.jpg','gorseller/frida.jpg','gorseller/fuji.jpg','gorseller/ful.jpg','gorseller/gobekli.jpg','gorseller/gol.jpg','gorseller/guernica.jpg','gorseller/gures.jpg','gorseller/hali.jpg','gorseller/hanami.jpg','gorseller/hat.jpg','gorseller/hidirellez.jpg','gorseller/himeji.jpg','gorseller/hiyeroglif.jpg','gorseller/ipek.jpg','gorseller/ispanya.jpg','gorseller/italya.jpg','gorseller/japonya.jpg','gorseller/kabuki.jpg','gorseller/kagit.jpg','gorseller/kagitkesme.jpg','gorseller/kahve.jpg','gorseller/kakao.jpg','gorseller/karagoz.jpg','gorseller/karkade.jpg','gorseller/karnaval.jpg','gorseller/karyatid.jpg','gorseller/katrina.jpg','gorseller/kedi.jpg','gorseller/kelebek.jpg','gorseller/keman.jpg','gorseller/kemer.jpg','gorseller/kimono.jpg','gorseller/kintsugi.jpg','gorseller/kitap.jpg','gorseller/kleopatra.jpg','gorseller/knossos.jpg','gorseller/kolezyum.jpg','gorseller/koshari.jpg','gorseller/krep.jpg','gorseller/kruvasan.jpg','gorseller/kurabiye.jpg','gorseller/kusdili.jpg','gorseller/lale.jpg','gorseller/lantern.jpg','gorseller/lascaux.jpg','gorseller/longjing.jpg','gorseller/maca.jpg','gorseller/makarna.jpg','gorseller/mariachi.jpg','gorseller/maske.jpg','gorseller/maskot-cn.jpg','gorseller/maskot-eg.jpg','gorseller/maskot-es.jpg','gorseller/maskot-fr.jpg','gorseller/maskot-gr.jpg','gorseller/maskot-it.jpg','gorseller/maskot-jp.jpg','gorseller/maskot-mx.jpg','gorseller/mavi.jpg','gorseller/meksika.jpg','gorseller/meninas.jpg','gorseller/mermer.jpg','gorseller/misir.jpg','gorseller/monalisa.jpg','gorseller/monet.jpg','gorseller/mozaik.jpg','gorseller/mural.jpg','gorseller/musakka.jpg','gorseller/nil.jpg','gorseller/olimpiya.jpg','gorseller/opera.jpg','gorseller/ordek.jpg','gorseller/origami.jpg','gorseller/ozgurluk.jpg','gorseller/paella.jpg','gorseller/palio.jpg','gorseller/papirus.jpg','gorseller/parthenon.jpg','gorseller/petank.jpg','gorseller/piramit.jpg','gorseller/pisa.jpg','gorseller/pizza.jpg','gorseller/porselen.jpg','gorseller/ramen.jpg','gorseller/rokfor.jpg','gorseller/safran.jpg','gorseller/sagrada.jpg','gorseller/salata.jpg','gorseller/sam.jpg','gorseller/sed.jpg','gorseller/sfenks.jpg','gorseller/sicak.jpg','gorseller/sikke.jpg','gorseller/sirtaki.jpg','gorseller/susi.jpg','gorseller/tablo.jpg','gorseller/tahtib.jpg','gorseller/tako.jpg','gorseller/talavera.jpg','gorseller/tapas.jpg','gorseller/tapinak.jpg','gorseller/temmuz.jpg','gorseller/teo.jpg','gorseller/terrakotta.jpg','gorseller/tren.jpg','gorseller/trufl.jpg','gorseller/tur.jpg','gorseller/turkiye.jpg','gorseller/turp.jpg','gorseller/uzum.jpg','gorseller/venedik.jpg','gorseller/versay.jpg','gorseller/vitray.jpg','gorseller/yasaksehir.jpg','gorseller/yumurta.jpg','gorseller/yunanistan.jpg','gorseller/zeytin.jpg'];
+window.GORSELLER = ['gorseller/aish.webp','gorseller/aksolotl.webp','gorseller/alebrije.webp','gorseller/alicatado.webp','gorseller/altamira.webp','gorseller/amfora.webp','gorseller/antikythera.webp','gorseller/aslan.webp','gorseller/avokado.webp','gorseller/ayasofya.webp','gorseller/aycicegi.webp','gorseller/baget.webp','gorseller/bahar.webp','gorseller/baklava.webp','gorseller/balik.webp','gorseller/bardaklar.webp','gorseller/buda.webp','gorseller/burc.webp','gorseller/buzuki.webp','gorseller/cacik.webp','gorseller/castells.webp','gorseller/cay.webp','gorseller/chichen.webp','gorseller/cholula.webp','gorseller/churros.webp','gorseller/cin.webp','gorseller/cini.webp','gorseller/dalga.webp','gorseller/davut.webp','gorseller/dimsum.webp','gorseller/domates.webp','gorseller/ebru.webp','gorseller/efes.webp','gorseller/ejder.webp','gorseller/elhamra.webp','gorseller/espresso.webp','gorseller/eyfel.webp','gorseller/fallas.webp','gorseller/fanus.webp','gorseller/fener.webp','gorseller/feta.webp','gorseller/firavun.webp','gorseller/flamenko.webp','gorseller/fransa.webp','gorseller/frida.webp','gorseller/fuji.webp','gorseller/ful.webp','gorseller/gobekli.webp','gorseller/gol.webp','gorseller/guernica.webp','gorseller/gures.webp','gorseller/hali.webp','gorseller/hanami.webp','gorseller/hat.webp','gorseller/hidirellez.webp','gorseller/himeji.webp','gorseller/hiyeroglif.webp','gorseller/ipek.webp','gorseller/ispanya.webp','gorseller/italya.webp','gorseller/japonya.webp','gorseller/kabuki.webp','gorseller/kagit.webp','gorseller/kagitkesme.webp','gorseller/kahve.webp','gorseller/kakao.webp','gorseller/karagoz.webp','gorseller/karkade.webp','gorseller/karnaval.webp','gorseller/karyatid.webp','gorseller/katrina.webp','gorseller/kedi.webp','gorseller/kelebek.webp','gorseller/keman.webp','gorseller/kemer.webp','gorseller/kimono.webp','gorseller/kintsugi.webp','gorseller/kitap.webp','gorseller/kleopatra.webp','gorseller/knossos.webp','gorseller/kolezyum.webp','gorseller/koshari.webp','gorseller/krep.webp','gorseller/kruvasan.webp','gorseller/kurabiye.webp','gorseller/kusdili.webp','gorseller/lale.webp','gorseller/lantern.webp','gorseller/lascaux.webp','gorseller/longjing.webp','gorseller/maca.webp','gorseller/makarna.webp','gorseller/mariachi.webp','gorseller/maske.webp','gorseller/maskot-cn.webp','gorseller/maskot-eg.webp','gorseller/maskot-es.webp','gorseller/maskot-fr.webp','gorseller/maskot-gr.webp','gorseller/maskot-it.webp','gorseller/maskot-jp.webp','gorseller/maskot-mx.webp','gorseller/mavi.webp','gorseller/meksika.webp','gorseller/meninas.webp','gorseller/mermer.webp','gorseller/misir.webp','gorseller/monalisa.webp','gorseller/monet.webp','gorseller/mozaik.webp','gorseller/mural.webp','gorseller/musakka.webp','gorseller/nil.webp','gorseller/olimpiya.webp','gorseller/opera.webp','gorseller/ordek.webp','gorseller/origami.webp','gorseller/ozgurluk.webp','gorseller/paella.webp','gorseller/palio.webp','gorseller/papirus.webp','gorseller/parthenon.webp','gorseller/petank.webp','gorseller/piramit.webp','gorseller/pisa.webp','gorseller/pizza.webp','gorseller/porselen.webp','gorseller/ramen.webp','gorseller/rokfor.webp','gorseller/safran.webp','gorseller/sagrada.webp','gorseller/salata.webp','gorseller/sam.webp','gorseller/sed.webp','gorseller/sfenks.webp','gorseller/sicak.webp','gorseller/sikke.webp','gorseller/sirtaki.webp','gorseller/susi.webp','gorseller/tablo.webp','gorseller/tahtib.webp','gorseller/tako.webp','gorseller/talavera.webp','gorseller/tapas.webp','gorseller/tapinak.webp','gorseller/temmuz.webp','gorseller/teo.webp','gorseller/terrakotta.webp','gorseller/tren.webp','gorseller/trufl.webp','gorseller/tur.webp','gorseller/turkiye.webp','gorseller/turp.webp','gorseller/uzum.webp','gorseller/venedik.webp','gorseller/versay.webp','gorseller/vitray.webp','gorseller/yasaksehir.webp','gorseller/yumurta.webp','gorseller/yunanistan.webp','gorseller/zeytin.webp'];
 window.CONTENT = [
- { id:'tr', name:'Türkiye', art:'cini', image:'gorseller/turkiye.jpg', topics:[
+ { id:'tr', name:'Türkiye', art:'cini', image:'gorseller/turkiye.webp', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
-     { title:'Çay', sub:'Her anın eşlikçisi', art:'cay', image:'gorseller/cay.jpg', text:'İnce belli bardakta, tavşan kanı kırmızısıyla gelir. İlk yudum sıcacık ve hafif buruktur; şekerle yumuşar. Çayın büyük bölümü Rize çevresinde yetişir.' },
-     { title:'Baklava', sub:'İncecik kat kat hamur', art:'baklava', image:'gorseller/baklava.jpg', text:'Çatalı batırınca ince katlar çıtırdar, ağzına şerbet ve tereyağı yayılır, ardından Antep fıstığı gelir. Gaziantep baklavası AB’de coğrafi işaretle korunur.' },
-     { title:'Türk kahvesi', sub:'Bir fincan sohbet', art:'kahve', image:'gorseller/kahve.jpg', text:'Koyu, yoğun ve köpüklü: ilk yudumda kavrulmuş, hafif acı, bitter çikolatayı andıran bir tat gelir. Dibindeki telve içilmez. Geleneği 2013’te UNESCO listesine girdi.' },
+     { title:'Çay', sub:'Her anın eşlikçisi', art:'cay', image:'gorseller/cay.webp', text:'İnce belli bardakta, tavşan kanı kırmızısıyla gelir. İlk yudum sıcacık ve hafif buruktur; şekerle yumuşar. Çayın büyük bölümü Rize çevresinde yetişir.' },
+     { title:'Baklava', sub:'İncecik kat kat hamur', art:'baklava', image:'gorseller/baklava.webp', text:'Çatalı batırınca ince katlar çıtırdar, ağzına şerbet ve tereyağı yayılır, ardından Antep fıstığı gelir. Gaziantep baklavası AB’de coğrafi işaretle korunur.' },
+     { title:'Türk kahvesi', sub:'Bir fincan sohbet', art:'kahve', image:'gorseller/kahve.webp', text:'Koyu, yoğun ve köpüklü: ilk yudumda kavrulmuş, hafif acı, bitter çikolatayı andıran bir tat gelir. Dibindeki telve içilmez. Geleneği 2013’te UNESCO listesine girdi.' },
      { title:'Çay şampiyonu', sub:'Bunu biliyor muydun?', surprise:true, art:'bardaklar', text:'Sabah kahvaltıda, iş arasında, misafirlikte… Türkiye’de kişi başına yılda 3 kilodan fazla çay tüketilir ve bu, dünya birinciliği olarak gösterilir.' }
     ],
     words:[
@@ -28,9 +28,9 @@ window.CONTENT = [
     ] },
   { id:'sanat', name:'Sanat', color:'#14858A',
     cards:[
-     { title:'İznik çinisi', sub:'Ateşten çıkan bahçe', art:'cini', image:'gorseller/cini.jpg', text:'Süt beyazı zeminde kobalt mavisi, turkuaz ve kabarık mercan kırmızısı parlar; parmağını gezdirsen camsı ve serin gelir. En parlak dönemi 16. yüzyıldı.' },
-     { title:'Ebru', sub:'Suyun üstüne resim', art:'ebru', image:'gorseller/ebru.jpg', text:'Boya damlası suya düşer, halka halka açılır; bir iğneyle çekince laleye dönüşür. Kâğıda bir kez alınan desen bir daha aynen yapılamaz. 2014’te UNESCO listesine girdi.' },
-     { title:'Halı ve kilim', sub:'İlmek ilmek hikâye', art:'hali', image:'gorseller/hali.jpg', text:'Halıda binlerce düğüm ayağının altında yumuşacık bir tüy olur; kilim ise düz ve incedir. Tezgâhta tarağın tok sesi duyulur. Hereke ipek halılarıyla ünlüdür.' },
+     { title:'İznik çinisi', sub:'Ateşten çıkan bahçe', art:'cini', image:'gorseller/cini.webp', text:'Süt beyazı zeminde kobalt mavisi, turkuaz ve kabarık mercan kırmızısı parlar; parmağını gezdirsen camsı ve serin gelir. En parlak dönemi 16. yüzyıldı.' },
+     { title:'Ebru', sub:'Suyun üstüne resim', art:'ebru', image:'gorseller/ebru.webp', text:'Boya damlası suya düşer, halka halka açılır; bir iğneyle çekince laleye dönüşür. Kâğıda bir kez alınan desen bir daha aynen yapılamaz. 2014’te UNESCO listesine girdi.' },
+     { title:'Halı ve kilim', sub:'İlmek ilmek hikâye', art:'hali', image:'gorseller/hali.webp', text:'Halıda binlerce düğüm ayağının altında yumuşacık bir tüy olur; kilim ise düz ve incedir. Tezgâhta tarağın tok sesi duyulur. Hereke ipek halılarıyla ünlüdür.' },
      { title:'Lalenin yolculuğu', sub:'Bunu biliyor muydun?', surprise:true, art:'lale', text:'Bugün lale denince akla rengârenk Hollanda tarlaları gelir. Oysa lale, Batı Avrupa’ya 16. yüzyılda Osmanlı topraklarından ulaştı.' }
     ],
     words:[
@@ -81,12 +81,12 @@ window.CONTENT = [
      { q:'“Kuş dili” nasıl konuşulur?', o:['El işaretiyle','Davulla','Islıkla'], r:2, e:'Sözcükler ıslıkla aktarılır.' }
     ] }
  ]},
- { id:'jp', name:'Japonya', art:'susi', image:'gorseller/japonya.jpg', topics:[
+ { id:'jp', name:'Japonya', art:'susi', image:'gorseller/japonya.webp', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
-     { title:'Suşi', sub:'Sirkeli pirincin zarafeti', art:'susi', image:'gorseller/susi.jpg', text:'Ilık, hafif ekşi-tatlı pirincin üstünde serin, yumuşacık balık ağızda dağılır; nori deniz kokar. Yanındaki yeşil vasabi bir an burnunun direğini sızlatır.' },
-     { title:'Ramen', sub:'Bir kâsede sıcaklık', art:'ramen', image:'gorseller/ramen.jpg', text:'Kâseden buhar yükselir; yoğun, tuzlu-etli suyun içinde diri erişte, yumuşak yumurta ve dilim et. Japonya’da erişteyi höpürdeterek yemek ayıp sayılmaz.' },
-     { title:'Maça', sub:'Yeşil bir tören', art:'maca', image:'gorseller/maca.jpg', text:'Bambu fırçayla köpürtülen koyu yeşil çay: tadı taze ot gibi, hafif acı, sonra tatlımsı. Yanında küçük bir tatlı sunulur. Japon yemek kültürü washoku 2013’te UNESCO listesine girdi.' },
+     { title:'Suşi', sub:'Sirkeli pirincin zarafeti', art:'susi', image:'gorseller/susi.webp', text:'Ilık, hafif ekşi-tatlı pirincin üstünde serin, yumuşacık balık ağızda dağılır; nori deniz kokar. Yanındaki yeşil vasabi bir an burnunun direğini sızlatır.' },
+     { title:'Ramen', sub:'Bir kâsede sıcaklık', art:'ramen', image:'gorseller/ramen.webp', text:'Kâseden buhar yükselir; yoğun, tuzlu-etli suyun içinde diri erişte, yumuşak yumurta ve dilim et. Japonya’da erişteyi höpürdeterek yemek ayıp sayılmaz.' },
+     { title:'Maça', sub:'Yeşil bir tören', art:'maca', image:'gorseller/maca.webp', text:'Bambu fırçayla köpürtülen koyu yeşil çay: tadı taze ot gibi, hafif acı, sonra tatlımsı. Yanında küçük bir tatlı sunulur. Japon yemek kültürü washoku 2013’te UNESCO listesine girdi.' },
      { title:'Vasabi sandığın şey', sub:'Bunu biliyor muydun?', surprise:true, art:'turp', text:'Genzini yakan o yeşil ezme Japonya dışında çoğunlukla yaban turpu karışımıdır. Gerçek vasabi taze rendelenir; acısı daha yumuşak, hafif tatlımsıdır.' }
     ],
     words:[
@@ -155,12 +155,12 @@ window.CONTENT = [
      { q:'Kabuki’de bugün kadın rollerini kim oynar?', o:['Kuklalar','Kadın oyuncular','Erkek oyuncular'], r:2, e:'Kadın rollerini oynayan erkek oyunculara onnagata denir.' }
     ] }
  ]},
- { id:'it', name:'İtalya', art:'pizza', image:'gorseller/italya.jpg', topics:[
+ { id:'it', name:'İtalya', art:'pizza', image:'gorseller/italya.webp', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
-     { title:'Pizza', sub:'Napoli’nin hüneri', art:'pizza', image:'gorseller/pizza.jpg', text:'Odun fırınından kabarmış, yer yer is lekeli kenarla çıkar: ortası yumuşak, domates hafif ekşi, mozzarella uzar, fesleğen mis gibi kokar. Napoli ustalığı UNESCO listesinde.' },
-     { title:'Makarna', sub:'Yüzlerce şekil', art:'makarna', image:'gorseller/makarna.jpg', text:'“Al dente” bir lokma dişine hafifçe direnir; sos kıvrımların içine dolar, üstüne rendelenen peynir tuzlu bir koku verir. Kuru makarna sert buğday irmiğinden yapılır.' },
-     { title:'Espresso', sub:'Küçük fincan, yoğun tat', art:'espresso', image:'gorseller/espresso.jpg', text:'İki üç yudumluk, koyu ve kıvamlı; üstünde fındık rengi köpük. Tadı yoğun, acımsı, damakta uzun kalır. İtalyanlar onu çoğu zaman barda ayakta içer.' },
+     { title:'Pizza', sub:'Napoli’nin hüneri', art:'pizza', image:'gorseller/pizza.webp', text:'Odun fırınından kabarmış, yer yer is lekeli kenarla çıkar: ortası yumuşak, domates hafif ekşi, mozzarella uzar, fesleğen mis gibi kokar. Napoli ustalığı UNESCO listesinde.' },
+     { title:'Makarna', sub:'Yüzlerce şekil', art:'makarna', image:'gorseller/makarna.webp', text:'“Al dente” bir lokma dişine hafifçe direnir; sos kıvrımların içine dolar, üstüne rendelenen peynir tuzlu bir koku verir. Kuru makarna sert buğday irmiğinden yapılır.' },
+     { title:'Espresso', sub:'Küçük fincan, yoğun tat', art:'espresso', image:'gorseller/espresso.webp', text:'İki üç yudumluk, koyu ve kıvamlı; üstünde fındık rengi köpük. Tadı yoğun, acımsı, damakta uzun kalır. İtalyanlar onu çoğu zaman barda ayakta içer.' },
      { title:'Domatessiz İtalya', sub:'Bunu biliyor muydun?', surprise:true, art:'domates', text:'Domates soslu makarna olmayan bir İtalya düşün! Domates ancak 16. yüzyılda Amerika’dan geldi; Roma İmparatorluğu onun tadını hiç bilmedi.' }
     ],
     words:[
@@ -229,12 +229,12 @@ window.CONTENT = [
      { q:'Trüf aramada kim yardım eder?', o:['Şahin','Kedi','Köpek'], r:2, e:'Eğitimli köpekler kokuyu bulur.' }
     ] }
  ]},
- { id:'mx', name:'Meksika', art:'tako', image:'gorseller/meksika.jpg', topics:[
+ { id:'mx', name:'Meksika', art:'tako', image:'gorseller/meksika.webp', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
-     { title:'Tako', sub:'Elde yenen şölen', art:'tako', image:'gorseller/tako.jpg', text:'Sıcacık mısır tortillasında sulu et, çıtır soğan, taze kişniş ve bir sıkım misket limonu; salsa acıysa dudakların yanar. Meksika mutfağı 2010’da UNESCO listesine girdi.' },
-     { title:'Avokado', sub:'Guacamole’nin kalbi', art:'avokado', image:'gorseller/avokado.jpg', text:'Tereyağı gibi yumuşak, hafif fındıksı. Misket limonu, soğan ve biberle ezilince ferah, kremamsı guacamole olur. Kökleri Aztek mutfağına uzanır.' },
-     { title:'Kakao', sub:'Çikolatanın atası', art:'kakao', image:'gorseller/kakao.jpg', text:'Aztek kakaosu bildiğin tatlı çikolata değildi: köpüklü, acımsı, bazen acı biberli bir içecekti. Çekirdekler para yerine de kullanılırdı.' },
+     { title:'Tako', sub:'Elde yenen şölen', art:'tako', image:'gorseller/tako.webp', text:'Sıcacık mısır tortillasında sulu et, çıtır soğan, taze kişniş ve bir sıkım misket limonu; salsa acıysa dudakların yanar. Meksika mutfağı 2010’da UNESCO listesine girdi.' },
+     { title:'Avokado', sub:'Guacamole’nin kalbi', art:'avokado', image:'gorseller/avokado.webp', text:'Tereyağı gibi yumuşak, hafif fındıksı. Misket limonu, soğan ve biberle ezilince ferah, kremamsı guacamole olur. Kökleri Aztek mutfağına uzanır.' },
+     { title:'Kakao', sub:'Çikolatanın atası', art:'kakao', image:'gorseller/kakao.webp', text:'Aztek kakaosu bildiğin tatlı çikolata değildi: köpüklü, acımsı, bazen acı biberli bir içecekti. Çekirdekler para yerine de kullanılırdı.' },
      { title:'Sezar Meksikalı', sub:'Bunu biliyor muydun?', surprise:true, art:'salata', text:'Çıtır marul, ekmek küpleri, peynirli sos… Sezar salatasının adı Roma’dan gelmez: 1924’te Tijuana’da, Caesar Cardini’nin lokantasında doğduğu kabul edilir.' }
     ],
     words:[
@@ -303,7 +303,7 @@ window.CONTENT = [
      { q:'Kral kelebekleri Meksika’ya ne zaman gelir?', o:['Yazın yumurtlamaya','Baharda beslenmeye','Kışı geçirmeye'], r:2, e:'Dağ ormanlarında kışlarlar.' }
     ] }
  ]},
- { id:'gr', name:'Yunanistan', art:'yunanistan', image:'gorseller/yunanistan.jpg', topics:[
+ { id:'gr', name:'Yunanistan', art:'yunanistan', image:'gorseller/yunanistan.webp', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
      { title:'Zeytin ve zeytinyağı', sub:'Sofranın altını', art:'zeytin', text:'Ekmeği yeşil-altın yağa banınca burnuna taze çimen kokusu gelir, boğazında hafif bir biber yakışı kalır. Antik olimpiyatların galipleri zeytin dalından taç takardı.' },
@@ -377,7 +377,7 @@ window.CONTENT = [
      { q:'Paskalya yumurtaları genellikle hangi renge boyanır?', o:['Mavi','Kırmızı','Mor'], r:1, e:'Geleneksel renk kırmızıdır.' }
     ] }
  ]},
- { id:'eg', name:'Mısır', art:'misir', image:'gorseller/misir.jpg', topics:[
+ { id:'eg', name:'Mısır', art:'misir', image:'gorseller/misir.webp', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
      { title:'Koşari', sub:'Sokağın karışık kâsesi', art:'koshari', text:'Pirinç, mercimek, makarna, nohut üst üste; üstüne domates sosu, sirkeli sarımsak ve çıtır soğan. Her kaşıkta başka doku gelir. 2025’te UNESCO listesine girdi.' },
@@ -451,7 +451,7 @@ window.CONTENT = [
      { q:'Kedi başlı tanrıça kimdir?', o:['İsis','Bastet','Hathor'], r:1, e:'Bastet kedi başıyla betimlenir.' }
     ] }
  ]},
- { id:'es', name:'İspanya', art:'ispanya', image:'gorseller/ispanya.jpg', topics:[
+ { id:'es', name:'İspanya', art:'ispanya', image:'gorseller/ispanya.webp', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
      { title:'Paella', sub:'Geniş tavanın güneşi', art:'paella', text:'Tavanın dibinde safran sarısı pirinç cızırdar; kaşığı daldırınca en alttaki çıtır tabaka gelir, ispanyollar ona “socarrat” der. Valensiya’nın yemeğidir.' },
@@ -525,7 +525,7 @@ window.CONTENT = [
      { q:'İnsan kuleleri hangi bölgenin geleneğidir?', o:['Galiçya','Katalonya','Bask'], r:1, e:'“Castells” Katalonya geleneğidir.' }
     ] }
  ]},
- { id:'fr', name:'Fransa', art:'fransa', image:'gorseller/fransa.jpg', topics:[
+ { id:'fr', name:'Fransa', art:'fransa', image:'gorseller/fransa.webp', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
      { title:'Baget', sub:'Çıtırtılı uzun ekmek', art:'baget', text:'Koparınca kabuk çatırdar, içinden ılık buğday kokusu yayılır; içi süngerimsi ve yumuşaktır. Baget ustalığı 2022’de UNESCO listesine girdi.' },
@@ -599,7 +599,7 @@ window.CONTENT = [
      { q:'Petankta toplar neyin yanına atılır?', o:['Küçük hedef topun','Bir çukurun','Bir direğin'], r:0, e:'Küçük tahta topa en yakın olan kazanır.' }
     ] }
  ]},
- { id:'cn', name:'Çin', art:'cin', image:'gorseller/cin.jpg', topics:[
+ { id:'cn', name:'Çin', art:'cin', image:'gorseller/cin.webp', topics:[
   { id:'yemek', name:'Yemek ve içecek', color:'#C8432B',
     cards:[
      { title:'Dim sum', sub:'Bambu sepette lokmalar', art:'dimsum', text:'Kapağı kaldırınca buhar yüzüne vurur: yarı saydam hamurun içinden pembe karides görünür. Kanton’da yanında bol çayla, ağır ağır yenir.' },

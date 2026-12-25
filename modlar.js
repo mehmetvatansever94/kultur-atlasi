@@ -12,18 +12,20 @@ const say = (text, mood) => `<div class="guide">${bird(mood)}<p role="status">${
 
 function greeting(){
   const n = streak();
+  const feast = FEASTS[dayKey().slice(5)];
+  if (feast && stampCount()) return feast;
   if (!stampCount()) return 'Merhaba, ben Pırpır! İlk durağımız Türkiye.';
   if (!doneToday()) return n ? `${n} günlük serin sürüyor. Bugünün görevini kaçırma!` : 'Günün görevi hazır. Bir bakalım mı?';
-  if (save.wrong?.length) return `Tekrar listende ${save.wrong.length} soru var. Hadi temizleyelim.`;
+  if (dueList().length) return `Bugün tekrar edilecek ${dueList().length} soru var. Hadi bakalım.`;
   const left = CONTENT.flatMap(c=>playable(c).filter(t=>!save.stamps[key(c,t)])).length;
   return left ? `Pasaportta ${left} boş sayfa kaldı. Sıradaki durak neresi?` : 'Bütün damgalar senin! Yıldızları üçe tamamlayalım.';
 }
 const level = () => { const p=total(), n=Math.floor(Math.sqrt(p/250))+1, lo=250*(n-1)**2, hi=250*n**2; return {n, pct:Math.round((p-lo)/(hi-lo)*100), left:hi-p}; };
 
 // --- ülke maskotları (görseli ve replikleri olan ülkede görünür) ---
-const M = (name, id, hello, right, wrong) => ({name, image:`gorseller/maskot-${id}.jpg`, hello, right, wrong});
+const M = (name, id, hello, right, wrong) => ({name, image:`gorseller/maskot-${id}.webp`, hello, right, wrong});
 const MASCOTS = {
-  tr: { name:'Demli', image:'gorseller/demli.jpg',
+  tr: { name:'Demli', image:'gorseller/demli.webp',
         hello:'Merhaba! Türkiye’ye hoş geldiniz! Bir çay alır mıydınız?',
         right:'Helal olsun! Sana bir çay daha.', wrong:'Olsun canım, çay iç, açılırsın.' },
   jp: M('Oni','jp','Konniçiva! Japonya’ya hoş geldin! Ben Oni, pirinç topuyum.','Sugoi! Harikasın!','Gambatte! Bir dahakine olacak.'),
@@ -45,11 +47,11 @@ const react = (c, info, right) => {
   return `<div class="guide">${face(m)}<p role="status"><b>${right?m.right:m.wrong}</b><br>${info}</p></div>`;
 };
 // telefonun kendi Türkçe sesiyle konuşur; ses kapalıysa susar
-function speak(text){
+function speak(text, pitch=1.35, lang='tr-TR'){
   if (save.mute || !window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'tr-TR'; u.pitch = 1.35; u.rate = 1.02;
-  const voice = speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith('tr'));
+  u.lang = lang; u.pitch = pitch; u.rate = 1.02;
+  const voice = speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith(lang.slice(0,2)));
   if (voice) u.voice = voice;
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
@@ -65,23 +67,27 @@ screens.home = () => {
     <button class="icon" data-act="settings" aria-label="Ayarlar">⚙️</button></header>
   ${say(greeting())}
   ${dailyCard()}
-  ${save.wrong?.length?`<button class="passport review" data-act="review"><b>Yanlışlarını tekrar et</b><em>${save.wrong.length} soru →</em></button>`:''}
+  ${dueList().length?`<button class="passport review" data-act="review"><b>Yanlışlarını tekrar et</b><em>${dueList().length} soru →</em></button>`:''}
+  ${todayCard()}
   <h2>Yolculuk</h2>
   <div class="map">${CONTENT.map((c,i)=>{
     const open=unlocked(i), list=playable(c), done=list.filter(t=>save.stamps[key(c,t)]).length, pct=done/list.length*100;
-    const inner = `<span class="ring" style="--p:${pct}"><span>${open?art(c.art,c.image):'🔒'}</span></span>
+    const here = c === CONTENT.find((x,j)=>unlocked(j) && playable(x).some(t=>!save.stamps[key(x,t)]));
+    const inner = `${here?`<span class="here" aria-label="Buradasın">${bird()}</span>`:''}<span class="ring" style="--p:${pct}"><span>${open?art(c.art,c.image):'🔒'}</span></span>
       <span class="label"><b>${c.name}</b><small>${open?`${done}/${list.length} damga`:`${CONTENT[i-1].name}’${CONTENT[i-1].id==='tr'?'den':'dan'} bir damga al`}</small></span>`;
     return open ? `<button class="stop" data-country="${c.id}">${inner}</button>` : `<div class="stop locked">${inner}</div>`;
   }).join('')}</div>
   <h2>Mini oyunlar</h2>
   <div class="modes">
     <button data-act="freeLink"><s>🧩</s><b>Bağlantı</b><small>4’lü gruplar</small></button>
-    <button data-act="memory"><s>🃏</s><b>Hafıza</b><small>${save.mem?`En iyi: ${save.mem} hamle`:'Eşini bul'}</small></button>
+    <button data-act="memory"><s>🃏</s><b>Hafıza</b><small>${(save.nine?save.mem9:save.mem)?`En iyi: ${save.nine?save.mem9:save.mem} hamle`:'Eşini bul'}</small></button>
     <button data-act="blitz"><s>⏱️</s><b>Hız turu</b><small>${save.blitz?`Rekor: ${save.blitz}`:'60 saniye'}</small></button>
     <button data-act="zoom"><s>🔍</s><b>Yakın Plan</b><small>${save.zoom?`Rekor: ${save.zoom}`:'Resmi tanı'}</small></button>
     <button data-act="timeline"><s>⏳</s><b>Zaman Şeridi</b><small>Eskiden yeniye</small></button>
     <button data-act="riddle"><s>👃</s><b>Duyu Bilmecesi</b><small>${save.riddle?`Rekor: ${save.riddle}`:'Tat, koku, ses'}</small></button>
+    <button data-act="where"><s>🗺️</s><b>Hangi ülke?</b><small>${save.where?`Rekor: ${save.where}`:'Resimden bul'}</small></button>
   </div>
+  <button class="passport review" data-go="album"><b>Kart albümün</b><em>${(save.viewed||[]).length} kart →</em></button>
   <button class="passport" data-go="passport"><b>Kültür pasaportun</b><em>${stampCount()} damga →</em></button>`;
 };
 
@@ -103,7 +109,8 @@ const allCards = () => CONTENT.flatMap(c=>playable(c).flatMap(t=>t.cards.filter(
 screens.memory = () => {
   const m = st.m, won = m.found.length===m.tiles.length/2;
   return `${back('home','Atlas')}<div class="row between"><h1>Hafıza</h1><b>${m.moves} hamle</b></div>
-  <div class="memory">${m.tiles.map((t,i)=>{
+  <div class="row"><button class="size" data-act="memSize">${m.tiles.length/2} çift · ${m.tiles.length===18?'kolay oyuna geç':'zor oyuna geç'}</button></div>
+  <div class="memory ${m.tiles.length===18?'nine':''}">${m.tiles.map((t,i)=>{
     const up = m.open.includes(i) || m.found.includes(t.id);
     return `<button data-mem="${i}" class="${up?'up':''} ${m.found.includes(t.id)?'got':''}" aria-label="${up?t.title:'Kapalı kart'}">${up?(t.pic?art(t.art):`<b>${t.title}</b>`):'<em>?</em>'}</button>`;
   }).join('')}</div>
@@ -119,7 +126,7 @@ function flip(i){
     const [a,b] = m.open.map(j=>m.tiles[j]);
     if (a.id===b.id){
       m.found.push(a.id); m.open=[]; sfx.good(); buzz(30);
-      if (m.found.length===m.tiles.length/2){ save.mem = Math.min(save.mem||99, m.moves); persist(); sfx.win(); confetti(); }
+      if (m.found.length===m.tiles.length/2){ const rec = m.tiles.length===18?'mem9':'mem'; save[rec] = Math.min(save[rec]||99, m.moves); persist(); sfx.win(); confetti(); }
     } else sfx.tap();
   } else sfx.tap();
   render();
@@ -137,8 +144,8 @@ screens.blitz = () => {
   const b = st.b;
   if (b.left<=0) return `<div class="center">${bird(b.score?'':'sad')}<h1>${b.score} doğru</h1><p>${b.record?'Yeni rekor! 🎉':`Rekorun: ${save.blitz||0}`}</p></div>
     <button class="primary bottom" data-act="blitz">Tekrar dene</button><button data-go="home">Atlasa dön</button>`;
-  return `${back('home','Atlas')}<div class="row between"><b class="time">⏱️ <span id="left">${b.left}</span> sn</b><b>${b.score} doğru</b></div>
-  <div class="timer"><i id="timer" style="width:${b.left/60*100}%"></i></div>
+  return `${back('home','Atlas')}<div class="row between"><b class="time">⏱️ <span id="left">${b.left}</span> sn</b><b>${b.combo>1?`🔥${b.combo} · `:''}${b.score} doğru</b></div>
+  <div class="timer"><i id="timer" style="width:${Math.min(100,b.left/60*100)}%"></i></div>
   <p>${b.q.country}</p><h1>${b.q.q}</h1>
   ${mix(b.q.o.map((_,i)=>i), seeded(b.q.q)).map(i=>`<button class="option ${b.pick!=null&&i===b.q.r?'ok':i===b.pick?'bad':''}" data-blitz="${i}">${b.q.o[i]}</button>`).join('')}`;
 };
@@ -157,14 +164,15 @@ function answerBlitz(i){
   const b = st.b; if (b.pick!=null || b.left<=0) return;
   b.pick = i; const right = i===b.q.r;
   remember(b.q, right);
-  if (right){ b.score++; sfx.good(); } else { b.end -= 3000; sfx.bad(); buzz(120); }
+  b.combo = right ? (b.combo||0)+1 : 0;
+  if (right){ b.score++; sfx.good(); if (b.combo%5===0) { b.end += 3000; addScore('+3 sn'); } } else { b.end -= 3000; sfx.bad(); buzz(120); }
   render(); if (!right) tick();
   setTimeout(()=>{ if (st.b===b && st.screen==='blitz' && b.left>0){ nextBlitz(); render(); } }, right?350:1100);
 }
 
 // --- Yakın Plan: çok yakından başlayan resmi tanı; erken bilen çok puan alır ---
 const ZOOM = [1, 2, 3, 4.5]; // kalan puana göre büyütme
-const photoCards = () => [...new Map(allCards().filter(c=>(window.GORSELLER||[]).includes(`gorseller/${c.art}.jpg`)).map(c=>[c.art,c])).values()];
+const photoCards = () => [...new Map(allCards().filter(c=>(window.GORSELLER||[]).includes(`gorseller/${c.art}.webp`)).map(c=>[c.art,c])).values()];
 function zoomRound(z){
   const cards = shuffle(photoCards());
   const card = cards.find(c=>!z.seen.includes(c.art));
@@ -175,7 +183,7 @@ function zoomRound(z){
 screens.zoom = () => {
   const z = st.z, q = z.q;
   if (z.over) return `<div class="center">${bird(z.score>=10?'':'sad')}<h1>${z.score} / 20 puan</h1><p>${z.record?'Yeni rekor! 🎉':`Rekorun: ${save.zoom||0}`}</p></div>
-    <button class="primary bottom" data-act="zoom">Tekrar oyna</button><button data-go="home">Atlasa dön</button>`;
+    <button class="primary bottom" data-act="zoom">Tekrar oyna</button>${shareBtn()}<button data-go="home">Atlasa dön</button>`;
   return `${back('home','Atlas')}<div class="row between"><b>Resim ${z.seen.length} / 5</b><b>${z.score} puan</b></div>
   <div class="closeup" style="--z:${q.done?1:ZOOM[q.pts-1]};--x:${q.x}%;--y:${q.y}%">${art(q.card.art)}</div>
   <p class="msg" role="status">${q.done?`Doğru! +${q.pts} puan`:`Bu ne? Şimdi bilirsen ${q.pts} puan.`}</p>
@@ -253,7 +261,7 @@ const riddlePts = q => Math.max(1, 3-(q.shown-1)-q.out.length);
 screens.riddle = () => {
   const r = st.r, q = r.q;
   if (r.over) return `<div class="center">${bird(r.score>=8?'':'sad')}<h1>${r.score} / 15 puan</h1><p>${r.record?'Yeni rekor! 🎉':`Rekorun: ${save.riddle||0}`}</p></div>
-    <button class="primary bottom" data-act="riddle">Tekrar oyna</button><button data-go="home">Atlasa dön</button>`;
+    <button class="primary bottom" data-act="riddle">Tekrar oyna</button>${shareBtn()}<button data-go="home">Atlasa dön</button>`;
   const text = q.done ? q.card.text : maskName(q.parts.slice(0,q.shown).join(''), q.card.title);
   return `${back('home','Atlas')}<div class="row between"><b>Bilmece ${r.seen.length} / 5</b><b>${r.score} puan</b></div>
   ${q.done?`<div class="pic">${art(q.card.art,q.card.image)}</div>`:''}
@@ -272,6 +280,7 @@ function guessRiddle(i){
 
 // --- ayarlar ---
 const applyTheme = () => {
+  document.documentElement.toggleAttribute('data-big', !!save.big);
   if (save.theme) document.documentElement.dataset.mode = save.theme;
   else delete document.documentElement.dataset.mode;
   // telefonun üst çubuğu da temaya uysun
@@ -284,6 +293,8 @@ screens.settings = () => {
   ${row('mute','Ses',save.mute?'Kapalı':'Açık')}
   ${row('quiet','Titreşim',save.quiet?'Kapalı':'Açık')}
   ${row('theme','Görünüm',{light:'Açık',dark:'Koyu'}[save.theme]||'Cihaza göre')}
+  ${row('big','Yazı boyutu',save.big?'Büyük':'Normal')}
+  ${row('backup','İlerlemeyi yedekle','Aktar →')}
   <label class="trial"><input type="checkbox" data-open ${save.open?'checked':''}> Deneme modu: tüm ülkeleri aç</label>
   <button class="setting danger bottom" data-act="reset"><b>${st.sure?'Emin misin? Tekrar dokun, hepsi silinsin':'İlerlemeyi sıfırla'}</b></button>`;
 };
@@ -291,11 +302,11 @@ screens.settings = () => {
 Object.assign(acts, {
   introNext(){ const i=st.step||0; if (i<INTRO.length-1) return go('intro',{step:i+1}); save.seen=true; persist(); go('home'); },
   memory(){
-    const picks = shuffle([...new Map(allCards().filter(c=>ART[c.art]||(window.GORSELLER||[]).includes(`gorseller/${c.art}.jpg`)).map(c=>[c.art,c])).values()]).slice(0,6);
+    const picks = shuffle([...new Map(allCards().filter(c=>ART[c.art]||(window.GORSELLER||[]).includes(`gorseller/${c.art}.webp`)).map(c=>[c.art,c])).values()]).slice(0, save.nine?9:6);
     const tiles = shuffle(picks.flatMap(c=>[{...c,id:c.art,pic:true},{...c,id:c.art,pic:false}]));
     go('memory',{m:{tiles, open:[], found:[], moves:0}});
   },
-  zoom(){ const z={seen:[], score:0, over:false}; zoomRound(z); go('zoom',{z}); },
+  zoom(){ const z={seen:[], score:0, over:false}; zoomRound(z); go('zoom',{z, note:''}); },
   zoomOut(){ if (st.z.q.pts>1) st.z.q.pts--; render(); },
   zoomNext(){
     const z = st.z;
@@ -304,7 +315,7 @@ Object.assign(acts, {
     if (z.record){ save.zoom=z.score; persist(); confetti(); sfx.win(); }
     render();
   },
-  riddle(){ const r={seen:[], score:0, over:false}; riddleRound(r); go('riddle',{r}); },
+  riddle(){ const r={seen:[], score:0, over:false}; riddleRound(r); go('riddle',{r, note:''}); },
   riddleMore(){ if (st.r.q.shown<st.r.q.parts.length) st.r.q.shown++; render(); },
   riddleRead(){ const q=st.r.q; speak(q.done ? q.card.text : maskName(q.parts.slice(0,q.shown).join(''), q.card.title).replaceAll('•••','şey')); },
   riddleNext(){
